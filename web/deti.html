@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Do spuštění webu: vyhledávače stránku neindexují. Před zveřejněním odstranit. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>My, děti – kdo potřebuje asistenta pedagoga</title>
+  <meta name="description" content="Asistenta pedagoga potřebuje 33 tisíc dětí v běžných základních školách. Kdo jsou, co znamenají stupně podpory a proč je nejde přesunout do speciálních škol. Data MŠMT k 30. 9. 2025.">
+  <link rel="stylesheet" href="styles.css?v=20261208e">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přejít na obsah</a>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="index.html">Asistent pro každou třídu</a>
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav">
+          <li><a href="index.html#kalkulacka">Kalkulačka</a></li>
+          <li><a href="#stupne">Stupně podpory</a></li>
+          <li><a href="#specialni">Speciální školy</a></li>
+          <li><a href="#kraje">Kraje</a></li>
+          <li><a class="nav__cta" href="index.html#petice">Petice</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+
+    <!-- HERO -->
+    <section class="hero kids-hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title">My, děti.</h1>
+          <p class="lede" id="hero-lede">Asistenta pedagoga dnes potřebuje 33 tisíc z nás. Chodíme do běžné školy se sourozenci a kamarády od nás z ulice. Kolik nás je, co potřebujeme a proč nás nejde jen tak poslat jinam.</p>
+        </div>
+        <figure class="hundred" aria-labelledby="hundred-cap">
+          <p class="hundred__title">Kdyby v běžné škole bylo jen sto dětí</p>
+          <div class="hundred__grid" id="hundred" role="img"></div>
+          <ul class="hundred__legend" id="hundred-legend"></ul>
+          <figcaption id="hundred-cap" class="hundred__cap">Jedna tečka je jedno ze sta dětí. Podíly ze všech 972 517 žáků běžných tříd základních škol. Zdroj: <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkaz M 3</a> (oddíl IV, příloha R 43), <a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, stav k 30. 9. 2025.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap">
+        <div class="stats kids-stats" id="hero-stats"></div>
+      </div>
+    </section>
+
+    <!-- STUPNĚ PODPORY -->
+    <section id="stupne" class="section section--tint" aria-labelledby="stupne-title">
+      <div class="wrap">
+        <h2 id="stupne-title">Pět stupňů podpory</h2>
+        <p class="intro">Když dítě ve škole něco potřebuje, dostane podpůrné opatření. Má pět stupňů. Na prvním stačí, že učitel upraví výuku. Od druhého rozhoduje poradna a od třetího může dítě mít asistenta.</p>
+        <div class="levels" id="levels"></div>
+        <p class="calc__fine">Co dítě v jednotlivých stupních dostává: <a href="https://www.zakonyprolidi.cz/cs/2016-27">vyhláška č. 27/2016 Sb.</a>, příloha 1. Počty dětí podle převažujícího stupně podpory: <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkaz M 3</a>, oddíl IV, běžné třídy základních škol, stav k 30. 9. 2025. Doporučení asistenta: tamtéž, příloha R 43.</p>
+      </div>
+    </section>
+
+    <!-- SPECIÁLNÍ ŠKOLY -->
+    <section id="specialni" class="section" aria-labelledby="spec-title">
+      <div class="wrap">
+        <h2 id="spec-title">Do speciálních škol se nevejdeme</h2>
+        <p class="intro">Občas zazní, že by bylo jednodušší zrušit inkluzi a dát děti s asistentem do speciálních škol. Jenže dětí s asistentem v běžných třídách je víc, než kolik se jich dnes učí ve všech speciálních školách a třídách dohromady.</p>
+
+        <figure class="chart" id="chart-units">
+          <h3 class="chart__title">Jeden čtvereček je 100 dětí</h3>
+          <div class="units" id="units"></div>
+          <figcaption>Zdroj: <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkaz M 3</a> (oddíl X a příloha R 43), <a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, stav k 30. 9. 2025. Speciální školy a třídy podle § 16 odst. 9 školského zákona, jen základní vzdělávání. Bez tříd při dětských domovech a výchovných ústavech.</figcaption>
+        </figure>
+
+        <figure class="chart" id="chart-cap">
+          <h3 class="chart__title">Volná místa ve speciálních školách</h3>
+          <p class="chart__sub" id="cap-sub"></p>
+          <div class="chart__plot" id="plot-cap"></div>
+          <figcaption>Zdroj: kapacity z <a href="https://lkod-ftp.msmt.gov.cz/00022985/88a7c12b-6084-4e47-8b50-46097c6e683f/RSSZ-cela-CR.jsonld">rejstřík škol a školských zařízení</a> (MŠMT, otevřená data, stav k <span class="kap-date"></span>), žáci z <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkaz M 3</a> (oddíl X, stav k 30. 9. 2025), děti s asistentem z přílohy R 43 téhož výkazu. Jen 318 škol, které mají pouze speciální třídy. U běžných škol se speciální třídou rejstřík kapacitu speciálních tříd zvlášť neuvádí.</figcaption>
+        </figure>
+
+        <div class="reasons" id="reasons"></div>
+      </div>
+    </section>
+
+    <!-- KRAJE -->
+    <section id="kraje" class="section section--tint" aria-labelledby="kraje-title">
+      <div class="wrap">
+        <h2 id="kraje-title">Speciální školy by musely vyrůst v každém kraji</h2>
+        <p class="intro" id="kraje-intro"></p>
+
+        <figure class="chart" id="chart-kraje">
+          <h3 class="chart__title">Děti s asistentem a děti ve speciálních školách podle krajů</h3>
+          <div class="legend" id="legend-kraje"></div>
+          <div class="chart__plot" id="plot-kraje"></div>
+          <figcaption>Zdroj: <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkaz M 3</a> (oddíl X a příloha R 43), <a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, stav k 30. 9. 2025. Volná místa: <a href="https://lkod-ftp.msmt.gov.cz/00022985/88a7c12b-6084-4e47-8b50-46097c6e683f/RSSZ-cela-CR.jsonld">rejstřík škol a školských zařízení</a>, nejvyšší povolený počet žáků, stav k <span class="kap-date"></span>. Kraj podle sídla školy.</figcaption>
+          <details class="chart__table"><summary>Zobrazit jako tabulku</summary><div id="table-kraje"></div></details>
+        </figure>
+      </div>
+    </section>
+
+    <!-- DRUH POSTIŽENÍ -->
+    <section id="kdo" class="section" aria-labelledby="druh-title">
+      <div class="wrap">
+        <h2 id="druh-title">Speciální školy jsou pro jiné děti</h2>
+        <p class="intro" id="druh-intro"></p>
+
+        <figure class="chart" id="chart-druh">
+          <h3 class="chart__title">Děti se zdravotním postižením podle druhu</h3>
+          <div class="legend" id="legend-druh"></div>
+          <div class="chart__plot" id="plot-druh"></div>
+          <figcaption id="druh-cap"></figcaption>
+          <details class="chart__table"><summary>Zobrazit jako tabulku</summary><div id="table-druh"></div></details>
+        </figure>
+      </div>
+    </section>
+
+    <!-- METODA -->
+    <section class="section section--tint" aria-labelledby="metoda-title">
+      <div class="wrap">
+        <h2 id="metoda-title">Odkud čísla jsou</h2>
+        <ul class="method" id="method"></ul>
+        <p class="hero__links">
+          <a class="btn" href="index.html#kalkulacka">Spočítat dopad na naši školu</a>
+          <a class="btn btn--quiet" href="index.html#petice">Petice</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>Pracovní prototyp, neveřejné.</strong> Asistent pro každou třídu je pracovní název rodičovské iniciativy.</p>
+      <p>Zdroje: <a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a> (<a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkaz M 3</a>, <a href="https://dsia.msmt.cz/vystupy/region/data/R13_2025.xlsx">výkaz R 13</a>), <a href="https://lkod-ftp.msmt.gov.cz/00022985/88a7c12b-6084-4e47-8b50-46097c6e683f/RSSZ-cela-CR.jsonld">rejstřík škol a školských zařízení</a>, <a href="https://www.zakonyprolidi.cz/cs/2016-27">vyhláška č. 27/2016 Sb.</a>, <a href="https://www.zakonyprolidi.cz/cs/2004-561">školský zákon</a>.</p>
+    </div>
+  </footer>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+  <script src="deti-data.js?v=20261208e"></script>
+  <script src="deti.js?v=20261208e"></script>
+</body>
+</html>

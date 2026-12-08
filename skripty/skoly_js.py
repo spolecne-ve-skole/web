@@ -1,0 +1,56 @@
+"""Vytvoří web/skoly.js z veřejných výkazů MŠMT.
+Údaje o dětech s PO a o asistentech se zveřejňují jen od prahu MIN (včetně nuly pod prahem nic),
+aby u malé školy nešlo poznat konkrétní dítě."""
+import csv, json, sys, re
+from collections import defaultdict
+MIN = 5
+D, OUT, TYPY = sys.argv[1], sys.argv[2], sys.argv[3]
+KRAJ = {'CZ010':'Praha','CZ020':'Středočeský','CZ031':'Jihočeský','CZ032':'Plzeňský','CZ041':'Karlovarský','CZ042':'Ústecký',
+        'CZ051':'Liberecký','CZ052':'Královéhradecký','CZ053':'Pardubický','CZ063':'Vysočina','CZ064':'Jihomoravský',
+        'CZ071':'Olomoucký','CZ072':'Zlínský','CZ080':'Moravskoslezský'}
+cls = defaultdict(lambda: defaultdict(int)); meta = {}
+for r in csv.DictReader(open(f'{D}/v0325t.csv')):
+    if r['SP_SKOLY'] != 'B' or r['ZRUS'] == 'A': continue
+    meta.setdefault(r['RED_IZO'], (r['MISTO'], r['ULICE'], KRAJ.get(r['VUSC'][:5], '')))
+    if r['R2'] != '1' or int(r['R3'] or 0) == 0: continue
+    g = 10 if r['R2b'] == 'A' else int(r['R2b'])
+    cls[(r['RED_IZO'], r['R1'])][g] += int(r['R3'])
+agg = defaultdict(lambda: [0]*7)  # c1 p1 c25 p25 c69 p69 c1_15
+mixed1 = defaultdict(bool)   # má spojenou třídu na 1. stupni
+for (red, _), gr in cls.items():
+    tot = sum(gr.values()); main = sorted(gr.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+    if len(gr) > 1 and main <= 5: mixed1[red] = True
+    a = agg[red]
+    if main == 1: a[0] += 1; a[1] += tot; a[6] += gr.get(1, 0) >= 15
+    elif main <= 5: a[2] += 1; a[3] += tot
+    else: a[4] += 1; a[5] += tot
+po = defaultdict(lambda: [0, 0])                     # žáci se 3. stupněm, se 4./5. stupněm (oddíl IV, běžné třídy)
+for r in csv.DictReader(open(f'{D}/v0325a_2.csv')):
+    po[r['RED_IZO']][0] += int(r['R04032'] or 0)
+    po[r['RED_IZO']][1] += int(r['R04042'] or 0) + int(r['R04052'] or 0)
+ap = defaultdict(lambda: [0, 0.0])                   # počet PO s asistentem, úvazky (R43, požadováno financování)
+for r in csv.DictReader(open(f'{D}/v0325_43.csv')):
+    if 'sistent' not in r['NAZEV_PO'] or r['KOD_NFN'][6] not in 'Aa' or r['FN'] != '1' or r['TT'] != 'B': continue
+    h = float(re.search(r'úvazek ([\d,]+)', r['NAZEV_PO']).group(1).replace(',', '.'))
+    ap[r['RED_IZO']][0] += int(r['pocet']); ap[r['RED_IZO']][1] += int(r['pocet']) * h / 40
+def gate(v, n): return v if n >= MIN else None
+rows = []
+for red, a in agg.items():
+    s3, s45 = po[red]; napo, uv = ap[red]
+    # skupina jako v skoly.py: A malotřídka, B jen 1. stupeň, C malá úplná (do 250), D 251–500, E nad 500, X jen 2. stupeň
+    st1, st2 = a[0] + a[2] > 0, a[4] > 0; P = a[1] + a[3] + a[5]
+    typ = ('A' if mixed1[red] else 'B') if not st2 else ('X' if not st1 else ('C' if P <= 250 else 'D' if P <= 500 else 'E'))
+    rows.append([*meta[red], *a, gate(s3, s3), gate(s45, s45), gate(round(uv * 36), napo), typ])   # dnes: hodiny přímé práce (36 h/úvazek)
+rows.sort(key=lambda x: (x[0], x[1]))
+n = len(rows)
+print('předvyplněno: 3. st.', sum(r[10] is not None for r in rows), '| 4./5. st.', sum(r[11] is not None for r in rows), '| dnes AP', sum(r[12] is not None for r in rows), 'z', n)
+typy = json.load(open(TYPY))
+with open(OUT, 'w') as f:
+    f.write('/* Běžné základní školy: třídy a žáci v běžných třídách podle výkazu M 3 k 30. 9. 2025 (MŠMT, DSIA, CC BY 4.0).\n'
+            '   Pole: obec, ulice, kraj, tříd 1. r., žáků 1. r., tříd 2.–5. r., žáků 2.–5. r., tříd 6.–9. r., žáků 6.–9. r., tříd 1. r. s aspoň 15 prvňáky,\n'
+            '   žáků se 3. stupněm PO, žáků se 4./5. stupněm PO, dnešní hodiny přímé práce asistentů (R 43, požadováno financování, 36 h/úvazek), skupina (A–E, X).\n'
+            '   Údaje o PO a asistentech jen při aspoň 5 dětech, jinak null (i když je skutečnost nula), aby nešlo poznat konkrétní dítě.\n'
+            '   Spojené třídy jsou zařazeny k ročníku, ze kterého je v nich nejvíc žáků (jako ve výkazu). */\n')
+    f.write('const SKOLY = ' + json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    f.write('const TYPY = ' + json.dumps(typy, ensure_ascii=False, separators=(',', ':')) + ';\n')
+print(len(rows), 'škol')

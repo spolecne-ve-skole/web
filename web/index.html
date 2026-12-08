@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Do spuštění webu: vyhledávače stránku neindexují. Před zveřejněním odstranit. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Asistent pro každou třídu – novela školského zákona (tisk 354)</title>
+  <meta name="description" content="Novela školského zákona mění, jak stát platí asistenty pedagoga. Směr je dobrý, ale malé školy přijdou o asistenty pro většinu dětí. Data, kalkulačka a odpovědi na časté argumenty.">
+  <link rel="stylesheet" href="styles.css?v=20261208e">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přejít na obsah</a>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="#">Asistent pro každou třídu</a>
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav">
+          <li><a href="#podporujeme">Co podporujeme</a></li>
+          <li><a href="#kalkulacka">Kalkulačka</a></li>
+          <li><a href="#argumenty">Argumenty</a></li>
+          <li><a href="#data">Data</a></li>
+          <li><a href="deti.html">My, děti</a></li>
+          <li><a href="#casova-osa">Časová osa</a></li>
+          <li><a class="nav__cta" href="#petice">Petice</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+
+    <!-- HERO: třída a hranice 15 žáků -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title">Stejné dítě. Stejná diagnóza. O jedno dítě ve třídě méně a asistent zmizí.</h1>
+          <p class="lede">Novela školského zákona (sněmovní tisk 354) od září 2027 mění, jak stát platí asistenty pedagoga. Škola, kde je ve třídách v průměru méně než 15 dětí, nedostane za dítě se 3. stupněm podpory ani hodinu asistenta. Týká se to 961 škol, většinou na vesnicích.</p>
+          <p class="hero__links">
+            <a class="btn" href="#kalkulacka">Spočítat pro naši školu</a>
+            <a class="btn btn--quiet" href="#podporujeme">Co na novele podporujeme</a>
+          </p>
+        </div>
+
+        <figure class="classroom" aria-labelledby="class-caption">
+          <div class="classroom__control">
+            <label for="pupils">Dětí ve třídě: <output id="pupils-out" for="pupils">14</output></label>
+            <input id="pupils" type="range" min="8" max="30" value="14" step="1">
+          </div>
+          <div class="room" id="room"></div>
+          <ul class="room__legend" aria-hidden="true">
+            <li><i style="background:#1f2d7a"></i>učitelka</li>
+            <li id="legend-aide"><i style="background:#0f8f84"></i><span>asistentka</span></li>
+            <li><i style="background:#2f47b8"></i>dítě se 3. stupněm podpory</li>
+          </ul>
+          <div class="classroom__result" aria-live="polite">
+            <p class="hours"><span class="hours__num" id="hours-num">0</span> <span class="hours__unit">hodin asistenta týdně</span></p>
+            <p class="hours__note" id="hours-note"></p>
+          </div>
+          <figcaption id="class-caption">Třída 2.–5. ročníku, v níž je jedno dítě se 3. stupněm podpory (třeba s autismem). Výpočet podle modelu z důvodové zprávy a RIA (<a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">sněmovní tisk 354</a>). Zjednodušeno: celá škola má stejný průměr jako tato třída.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CO PODPORUJEME -->
+    <section id="podporujeme" class="section" aria-labelledby="podporujeme-title">
+      <div class="wrap">
+        <h2 id="podporujeme-title">Směr je dobrý. Ať platí pro všechny školy.</h2>
+        <p class="intro">Nejsme proti novele. Obsahuje změny, které rodiče, učitelé i asistenti dlouho chtěli. Vadí nám, že se dobré věci nedostanou do malých škol a že se podpora bere dřív, než se vytvoří náhrada.</p>
+
+        <ul class="margin-list">
+          <li>
+            <div class="margin-list__main">
+              <h3>Asistent pro celou třídu, ne podle diagnózy</h3>
+              <p>Dnes se asistent přiděluje podle diagnózy jednoho dítěte, ale pracuje pro celou třídu. Špatně se to plánuje, a když dítěti skončí doporučení, asistent mizí uprostřed roku. Ředitel bude hodiny rozdělovat podle skutečné potřeby a pomoc dostanou i děti bez diagnózy.</p>
+            </div>
+            <p class="margin-note">Jenže škola pod 15 žáků za děti se 3. stupněm nedostane nic, co by rozdělila.</p>
+          </li>
+          <li>
+            <div class="margin-list__main">
+              <h3>Jistota pro asistenty</h3>
+              <p>Úvazek už nebude záviset na platnosti doporučení ani na tom, jestli konkrétní dítě do školy chodí. Stálý tým je pro dítě lepší než střídání lidí.</p>
+            </div>
+            <p class="margin-note">V malých školách úvazky nezůstanou. Zaniknou.</p>
+          </li>
+          <li>
+            <div class="margin-list__main">
+              <h3>Metodik, který asistenty vede</h3>
+              <p>Ve škole se třemi a více asistenty bude speciální pedagog nebo zkušený pedagog, který asistenty vede a pomáhá jim spolupracovat s učiteli. Přesně to podle výzkumu rozhoduje, jestli asistent dítěti pomáhá.</p>
+            </div>
+            <p class="margin-note">Kde nebudou tři asistenti, nebude ani metodik. Kvalita nepřijde tam, kde podpora chybí nejvíc.</p>
+          </li>
+          <li>
+            <div class="margin-list__main">
+              <h3>Čas na domluvu s učitelem</h3>
+              <p>Asistent bude s dětmi přímo pracovat 32 místo 36 hodin týdně. Zbytek je na přípravu a domluvu s učitelem.</p>
+            </div>
+            <p class="margin-note">Při stejném počtu úvazků je to o 11 % méně hodin u dětí.</p>
+          </li>
+          <li>
+            <div class="margin-list__main">
+              <h3>Méně papírování</h3>
+              <p>Školy nebudou vykazovat podpůrná opatření kvůli penězům a poradny nebudou psát doporučení na asistenta. Ušetřený čas mají věnovat vyšetřením.</p>
+            </div>
+            <p class="margin-note">Kolik času poradnám zbyde, nikdo nespočítal ani nezaručil.</p>
+          </li>
+        </ul>
+
+        <div class="reversed">
+          <h3>Co nám vadí: pořadí je obrácené</h3>
+          <div class="reversed__grid">
+            <div>
+              <h4>Asistenti</h4>
+              <ol class="steps steps--good">
+                <li>Vytvořit dětem dobré podmínky, v běžné třídě i ve speciální.</li>
+                <li>Potom upravit úvazky asistentů.</li>
+              </ol>
+              <p class="steps__label">Novela: úvazky se upraví v září 2027 a žádná náhrada pro děti, které o asistenta přijdou, nevzniká.</p>
+            </div>
+            <div>
+              <h4>Poradny</h4>
+              <ol class="steps steps--good">
+                <li>Sjednotit kvalitu poraden a rozdíly mezi kraji.</li>
+                <li>Potom zavést spádovost.</li>
+              </ol>
+              <p class="steps__label">Novela: spádovost od září 2028 v systému, kde se diagnostika mezi kraji liší výrazně a nevysvětlitelně (PAQ Research).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KALKULAČKA -->
+    <section id="kalkulacka" class="section section--tint" aria-labelledby="kalk-title">
+      <div class="wrap">
+        <h2 id="kalk-title">Kolik hodin asistentů dostane vaše škola</h2>
+        <p class="intro">Vyberte školu a uvidíte, kolik hodin asistentů má dnes a kolik by měla podle novely. Počítáme podle důvodové zprávy k tisku 354. Konečná čísla stanoví až nařízení vlády.</p>
+
+        <div class="calc" id="calc">
+          <div class="calc__step">
+            <div class="step-row">
+              <h3 class="step"><span class="step__n" aria-hidden="true">1</span> Jaká je vaše škola?</h3>
+              <div class="find step-row__find">
+                <label for="find" class="sr-only">Najít školu podle obce nebo ulice</label>
+                <div class="find__box">
+                  <svg class="find__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.6 12.6 L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  <input id="find" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="find-list" aria-describedby="find-note" autocomplete="off" spellcheck="false" placeholder="Najděte svou školu podle obce">
+                  <ul id="find-list" class="find__list" role="listbox" aria-label="Nalezené školy" hidden></ul>
+                </div>
+              </div>
+            </div>
+            <div class="street" id="types" role="radiogroup" aria-label="Typická škola, od nejmenší po největší. Pod každou: o kolik procent asistentů by takové školy přišly."></div>
+            <div class="facts" id="pick-summary" aria-live="polite"></div>
+          </div>
+
+          <div class="calc__step">
+            <h3 class="step"><span class="step__n" aria-hidden="true">2</span> Kdo v ní potřebuje podporu?</h3>
+            <div class="pills" role="radiogroup" aria-labelledby="child-label">
+              <span class="pills__label" id="child-label">Vaše dítě má</span>
+              <label class="pill"><input type="radio" name="child" value="3" checked><span>3. stupeň podpory</span></label>
+              <label class="pill"><input type="radio" name="child" value="45"><span>4. nebo 5. stupeň</span></label>
+              <label class="pill"><input type="radio" name="child" value="0"><span>nepotřebuje podporu</span></label>
+            </div>
+            <p class="madlib">Ve škole je celkem
+              <input class="blank" id="s3" type="number" min="0" inputmode="numeric" placeholder="?" aria-label="Počet dětí se 3. stupněm podpory v celé škole">
+              <span id="s3-word">dětí</span> se 3. stupněm a
+              <input class="blank" id="s45" type="number" min="0" inputmode="numeric" placeholder="?" aria-label="Počet dětí se 4. nebo 5. stupněm podpory v celé škole">
+              <span id="s45-word">dětí</span> se 4. nebo 5. stupněm.</p>
+            <p class="calc__fine" id="estimate-note"></p>
+          </div>
+
+          <div class="calc__step" aria-live="polite">
+            <h3 class="step"><span class="step__n" aria-hidden="true">3</span> Kolik hodin asistentů bude ve škole</h3>
+            <div class="compare">
+              <div class="compare__col">
+                <div class="compare__head">
+                  <label class="compare__label" for="now">Dnes</label>
+                  <button type="button" class="help-btn" data-dialog="help-now" aria-haspopup="dialog"><span aria-hidden="true">?</span> Jak to funguje dnes</button>
+                </div>
+                <p class="compare__src" id="now-src"></p>
+                <p class="compare__big"><input class="blank blank--big" id="now" type="number" min="0" inputmode="numeric" placeholder="?"> <small>hodin týdně</small></p>
+                <p class="compare__scope" id="scope-now"></p>
+                <div id="grid-now"></div>
+              </div>
+              <div class="compare__col">
+                <p class="compare__label">Podle novely</p>
+                <p class="compare__src">Odhad podle modelu z důvodové zprávy</p>
+                <p class="compare__big" id="new-big"><span id="out-hours">0</span> <small>hodin týdně</small></p>
+                <p class="compare__scope" id="scope-new"></p>
+                <div id="grid-new"></div>
+              </div>
+            </div>
+            <p class="week__legend"><span class="week__key week__key--ap"></span> vyučovací hodina s asistentem <span class="week__key"></span> učitel je se třídou sám</p>
+            <p class="calc__diff" id="out-diff" hidden></p>
+            <p class="calc-out__child" id="out-child" hidden></p>
+            <p class="calc-out__flag" id="out-flag" hidden></p>
+            <div class="impact" id="out-class" hidden>
+              <h4 class="impact__title">Co to znamená pro třídu vašeho dítěte</h4>
+              <ul class="impact__list" id="out-class-list"></ul>
+            </div>
+          </div>
+
+          <div class="calc__more">
+            <details class="calc__details">
+              <summary>Upravit všechna čísla (pro ředitele a učitele)</summary>
+              <div class="calc__detailgrid">
+                <div>
+                  <fieldset>
+                    <legend>Třídy a žáci</legend>
+                    <div class="calc__grid calc__grid--3">
+                      <div class="field"><label for="c1">Tříd 1. ročníku</label><input id="c1" type="number" min="0" inputmode="numeric"></div>
+                      <div class="field"><label for="p1">Žáků v nich</label><input id="p1" type="number" min="0" inputmode="numeric"></div>
+                      <span class="field__hint">Hodiny se počítají jen za třídy s aspoň 15 prvňáky.</span>
+                      <div class="field"><label for="c25">Tříd 2.–5. ročníku</label><input id="c25" type="number" min="0" inputmode="numeric"></div>
+                      <div class="field"><label for="p25">Žáků v nich</label><input id="p25" type="number" min="0" inputmode="numeric"></div>
+                      <span class="field__hint">Spojenou třídu počítejte jednou, u ročníku, ze kterého je v ní nejvíc žáků.</span>
+                      <div class="field"><label for="c69">Tříd 6.–9. ročníku</label><input id="c69" type="number" min="0" inputmode="numeric"></div>
+                      <div class="field"><label for="p69">Žáků v nich</label><input id="p69" type="number" min="0" inputmode="numeric"></div>
+                      <span class="field__hint">Škola jen s prvním stupněm: nechte nulu.</span>
+                    </div>
+                  </fieldset>
+                  <fieldset>
+                    <legend>Další děti, za které škola dostane hodiny</legend>
+                    <div class="calc__grid calc__grid--3">
+                      <div class="field"><label for="sd45">Dětí se 4./5. stupněm v družině</label><input id="sd45" type="number" min="0" value="0" inputmode="numeric"></div>
+                      <div class="field"><label for="hn">Z rodin v hmotné nouzi</label><input id="hn" type="number" min="0" value="0" inputmode="numeric"></div>
+                      <div class="field"><label for="jaz">S nedostatečnou češtinou</label><input id="jaz" type="number" min="0" value="0" inputmode="numeric"></div>
+                    </div>
+                  </fieldset>
+                </div>
+                <div>
+                  <table class="calc-out__table" aria-label="Rozpis výpočtu podle novely">
+                    <thead><tr><th scope="col">Podle novely škola dostane za</th><th scope="col" class="num">Hodin</th></tr></thead>
+                    <tbody id="out-rows"></tbody>
+                  </table>
+                  <p class="calc__fine"><span id="out-fte">0</span> úvazku asistenta (32 hodin přímé práce na úvazek). <span id="out-avg"></span></p>
+                </div>
+              </div>
+            </details>
+            <details class="calc-method">
+              <summary>Jak počítáme</summary>
+              <ul>
+                <li>Třída 1. ročníku s aspoň 15 prvňáky: 18 hodin. Třída 2.–5. ročníku: 4,5 hodiny, třída 6.–9. ročníku: 1,5 hodiny, obojí krát koeficient podle průměrné naplněnosti daného stupně (pod 15 žáků 0; 15–18 žáků 0,8; do 24 žáků 1,0; do 27 žáků 1,1; nad 27 žáků 1,2).</li>
+                <li>Žák se 3. stupněm: 5 hodin. Se 4. nebo 5. stupněm: 24 hodin, v družině dalších 8. Žák z rodiny v hmotné nouzi: 2 hodiny. Žák s nedostatečnou znalostí češtiny: 1 hodina.</li>
+                <li>Je-li průměr celé školy pod 15 žáků na třídu, počítají se jen žáci se 4. a 5. stupněm.</li>
+                <li>Nad 10 % žáků v hmotné nouzi se část hodin za potřebnost snižuje na polovinu. Pravidlo koncentrace (175 % průměru obce) nepočítáme, chybí k němu data obce.</li>
+                <li>Proužek ukazuje jednu průměrnou třídu: hodiny asistentů celé školy vydělené počtem tříd. Vyučovacích hodin podle RVP ZV: 1. stupeň 118 za pět let, 2. stupeň 122 za čtyři roky. Hodiny v družině se do rozvrhu nepočítají.</li>
+                <li>U vybrané školy: třídy a žáci z výkazu M 3, děti se 3. a se 4.–5. stupněm z jeho oddílu IV, dnešní hodiny asistentů z přílohy R 43 (úvazky, na které škola žádala peníze, krát 36 hodin přímé práce). Vše ke stavu 30. 9. 2025. Údaje o dětech a asistentech ukazujeme, jen když jde aspoň o 5 dětí. Hmotnou nouzi a češtinu po školách nikdo nezveřejňuje, novela proto může u škol s průměrem nad 15 vyjít o něco lépe.</li>
+                <li>Dnešní hodiny, když je neznáme: asistenta dnes dostává konkrétní dítě podle doporučení poradny, proto dnešní stav počítáme z dětí s podporou, ne z tříd. Na dítě se 3. stupněm v průměru 12 hodin přímé práce týdně, na dítě se 4. nebo 5. stupněm 34 hodin. Počítáme jen úvazky, na které školy žádají peníze. Doporučeného asistenta má asi 7 z 10 dětí se 3. stupněm a část z nich ho sdílí s dalšími dětmi. Podrobněji v okně „Jak to funguje dnes“. Průměr ČR z přílohy R 43 a výkazu M 3 (2025). Celostátně tak vychází o 6 % méně hodin, než školy skutečně mají. Asistenti v prvních třídách s aspoň 15 prvňáky (od září 2026) v dnešním stavu nejsou, data jsou starší.</li>
+            <li>Typické školy jsou mediány skutečných škol daného typu: třídy, žáci i dnešní hodiny asistentů. Počty dětí s podporou jsou průměry škol daného typu.</li>
+            <li>Procento pod domečkem: o kolik by se podle novely snížil součet úvazků asistentů všech škol dané skupiny (dnes podle přílohy R 43, novela podle modelu bez hmotné nouze a češtiny). U skupin s průměrem nad 15 žáků může být úbytek proto o něco menší. Důvodová zpráva sama uvádí 36–37 % u škol do 200 žáků a 11–12 % u větších.</li>
+                <li>Zdroj modelu: RIA k tisku 354, část Popis cílového stavu. Data: MŠMT, výkaz M 3 a příloha R 43 za rok 2025 (CC BY 4.0).</li>
+              </ul>
+            </details>
+            <p class="calc__fine calc__source" id="find-note">Čísla o školách jsou z veřejného <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkazu M 3</a> a jeho přílohy R 43 (<a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, stav k 30. 9. 2025). Model výpočtu podle novely je z RIA (<a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">sněmovní tisk 354</a>). Údaje o dětech s podporou a o asistentech ukazujeme, jen když jde aspoň o 5 dětí. U menších počtů by se dalo poznat konkrétní dítě. Nic z toho, co zadáte, se nikam neodesílá.</p>
+          </div>
+        </div>
+
+        <dialog class="help" id="help-now" aria-labelledby="help-now-title">
+          <h3 id="help-now-title">Dnes má každé dítě asistenta jinak</h3>
+          <ul>
+            <li>Asistenta dnes doporučuje poradna (PPP nebo SPC) konkrétnímu dítěti. Kolik hodin, záleží na jeho potřebách a často i na dohodě školy s poradnou, aby asistent měl rozumný úvazek.</li>
+            <li><strong>Dítě se 3. stupněm:</strong> asistent na 9 až 27 hodin týdně. Nejčastěji 27 hodin (44 % dětí s asistentem), 18 hodin (30 %) nebo 23 hodin (22 %). Asi 3 z 10 dětí se 3. stupněm asistenta doporučeného nemají.</li>
+            <li><strong>Dítě se 4. nebo 5. stupněm:</strong> asistent na celý nebo skoro celý úvazek, 36 hodin (57 %) nebo 32 hodin týdně (43 %).</li>
+            <li><strong>Družina:</strong> asistent v družině je samostatné doporučení. V čísle „Dnes“ ho nepočítáme, data jsou v jiném výkazu.</li>
+            <li>Jeden asistent často pomáhá víc dětem ve stejné třídě. Poradny proto doporučily asistenty v rozsahu 22 tisíc úvazků, ale školy žádají peníze na 18 tisíc.</li>
+            <li>Kalkulačka proto počítá s průměrem: 12 hodin na dítě se 3. stupněm a 34 hodin na dítě se 4. nebo 5. stupněm. Pro konkrétní školu to může vyjít úplně jinak. Pokud víte, kolik hodin asistentů vaše škola má, přepište číslo.</li>
+          </ul>
+          <p class="help__src">Zdroj: MŠMT, příloha R 43 a výkaz M 3, stav k 30. 9. 2025, běžné třídy základních škol.</p>
+          <form method="dialog"><button class="btn">Zavřít</button></form>
+        </dialog>
+      </div>
+    </section>
+
+    <!-- MAPA ARGUMENTŮ -->
+    <section id="argumenty" class="section" aria-labelledby="arg-title">
+      <div class="wrap">
+        <h2 id="arg-title">Co se říká o inkluzi a asistentech</h2>
+        <p class="intro">Slyšeli jste v diskuzi argument, na který nevíte, co říct? Najděte ho v mapě nebo vyhledejte. U každého je krátká odpověď, kterou můžete zkopírovat, poctivé přiznání, co na tvrzení je pravdy, a zdroje.</p>
+
+        <div class="argmap">
+          <div class="argmap__map" id="argmap" role="group" aria-label="Mapa argumentů podle témat"></div>
+          <article class="card" id="card" tabindex="-1" aria-live="polite">
+            <p class="card__empty">Vyberte tvrzení v mapě nebo v seznamu.</p>
+          </article>
+        </div>
+
+        <div class="faq">
+          <div class="faq__search">
+            <label for="q">Hledat tvrzení</label>
+            <input id="q" type="search" placeholder="např. výsledky, zvláštní školy, učitelé">
+          </div>
+          <div id="faq-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section id="data" class="section section--tint" aria-labelledby="data-title">
+      <div class="wrap">
+        <h2 id="data-title">Co ukazují data</h2>
+
+        <figure class="chart" id="chart-size">
+          <h3 class="chart__title">Čím menší škola, tím víc asistentů ztratí</h3>
+          <p class="chart__sub">Úvazky asistentů pedagoga v běžných základních školách: dnes a podle novely, v pásmech podle počtu žáků školy.</p>
+          <div class="stats" id="stats-under15"></div>
+          <div class="chart__plot" id="plot-size"></div>
+          <figcaption>Zdroj: vlastní výpočet z <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkazu M 3</a> a přílohy R 43 (<a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, stav k 30. 9. 2025) podle modelu PHAmax z RIA (<a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">sněmovní tisk 354</a>). „Dnes“ jsou úvazky, na které školy žádaly peníze. Novela bez parametrů hmotné nouze a češtiny, protože data po školách nejsou veřejná. U velkých škol je proto úbytek spíš nadhodnocený, u škol pod hranicí 15 žáků nic nemění. RIA sama uvádí úbytek 36–37 % u škol do 200 žáků a 11–12 % u větších.</figcaption>
+          <details class="chart__table"><summary>Zobrazit jako tabulku</summary><div id="table-size"></div></details>
+        </figure>
+
+        <figure class="chart" id="chart-countries">
+          <h3 class="chart__title">Výsledky klesají i tam, kde děti oddělují</h3>
+          <p class="chart__sub">Změna výsledku v matematice PISA mezi lety 2012 a 2025, v bodech. Barva podle podílu žáků 2. stupně, kteří se učí mimo běžné školy.</p>
+          <div class="legend" id="legend-countries"></div>
+          <div class="chart__plot" id="plot-countries"></div>
+          <figcaption>Zdroj: OECD PISA 2012–2025 (<a href="https://hm.ee/sites/default/files/documents/2026-09/PISA2025%20Insights%20and%20interpretations_FINAL_v2.pdf">PISA 2025 Insights and Interpretations</a>); podíl mimo běžné školy <a href="https://www.european-agency.org/resources/publications/EASIE-2022-2023-CCR">EASIE 2022/23</a> (indikátor 1.4, bez speciálních tříd). Hranice 2,5 % je zvolená pro přehlednost. <strong>Prototyp: čísla mimo ČR ověřit v tabulkách OECD.</strong></figcaption>
+          <details class="chart__table"><summary>Zobrazit jako tabulku</summary><div id="table-countries"></div></details>
+        </figure>
+
+        <figure class="chart" id="chart-cz">
+          <h3 class="chart__title">České výsledky kolísají od roku 2000, ne od reformy</h3>
+          <p class="chart__sub">Výsledky českých patnáctiletých v PISA, body. Svislá čára: reforma společného vzdělávání (2016). Velké propady přišly před ní. Pokles po roce 2018 zažila většina zemí OECD, včetně těch, které děti oddělují (graf výše).</p>
+          <div class="legend" id="legend-cz"></div>
+          <div class="chart__plot" id="plot-cz"></div>
+          <figcaption>Zdroj: OECD (<a href="https://mzv.gov.cz/file/6275910/PISA_2025_Czechia_Country_Profile.pdf">PISA 2025 Country Note Czechia</a>); ČŠI, národní zprávy PISA (<a href="https://csicr.cz/html/2019/Narodni_zprava_PISA_2018/resources/_pdfs_/PISA_2018_narodni_zprava_37.pdf">PISA 2018</a>). Přírodní vědy se měří srovnatelně od roku 2006.</figcaption>
+          <details class="chart__table"><summary>Zobrazit jako tabulku</summary><div id="table-cz"></div></details>
+        </figure>
+      </div>
+    </section>
+
+    <!-- KDO TO ŘÍKÁ -->
+    <section id="kdo" class="section" aria-labelledby="kdo-title">
+      <div class="wrap">
+        <h2 id="kdo-title">Neříkají to jen rodiče</h2>
+        <p class="intro">Proti nule pro malé školy se v připomínkovém řízení postavili ochránce práv dětí, obce, odbory i ředitelé.</p>
+        <div class="quotes" id="quotes"></div>
+      </div>
+    </section>
+
+    <!-- ČASOVÁ OSA -->
+    <section id="casova-osa" class="section section--tint" aria-labelledby="osa-title">
+      <div class="wrap">
+        <h2 id="osa-title">Kdy se rozhoduje</h2>
+        <p class="intro">Rozhodující je leden až červen 2027. Potom bude zákon schválený a nařízení vydané.</p>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- PETICE -->
+    <section id="petice" class="section petition" aria-labelledby="petice-title">
+      <div class="wrap petition__in">
+        <h2 id="petice-title">Petici připravujeme</h2>
+        <p>Chceme po vládě a poslancích pět věcí. Je to návrh rodičů, ke kterému se mohou připojit organizace a doplnit ho.</p>
+        <ol class="demands">
+          <li>Nechat malým školám hodiny za děti se 3. stupněm podpory.</li>
+          <li>Přechodné období pro děti, které už asistenta mají.</li>
+          <li>Nárok na asistenta pro děti se 4. a 5. stupněm.</li>
+          <li>Zveřejnit návrh nařízení vlády s čísly dřív, než Sněmovna zákon schválí.</li>
+          <li>Nepřesouvat náklady na malé obce bez náhrady.</li>
+        </ol>
+        <p class="petition__soon">Odkaz na petici sem doplníme.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>Pracovní prototyp, neveřejné.</strong> Asistent pro každou třídu je pracovní název rodičovské iniciativy. Každé tvrzení má zdroj, najdete ho u příslušné karty nebo grafu.</p>
+      <p>Hlavní zdroje: <a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">sněmovní tisk 354</a>, <a href="https://www.paqresearch.cz/post/reforma-asistentu-pedagoga/">PAQ Research</a>, <a href="https://odok.gov.cz/portal/veklep/material/pripominky/KORNDUVFCEIZ/">připomínky v eKLEP</a>.</p>
+    </div>
+  </footer>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+  <script src="data.js?v=20261208e"></script>
+  <script src="skoly.js?v=20261208e"></script>
+  <script src="app.js?v=20261208e"></script>
+</body>
+</html>

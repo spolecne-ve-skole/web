@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+# stažená a mezivýsledková data (viz data/README.md)
+data/*
+!data/README.md
