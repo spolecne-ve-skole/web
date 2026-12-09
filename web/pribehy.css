@@ -11,6 +11,13 @@
 .story__meta span { display: block; }
 .story__text p { margin: 0 0 .8em; max-width: var(--measure); }
 .story__risk { margin: .4rem 0 0; padding-top: .8rem; border-top: 1px solid var(--rule); color: var(--red); font-family: var(--serif); font-style: italic; }
+.story__badge { display: inline-block; margin: 0 0 .7rem; padding: .1rem .5rem; border: 1px dashed var(--muted); border-radius: var(--radius-s); color: var(--muted); font-size: var(--step--1); }
+.story--model { border-left-style: dashed; }
+.story__rule { margin: .8rem 0 0; font-size: var(--step--1); color: var(--muted); }
+.story__rule strong { color: var(--text); }
+.stories__note { max-width: var(--measure); margin: 0 0 1.8rem; padding: 1rem 1.2rem; background: var(--hi); border-radius: var(--radius-s); }
+.stories__note p { margin: 0 0 .4rem; }
+.stories__note p:last-child { margin: 0; }
 .story__risk strong { font-family: var(--sans); font-style: normal; font-size: var(--step--1); }
 
 .story-send { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-m); padding: 2rem; scroll-margin-top: 5rem; }
