@@ -61,12 +61,31 @@ const PRIBEHY_KONTAKT = { typ: "formular", url: "https://tally.so/r/2jeGZb" };
     box.append(el("ul", { class: "stories__list" }, list.map((p, i) => card(p, i, list.length))));
   }
 
+  // Formulář Tally vložený přímo do stránky; výška se přizpůsobí obsahu (embed.js).
+  function tallyEmbed(url) {
+    const id = url.split("/").filter(Boolean).pop();
+    const src = `https://tally.so/embed/${id}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`;
+    const frame = el("iframe", { "data-tally-src": src, width: "100%", height: "900", title: "Formulář: Pošlete nám svůj příběh" });
+    const load = () => (window.Tally ? window.Tally.loadEmbeds() : (frame.src = src));
+    const s = document.createElement("script");
+    s.src = "https://tally.so/widgets/embed.js";
+    s.onload = load;
+    s.onerror = load;
+    document.body.append(s);
+    return [frame, el("p", { class: "story-send__fallback" }, "Formulář se nenačetl? ",
+      el("a", { href: url, target: "_blank", rel: "noopener", text: "Otevřete ho v novém okně." }))];
+  }
+
   function renderSend() {
     const box = $("#story-send");
     if (!box) return;
     const k = PRIBEHY_KONTAKT;
     if (!k) {
-      box.append(el("p", { class: "story-send__soon", text: "Adresu pro příběhy právě zakládáme." }));
+      box.append(el("p", { class: "story-send__soon", text: "Formulář pro příběhy právě zakládáme." }));
+      return;
+    }
+    if (k.typ === "formular" && /tally\.so\//.test(k.url)) {
+      box.append(...tallyEmbed(k.url));
       return;
     }
     const href = k.typ === "email"

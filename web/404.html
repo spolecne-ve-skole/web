@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Stránka nenalezena – Společně ve škole</title>
+  <script>
+    // Odkazy se zbytkem interpunkce (např. „/zasady).“ z formuláře) přesměrujeme na správnou stránku.
+    (function () {
+      var m = location.pathname.match(/^\/(zasady|pribehy|deti|proc-novela|index)(?:\.html)?[^a-z0-9-]*$/i);
+      if (m) location.replace("/" + m[1].toLowerCase() + ".html" + location.hash);
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=20261209n">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="/index.html">Společně ve škole</a>
+    </div>
+  </header>
+  <main id="obsah">
+    <section class="section">
+      <div class="wrap">
+        <h1>Tuhle stránku jsme nenašli</h1>
+        <p>Adresa je možná překlepnutá nebo stránka už neexistuje.</p>
+        <p><a class="btn" href="/index.html">Na úvodní stránku</a> <a class="btn btn--quiet" href="/pribehy.html">Příběhy rodin</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
