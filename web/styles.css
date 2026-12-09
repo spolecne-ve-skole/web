@@ -10,6 +10,7 @@
   --muted: #535a72;
   --rule: #d8dde8;
   --red: #b8102b;
+  --green: #187044;
   --hi: #ffe45c;
 
   --s1: #2f47b8;  /* graf: série 1 */
@@ -73,26 +74,40 @@ a:hover { text-decoration-thickness: 2px; }
 .btn--quiet:hover { background: var(--surface); }
 
 /* HERO */
-.hero { padding: 3.5rem 0 3rem; }
-.hero__grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: 3rem; align-items: center; }
+.hero { padding: 3.5rem 0 3rem; overflow: hidden; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(19rem, .9fr); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+.hero__text { min-width: 0; }
 .hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
-/* Heslo jako zápis v sešitě: červený okraj, háček a křížek na okraji */
-.motto { position: relative; margin: 0 0 1.4rem; padding-left: 3.4rem; border-left: 2px solid var(--red); }
-.motto__line { display: block; position: relative; }
-.nw { white-space: nowrap; }
-.motto__line + .motto__line { margin-top: .12em; }
-.motto__mark { position: absolute; left: -3rem; top: .12em; width: .78em; height: .78em; fill: none; stroke: var(--red); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 520px) { .motto { padding-left: 2.6rem; } .motto__mark { left: -2.3rem; } }
+/* Dvě věty, dvě jasné odpovědi */
+.motto { display: grid; gap: .42em; margin: 0 0 1.5rem; }
+.motto__line { position: relative; display: block; width: fit-content; max-width: 100%; padding-bottom: .14em; color: var(--ink); font-weight: 500; line-height: 1.16; }
+.motto__line::after { content: ""; position: absolute; left: -.02em; right: -.04em; bottom: -.06em; height: .22em; pointer-events: none; -webkit-mask: url("images/underline-hand.svg") center / 100% 100% no-repeat; mask: url("images/underline-hand.svg") center / 100% 100% no-repeat; }
+.motto__line--yes::after { background: var(--green); }
+.motto__line--no::after { background: var(--red); }
+.motto__answer { font-style: normal; }
+.motto__line--yes .motto__answer { color: var(--green); font-weight: 800; }
+.motto__line--no .motto__answer { color: var(--red); }
+@media (max-width: 520px) {
+  .motto { gap: .5em; }
+}
 
-/* Tabule s Komenským */
-.board { margin: 0; background: #2f4a40; color: #f2f2ea; border: 12px solid #9c7b55; border-radius: var(--radius-s); padding: 2.4rem 2.2rem 2rem; box-shadow: inset 0 0 40px rgba(0, 0, 0, .25); }
-.board__la { margin: 0; }
-.board__la p { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1.1; }
-.board__cs { margin: .9rem 0 1.6rem; font-family: var(--serif); font-size: var(--step-1); line-height: 1.4; opacity: .92; }
-.board__who { font-size: var(--step--1); letter-spacing: .02em; opacity: .8; border-top: 1px solid rgba(242, 242, 234, .3); padding-top: .7rem; }
+/* Komenský: historická rytina a citát jako součást stránky, ne obrázku */
+.comenius { margin: 0; min-width: 0; align-self: end; }
+.comenius__portrait { position: relative; display: grid; place-items: end center; isolation: isolate; }
+.comenius__portrait::before { content: ""; position: absolute; z-index: -1; inset: 14% 7% 3%; border-radius: 50% 50% 8% 8%; background: #e8ebf3; }
+.comenius__portrait img { display: block; width: min(100%, 28rem); height: auto; filter: saturate(.78) contrast(1.04); }
+.comenius__caption { margin: 1.25rem 0 0; padding: 0 .15rem; }
+.comenius__la { margin: 0; }
+.comenius__la p { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem); line-height: 1.2; color: var(--ink); }
+.comenius__cs { margin: .45rem 0 .7rem; font-family: var(--serif); font-size: var(--step-0); line-height: 1.4; color: var(--text); }
+.comenius__who { margin: 0; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
+.comenius__who::before { content: "— "; }
 .lede { font-size: var(--step-1); line-height: 1.5; max-width: 40ch; color: var(--text); }
 .hero__links { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
-@media (max-width: 900px) { .hero__grid { grid-template-columns: 1fr; gap: 2rem; } }
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .comenius { width: min(100%, 30rem); margin-inline: auto; }
+}
 
 /* Sekce */
 .section { padding: 4rem 0; }
