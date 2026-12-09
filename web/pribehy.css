@@ -1,26 +1,67 @@
-/* Příběhy rodin: karty jako listy sešitu s červeným okrajem */
+/* Příběhy rodin: rozcestník karet (pribehy.html) a samostatné stránky příběhů (pribehy/<id>.html) */
 .stories-hero { padding: 3.5rem 0 1rem; }
 .stories-hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
 .stories-section { padding-top: 1.5rem; }
 .stories { margin: 0 0 3rem; }
 .stories__empty { font-family: var(--serif); font-style: italic; font-size: var(--step-1); color: var(--muted); margin: 0; }
-.stories__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; align-items: start; }
-.story { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--red); border-radius: var(--radius-s); padding: 1.5rem 1.6rem 1.4rem; }
-.story__title { font-size: var(--step-1); margin: 0 0 .4rem; }
-.story__meta { font-size: var(--step--1); color: var(--muted); margin: 0 0 1rem; }
-.story__meta span { display: block; }
-.story__text p { margin: 0 0 .8em; max-width: var(--measure); }
-.story__risk { margin: .4rem 0 0; padding-top: .8rem; border-top: 1px solid var(--rule); color: var(--red); font-family: var(--serif); font-style: italic; }
-.story__img { display: block; width: calc(100% + 3.2rem); max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: -1.5rem -1.6rem 1.2rem; border-radius: var(--radius-s) var(--radius-s) 0 0; background: var(--paper); }
-.story__badge { display: inline-block; margin: 0 0 .9rem; padding: .15rem .6rem; border: 2px solid currentColor; border-radius: 4px; color: var(--red); opacity: .8; font-family: var(--serif); font-weight: 700; font-size: var(--step--1); letter-spacing: .02em; transform: rotate(-3deg); transform-origin: left center; }
-.story--model { border-left-style: dashed; }
-.story__rule { margin: .8rem 0 0; font-size: var(--step--1); color: var(--muted); }
-.story__rule strong { color: var(--text); }
 .stories__note { max-width: var(--measure); margin: 0 0 2.2rem; }
 .stories__note p { margin: 0; font-family: var(--serif); font-style: italic; font-size: var(--step-1); line-height: 1.5; color: var(--text); }
 .stories__note p + p { margin-top: .6rem; font-family: var(--sans); font-style: normal; font-size: var(--step--1); color: var(--muted); }
 .stories__note strong { font-style: normal; color: var(--ink); }
-.story__risk strong { font-family: var(--sans); font-style: normal; font-size: var(--step--1); }
+
+/* Razítko „Modelový příběh“, červený řádek „Co hrozí“ a pravidlo novely */
+.story__badge { display: inline-block; margin: 0 0 .9rem; padding: .15rem .6rem; border: 2px solid currentColor; border-radius: 4px; color: var(--red); opacity: .8; font-family: var(--serif); font-weight: 700; font-size: var(--step--1); letter-spacing: .02em; transform: rotate(-3deg); transform-origin: left center; }
+.story__risk { margin: 1.4rem 0 0; padding-top: .9rem; border-top: 1px solid var(--rule); color: var(--red); font-family: var(--serif); font-style: italic; font-size: var(--step-1); line-height: 1.5; }
+.story__risk strong { font-family: var(--sans); font-style: normal; font-size: var(--step-0); }
+.story__rule { margin: 1rem 0 0; font-size: var(--step--1); color: var(--muted); }
+.story__rule strong { color: var(--text); }
+
+/* Rozcestník: karta = obrázek + nadpis + kdo + pravidlo; celá karta je odkaz */
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2rem 1.5rem; }
+.tile { scroll-margin-top: 5rem; }
+.tile__link { display: flex; flex-direction: column; height: 100%; background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--red); border-radius: var(--radius-s); color: inherit; text-decoration: none; overflow: hidden; }
+.tile--model .tile__link { border-left-style: dashed; }
+.tile__img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--paper); }
+.tile__body { display: flex; flex-direction: column; flex: 1; padding: 1.1rem 1.3rem 1.2rem; }
+.tile__body .story__badge { align-self: flex-start; margin-bottom: .7rem; }
+.tile__title { font-size: var(--step-1); line-height: 1.3; margin: 0 0 .5rem; color: var(--ink); }
+.tile__who { font-size: var(--step--1); color: var(--muted); }
+.tile__rule { margin-top: auto; padding-top: .9rem; font-size: var(--step--1); color: var(--muted); }
+.tile__rule strong { color: var(--red); font-weight: 600; }
+.tile__link:hover .tile__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.tile__link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.tile:target .tile__link { box-shadow: 0 0 0 3px var(--hi); }
+
+/* Stránka jednoho příběhu */
+.tale { max-width: 56rem; padding-top: 1.5rem; padding-bottom: 3rem; }
+.tale__back { margin: 0 0 2rem; font-size: var(--step--1); }
+.tale__back a::before { content: "‹ "; }
+.tale__head { max-width: var(--measure); }
+.tale__title { font-size: var(--step-4); line-height: 1.12; letter-spacing: -.01em; margin: 0 0 .8rem; }
+.tale__meta { margin: 0 0 2rem; color: var(--muted); }
+.tale__meta span { display: block; }
+.tale__meta span:first-child { color: var(--text); font-weight: 600; }
+.tale__fig { margin: 0 0 2.2rem; }
+.tale__fig img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; } /* bílý okraj rytiny splyne s papírem stránky */
+.tale__body { max-width: var(--measure); }
+.tale__text p { margin: 0 0 1em; font-size: var(--step-0); line-height: 1.65; }
+.tale__model { margin: 1.6rem 0 0; font-size: var(--step--1); color: var(--muted); }
+.tale__cta { max-width: var(--measure); margin: 3rem 0 0; padding: 1.4rem 1.6rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-m); }
+.tale__cta p { margin: 0; font-family: var(--serif); font-size: var(--step-1); }
+.tale__cta .tale__actions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .6rem; font-family: var(--sans); font-size: var(--step-0); }
+.tale__pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 3rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.tale__step { display: block; padding: .9rem 1rem; border-radius: var(--radius-s); color: inherit; text-decoration: none; }
+.tale__step:hover { background: var(--surface); }
+.tale__step:hover .tale__steptitle { text-decoration: underline; }
+.tale__step--next { text-align: right; }
+.tale__dir { display: block; font-size: var(--step--1); color: var(--muted); margin-bottom: .25rem; }
+.tale__step--prev .tale__dir::before { content: "‹ "; }
+.tale__step--next .tale__dir::after { content: " ›"; }
+.tale__steptitle { font-family: var(--serif); color: var(--ink); line-height: 1.35; }
+@media (max-width: 600px) {
+  .tale__pager { grid-template-columns: 1fr; }
+  .tale__step--next { text-align: left; }
+}
 
 .story-send { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-m); padding: 2rem; scroll-margin-top: 5rem; }
 .story-send h2 { font-size: var(--step-2); margin: 0 0 .5rem; }
