@@ -147,7 +147,7 @@ const PRIBEHY_KONTAKT = { typ: "formular", url: "https://tally.so/r/2jeGZb" };
       box.append(el("div", { class: "stories__note" },
         el("p", {}, el("strong", { text: "Tyhle příběhy jsme si vymysleli. " }),
           "Jména i rodiny jsou smyšlené. Každý příběh ale stojí na skutečném pravidle z novely (tisk 354) nebo z její RIA a ukazuje, co to pravidlo udělá s konkrétním dítětem. Takových dětí jsou tisíce."),
-        el("p", { text: "Skutečné příběhy rodin sem přidáme, jakmile nám je pošlete a schválíte jejich konečné znění." })));
+        el("p", { text: "Skutečné příběhy sem přidáme, až nám je pošle dostatečný počet rodin z důvodu 100% anonymity." })));
     }
     box.append(el("ul", { class: "stories__list" }, list.map((p, i) => card(p, i, list.length))));
   }
