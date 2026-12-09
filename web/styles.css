@@ -1,4 +1,4 @@
-/* Asistent pro každou třídu – prototyp
+/* Společně ve škole – prototyp
    Motiv: školní sešit. Modrý inkoust na textu, červený okraj, kam učitel píše poznámky.
    Červená je vyhrazená pro háčky a škrty, nikde jinde. */
 
@@ -74,42 +74,25 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* HERO */
 .hero { padding: 3.5rem 0 3rem; }
-.hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
-.hero h1 { font-size: var(--step-4); letter-spacing: -.01em; max-width: 18ch; }
+.hero__grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: 3rem; align-items: center; }
+.hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
+/* Heslo jako zápis v sešitě: červený okraj, háček a křížek na okraji */
+.motto { position: relative; margin: 0 0 1.4rem; padding-left: 3.4rem; border-left: 2px solid var(--red); }
+.motto__line { display: block; position: relative; }
+.nw { white-space: nowrap; }
+.motto__line + .motto__line { margin-top: .12em; }
+.motto__mark { position: absolute; left: -3rem; top: .12em; width: .78em; height: .78em; fill: none; stroke: var(--red); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 520px) { .motto { padding-left: 2.6rem; } .motto__mark { left: -2.3rem; } }
+
+/* Tabule s Komenským */
+.board { margin: 0; background: #2f4a40; color: #f2f2ea; border: 12px solid #9c7b55; border-radius: var(--radius-s); padding: 2.4rem 2.2rem 2rem; box-shadow: inset 0 0 40px rgba(0, 0, 0, .25); }
+.board__la { margin: 0; }
+.board__la p { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1.1; }
+.board__cs { margin: .9rem 0 1.6rem; font-family: var(--serif); font-size: var(--step-1); line-height: 1.4; opacity: .92; }
+.board__who { font-size: var(--step--1); letter-spacing: .02em; opacity: .8; border-top: 1px solid rgba(242, 242, 234, .3); padding-top: .7rem; }
 .lede { font-size: var(--step-1); line-height: 1.5; max-width: 40ch; color: var(--text); }
 .hero__links { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
 @media (max-width: 900px) { .hero__grid { grid-template-columns: 1fr; gap: 2rem; } }
-
-.classroom { margin: 0; background: var(--surface); border-radius: var(--radius-m); padding: 1.5rem; box-shadow: 0 1px 0 var(--rule), 0 12px 32px -18px rgba(31, 45, 122, .35); }
-.classroom__control label { font-weight: 600; display: block; margin-bottom: .35rem; }
-.classroom__control output { font-family: var(--serif); font-size: var(--step-1); color: var(--ink); font-variant-numeric: tabular-nums; }
-.classroom input[type=range] { width: 100%; accent-color: var(--ink); height: 2rem; }
-.room { margin: .8rem -.5rem .5rem; }
-.room__legend { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: var(--step--1); color: var(--muted); }
-.room__legend li { display: inline-flex; align-items: center; gap: .4rem; }
-.room__legend i { width: .75rem; height: .75rem; border-radius: 50%; display: inline-block; }
-.room__legend li.is-gone { color: var(--red); }
-.room__legend li.is-gone span { text-decoration: line-through; }
-.room__legend li.is-gone i { background: transparent !important; border: 1.5px dashed var(--red); }
-.room__svg { width: 100%; height: auto; display: block; border-radius: var(--radius-s); }
-.room__chalk { font-family: var(--serif); fill: #f2f2ea; font-size: 22px; font-style: italic; }
-.room__chalk--small { font-size: 15px; font-style: normal; opacity: .85; }
-.room__tag { font-family: var(--sans); font-size: 11px; fill: var(--muted); }
-.room__tag--support { fill: var(--s1); font-weight: 600; }
-.kid { transition: opacity .25s ease; }
-.kid.is-empty .kid__body { opacity: 0; }
-.kid__body { transition: opacity .25s ease; }
-.aide { transition: transform .9s cubic-bezier(.45, 0, .2, 1), opacity .4s ease .5s; }
-.aide.is-gone { opacity: .55; }
-.aide.is-gone .adult__body, .aide.is-gone .adult__head, .aide.is-gone .adult__hair { fill: transparent; stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 3 3; }
-.aide.is-gone text { fill: var(--red); text-decoration: line-through; }
-.room__svg:not(.is-ready) .aide { transition: none; }
-.hours { margin: 0; display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
-.hours__num { font-family: var(--serif); font-size: 3.5rem; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 700; }
-.hours__num.is-zero { color: var(--red); }
-.hours__unit { font-weight: 600; }
-.hours__note { color: var(--muted); font-size: var(--step--1); min-height: 2.6em; margin: .4rem 0 .9rem; max-width: 46ch; }
-.classroom figcaption { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: .7rem; }
 
 /* Sekce */
 .section { padding: 4rem 0; }
@@ -392,7 +375,7 @@ input[type=search] { width: 100%; font: inherit; padding: .6rem .8rem; border: 1
 .foot p { max-width: var(--measure); }
 
 @media print {
-  .top, .classroom__control, .faq__search, .copy { display: none; }
+  .top, .faq__search, .copy { display: none; }
   .section--tint { border: 0; }
   .petition { background: none; color: var(--text); }
   .petition h2 { color: var(--ink); }

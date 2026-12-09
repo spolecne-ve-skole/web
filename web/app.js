@@ -1,4 +1,4 @@
-/* Asistent pro každou třídu – logika stránky. Bez knihoven, funguje i z file://. */
+/* Společně ve škole – logika hlavní stránky. Bez knihoven, funguje i z file://. */
 (() => {
   "use strict";
 
@@ -70,101 +70,6 @@
     for (const r of rows) { r.gross = r.h; r.zeroed = zeroed && r.z && r.h > 0; if (zeroed && r.z) r.h = 0; }
     const total = rows.reduce((s, r) => s + r.h, 0);
     return { rows, total, avgAll, zeroed, hnShare, sdHours: rows[5].h };
-  }
-
-  /* ---------- Hero: třída ---------- */
-  // Pohled ze zadní části třídy: vepředu tabule a učitelka, děti zezadu v lavicích, vpravo dveře.
-  const HAIR = ["#3b2a20", "#6b4428", "#b98a4e", "#1f1b18", "#8a5a33", "#d1a868", "#4a3426"];
-  const TOPS = ["#c9d3e6", "#e7c9b0", "#b9d6cf", "#e3d39a", "#d7bfd8", "#bfcbbd", "#e9b9b0", "#aebfd9"];
-  const SKIN = ["#f1d0b5", "#e0b18e", "#c68b63", "#8d5a3b", "#f5dcc6"];
-  const SUPPORT_SEAT = 2; // dítě se 3. stupněm: první řada, prostřední lavice vlevo
-
-  function person(x, y, { skin, hair, top, scale = 1, cls = "" }) {
-    // dospělý zepředu: hlava, vlasy, tělo
-    const g = svg("g", { class: "adult " + cls, transform: `translate(${x} ${y}) scale(${scale})` });
-    g.append(svg("path", { class: "adult__body", d: "M-15,62 C-15,36 -11,28 0,28 C11,28 15,36 15,62 Z", fill: top }));
-    g.append(svg("circle", { class: "adult__head", cx: 0, cy: 14, r: 11, fill: skin }));
-    g.append(svg("path", { class: "adult__hair", d: "M-11.5,13 C-12,0 12,0 11.5,13 C9,6 -9,6 -11.5,13 Z", fill: hair }));
-    return g;
-  }
-
-  function buildRoom() {
-    const W = 480, H = 440;
-    const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "room__svg" });
-    root.append(svg("rect", { x: 0, y: 0, width: W, height: 132, fill: "#e4e8f1" }));       // zeď
-    root.append(svg("rect", { x: 0, y: 132, width: W, height: H - 132, fill: "#f3f0ea" }));  // podlaha
-    root.append(svg("rect", { x: 0, y: 129, width: W, height: 4, fill: "#d3d8e3" }));        // lišta
-    // tabule
-    root.append(svg("rect", { x: 132, y: 20, width: 220, height: 86, rx: 3, fill: "#9c7b55" }));
-    root.append(svg("rect", { x: 138, y: 26, width: 208, height: 74, rx: 2, fill: "#2f4a40" }));
-    root.append(svg("text", { x: 152, y: 56, class: "room__chalk" }, "Pondělí"));
-    root.append(svg("text", { x: 152, y: 84, class: "room__chalk room__chalk--small" }, "3 + 4 = 7"));
-    // dveře
-    root.append(svg("rect", { x: 418, y: 38, width: 48, height: 94, rx: 2, fill: "#cdb894" }));
-    root.append(svg("circle", { cx: 426, cy: 88, r: 2.5, fill: "#7d6a4c" }));
-    // učitelka u tabule
-    root.append(person(84, 42, { skin: SKIN[0], hair: "#5a3a26", top: "#1f2d7a", scale: 1.3, cls: "teacher" }));
-
-    // lavice a děti, řada po řadě odpředu, aby bližší lavice překryly záda dětí před nimi
-    const cols = [88, 240, 392], rows = [178, 230, 282, 334, 386];
-    const seats = [];
-    rows.forEach((ry) => {
-      const rowG = svg("g");
-      cols.forEach((cx) => rowG.append(svg("rect", { x: cx - 59, y: ry - 14, width: 118, height: 14, rx: 3, fill: "#d9c3a0" })));
-      cols.forEach((cx) => [-28, 28].forEach((dx) => {
-        const i = seats.length, x = cx + dx, y = ry;
-        seats.push({ x, y });
-        const g = svg("g", { class: "kid" + (i === SUPPORT_SEAT ? " kid--support" : "") });
-        g.append(svg("rect", { x: x - 13, y: y + 6, width: 26, height: 6, rx: 2, fill: "#c4ccdc" }));
-        const body = svg("g", { class: "kid__body" });
-        body.append(svg("path", { d: `M${x - 17},${y + 42} C${x - 17},${y + 24} ${x - 11},${y + 17} ${x},${y + 17} C${x + 11},${y + 17} ${x + 17},${y + 24} ${x + 17},${y + 42} Z`, fill: i === SUPPORT_SEAT ? "#2f47b8" : TOPS[(i * 5) % TOPS.length] }));
-        body.append(svg("circle", { cx: x, cy: y + 7, r: 11, fill: HAIR[(i * 3 + 1) % HAIR.length] }));
-        g.append(body);
-        rowG.append(g);
-      }));
-      root.append(rowG);
-    });
-
-    // asistentka: stojí v uličce u dítěte se 3. stupněm, při nule odchází ke dveřím
-    const aide = svg("g", { class: "aide" });
-    aide.append(person(0, 0, { skin: SKIN[2], hair: "#2b211b", top: "#0f8f84", scale: 1.1 }));
-    root.append(aide);
-    const sup = seats[SUPPORT_SEAT];
-    const aideAt = { x: sup.x - 48, y: sup.y - 30 }, doorAt = { x: 442, y: 60 };
-    return { root, seats, aide, aideAt, doorAt };
-  }
-
-  function initHero() {
-    const range = $("#pupils"), out = $("#pupils-out");
-    const num = $("#hours-num"), note = $("#hours-note");
-    const room = buildRoom();
-    $("#room").append(room.root);
-    const kids = [...room.root.querySelectorAll(".kid")];
-    // pořadí obsazování: dítě s podporou vždy, ostatní zepředu dozadu
-    const order = [SUPPORT_SEAT, ...kids.map((_, i) => i).filter((i) => i !== SUPPORT_SEAT)];
-
-    function render() {
-      const n = +range.value;
-      out.value = n; out.textContent = n;
-      const present = new Set(order.slice(0, n));
-      kids.forEach((k, i) => k.classList.toggle("is-empty", !present.has(i)));
-      const c = coef(n);
-      const hours = n < 15 ? 0 : 4.5 * c + 5;
-      const gone = hours === 0;
-      const at = gone ? room.doorAt : room.aideAt;
-      room.aide.style.transform = `translate(${at.x}px, ${at.y}px)`;
-      room.aide.classList.toggle("is-gone", gone);
-      $("#legend-aide").classList.toggle("is-gone", gone);
-      num.textContent = fmt(hours, 1);
-      num.classList.toggle("is-zero", gone);
-      note.textContent = gone
-        ? "Průměr pod 15 dětí: za dítě se 3. stupněm ani za třídu se nepočítá nic. Asistentka odchází. Hodiny zůstanou jen dětem se 4. a 5. stupněm."
-        : `4,5 hodiny za třídu × koeficient ${fmt(c, 1)} a 5 hodin za dítě se 3. stupněm.`;
-      room.root.setAttribute("aria-label", `Třída s ${n} dětmi. ${gone ? "Asistentka odešla ze třídy." : "Asistentka stojí u dítěte se 3. stupněm podpory."}`);
-    }
-    range.addEventListener("input", render);
-    render();
-    requestAnimationFrame(() => room.root.classList.add("is-ready"));
   }
 
   /* ---------- Rozvrh průměrné třídy ---------- */
@@ -841,7 +746,6 @@
     $("#timeline").append(...TIMELINE.map((t) => el("li", { class: t.now ? "is-now" : null }, el("time", { text: t.date }), el("p", { text: t.text }))));
   }
 
-  initHero();
   initCalc();
   initSize();
   initMap();
