@@ -38,8 +38,8 @@ const PRIBEHY = [
     podpora: "4. stupeň, asistentka 24 hodin týdně",
     text: [
       "Když Eliška šla k zápisu, nemluvila s nikým kromě nás. Ve školce proseděla dva roky pod stolem. SPC jí doporučilo 4. stupeň podpory, asistentku na celý týden a individuální vzdělávací plán. Vybrali jsme malou školu, kde ji paní učitelka zná od zápisu.",
-      "Po třech letech Eliška odpovídá u tabule, chodí sama do jídelny a má kamarádku. Asistentka se postupně stahuje. Sedí vzadu a zasáhne, jen když se změní rozvrh nebo je ve třídě hluk. Přesně tak to má fungovat.",
-      "Letos nás čeká kontrolní vyšetření. Psycholožka v SPC říká, že Eliška by dnes spíš odpovídala 3. stupni. Pro nás je to největší úspěch. Jenže škola s průměrem pod 15 žáků za dítě se 3. stupněm podle novely nedostane nic. Z 24 hodin asistentky by bylo nula.",
+      "Po třech letech Eliška odpovídá u tabule, chodí do jídelny a má kamarádku. Všechno to ale stojí na asistentce. Ráno s ní projde rozvrh, protože každá změna, i jiná paní učitelka na tělocvik, ji dokáže vyřadit na celý den. O přestávce ji najde v šatně, kam se schová před hlukem na chodbě. A když se v hodině zasekne, pomůže jí dřív, než to přeroste ve zhroucení, které by jinak paní učitelka řešila na úkor dalších dvanácti dětí.",
+      "Letos nás čeká kontrolní vyšetření. Psycholožka v SPC říká, že Eliška by dnes spíš odpovídala 3. stupni. Pro nás je to největší úspěch. Neznamená to, že asistentku nepotřebuje. Znamená to, že s ní funguje. Jenže škola s průměrem pod 15 žáků za dítě se 3. stupněm podle novely nedostane nic. Z 24 hodin asistentky by bylo nula.",
       "Přistihl jsem se, že přemýšlím, jestli psycholožku nepoprosit, aby Elišku nechala na papíře horší, než je. Tohle by žádný rodič řešit neměl.",
     ],
     hrozi: "Konec asistentky ze dne na den, přesně ve chvíli, kdy se má podpora ubírat postupně. A riziko, že se rozpadne všechno, co Eliška tři roky budovala.",
