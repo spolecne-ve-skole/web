@@ -12,6 +12,7 @@ Nosná myšlenka: stát musí dát podporu všem dětem, které ji potřebují, 
 - `skripty/` – výpočty z veřejných dat MŠMT. Vytvářejí soubory `web/skoly.js` a `web/deti-data.js`.
 - `metodika/` – rešerše zdrojů dat a výzkumu, ze kterých web vychází.
 - `data/` – návod, odkud stáhnout data a jak výpočet zopakovat. Samotná data v repozitáři nejsou.
+- `grafika/` – zdrojová grafika v plném rozlišení. Na web se nenasazuje, web používá zmenšené verze ve `web/images/`.
 
 ## Spuštění na vlastním počítači
 
