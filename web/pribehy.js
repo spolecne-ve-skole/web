@@ -58,25 +58,7 @@ const PRIBEHY_KONTAKT = null;
       box.append(el("p", { class: "stories__empty", text: "První příběhy právě sbíráme. Pošlete nám ten svůj." }));
       return;
     }
-    const track = el("ul", { class: "stories__track", tabindex: "0", "aria-label": "Příběhy rodin, posouvejte do stran" },
-      list.map((p, i) => card(p, i, list.length)));
-    const step = (dir) => () => {
-      const first = track.querySelector(".story");
-      const w = first ? first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
-      track.scrollBy({ left: dir * w, behavior: "smooth" });
-    };
-    const prev = el("button", { class: "stories__btn", type: "button", "aria-label": "Předchozí příběh" }, "←");
-    const next = el("button", { class: "stories__btn", type: "button", "aria-label": "Další příběh" }, "→");
-    prev.addEventListener("click", step(-1));
-    next.addEventListener("click", step(1));
-    const update = () => {
-      prev.disabled = track.scrollLeft <= 8;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
-    };
-    track.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    box.append(track, el("div", { class: "stories__nav" }, prev, next));
-    update();
+    box.append(el("ul", { class: "stories__list" }, list.map((p, i) => card(p, i, list.length))));
   }
 
   function renderSend() {

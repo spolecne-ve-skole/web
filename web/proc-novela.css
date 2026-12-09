@@ -45,4 +45,3 @@ div.arg__no li:last-child { margin-bottom: 0; }
 .contra__but { margin-bottom: .6rem; }
 .contra__src { font-size: .8rem; color: var(--muted); margin: 0; }
 .novela-cta { display: flex; gap: .75rem; flex-wrap: wrap; }
-.nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
