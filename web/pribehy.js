@@ -16,7 +16,7 @@ const PRIBEHY = [];
 
 /* Kam lidé posílají příběhy. Dokud je null, tlačítko se nezobrazí.
    Příklad: { typ: "email", adresa: "pribehy@example.cz" } nebo { typ: "formular", url: "https://…" } */
-const PRIBEHY_KONTAKT = null;
+const PRIBEHY_KONTAKT = { typ: "formular", url: "https://tally.so/r/2jeGZb" };
 
 (() => {
   "use strict";
