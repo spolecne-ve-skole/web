@@ -11,6 +11,7 @@
 .story__meta span { display: block; }
 .story__text p { margin: 0 0 .8em; max-width: var(--measure); }
 .story__risk { margin: .4rem 0 0; padding-top: .8rem; border-top: 1px solid var(--rule); color: var(--red); font-family: var(--serif); font-style: italic; }
+.story__img { display: block; width: calc(100% + 3.2rem); max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: -1.5rem -1.6rem 1.2rem; border-radius: var(--radius-s) var(--radius-s) 0 0; background: var(--paper); }
 .story__badge { display: inline-block; margin: 0 0 .9rem; padding: .15rem .6rem; border: 2px solid currentColor; border-radius: 4px; color: var(--red); opacity: .8; font-family: var(--serif); font-weight: 700; font-size: var(--step--1); letter-spacing: .02em; transform: rotate(-3deg); transform-origin: left center; }
 .story--model { border-left-style: dashed; }
 .story__rule { margin: .8rem 0 0; font-size: var(--step--1); color: var(--muted); }

@@ -11,10 +11,12 @@
      text: ["Odstavec.", "Další odstavec."],
      hrozi: "Co rodině hrozí po novele, jednou nebo dvěma větami."
    }
+   Volitelně: id: "ondra" (krátké, bez diakritiky), obrazek: "images/pribehy/ondra.webp" a obrazekPopis: "co je na obrázku".
    Modelový (vymyšlený) příběh má navíc model: true, pravidlo: "které pravidlo novely to způsobí" a odkaz do rozboru.
 */
 const PRIBEHY = [
   {
+    id: "ondra",
     model: true,
     nadpis: "Kdyby se do vesnice přistěhovala jedna rodina, Ondra by asistentku měl.",
     kdo: "maminka Ondry, 8 let, ADHD a dyslexie",
@@ -31,6 +33,7 @@ const PRIBEHY = [
     odkaz: "proc-novela.html#a8",
   },
   {
+    id: "eliska",
     model: true,
     nadpis: "Eliška se zlepšila. Za odměnu přijde o asistentku.",
     kdo: "tatínek Elišky, 10 let, porucha autistického spektra",
@@ -47,6 +50,7 @@ const PRIBEHY = [
     odkaz: "proc-novela.html#a7",
   },
   {
+    id: "kuba",
     model: true,
     nadpis: "Než Kuba dostane asistenta, musí nejdřív rok selhávat.",
     kdo: "maminka Kuby, 6 let, vývojová dysfázie",
@@ -63,6 +67,7 @@ const PRIBEHY = [
     odkaz: "proc-novela.html#a5",
   },
   {
+    id: "bara",
     model: true,
     nadpis: "Asistentka hlídá Bářiny záchvaty. Teď bude patřit celé třídě.",
     kdo: "maminka Báry, 9 let, epilepsie a porucha pozornosti",
@@ -79,6 +84,7 @@ const PRIBEHY = [
     odkaz: "proc-novela.html#a1",
   },
   {
+    id: "patrik",
     model: true,
     nadpis: "Kde je podpory potřeba nejvíc, dostanou jí méně.",
     kdo: "maminka Patrika, 11 let, ADHD a poruchy chování",
@@ -123,7 +129,8 @@ const PRIBEHY_KONTAKT = { typ: "formular", url: "https://tally.so/r/2jeGZb" };
   ].join("\n");
 
   function card(p, i, n) {
-    return el("li", { class: "story" + (p.model ? " story--model" : ""), "aria-label": `Příběh ${i + 1} z ${n}` },
+    return el("li", { class: "story" + (p.model ? " story--model" : ""), id: p.id ? `pribeh-${p.id}` : null, "aria-label": `Příběh ${i + 1} z ${n}` },
+      p.obrazek ? el("img", { class: "story__img", src: p.obrazek, alt: p.obrazekPopis || "", width: "1500", height: "1000", loading: "lazy", decoding: "async" }) : null,
       p.model ? el("p", { class: "story__badge", text: "Modelový příběh" }) : null,
       el("h3", { class: "story__title", text: p.nadpis }),
       el("p", { class: "story__meta" },
