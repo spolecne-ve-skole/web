@@ -125,7 +125,7 @@ const PRIBEHY = [
       "Paní ředitelka už řekla, že asistentů bude méně. Které děti o ně přijdou, zatím neví.",
     ],
     hrozi: "Méně asistentů tam, kde je dětí s potížemi nejvíc. Pro Patrika návrat k poznámkám, vyloučení z vyučování a nakonec možná přestup do speciální školy.",
-    pravidlo: "Nad 10 % žáků z rodin v hmotné nouzi se škole snižují koeficienty potřebnosti, podle RIA na polovinu.",
+    pravidlo: "Nad 10 % žáků z rodin v hmotné nouzi se škole krátí hodiny za potřebnost, i za děti se 3. stupněm. Když je v hmotné nouzi každé sedmé dítě (14 %), asi o pětinu, od 20 % na polovinu.",
     odkaz: "proc-novela.html#a6",
   },
 ];
