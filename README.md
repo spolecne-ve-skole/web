@@ -7,12 +7,18 @@ Nosná myšlenka: stát musí dát podporu všem dětem, které ji potřebují, 
 ## Co tu je
 
 - `web/` – celý web. Čisté HTML, CSS a JavaScript, bez sestavování a bez knihoven. Podrobnosti v [`web/README.md`](web/README.md).
-  - `index.html` – úvod, co na novele podporujeme, kalkulačka pro konkrétní školu, argumenty, grafy, časová osa.
+  - `index.html` – úvodní stránka: co na novele podporujeme, kalkulačka pro konkrétní školu, rozcestník, časová osa.
+  - `proc-novela.html` – rozbor argumentů vlády k novele.
+  - `fakta.html` – fakta a mýty o společném vzdělávání.
   - `deti.html` – „My, děti“: kolik dětí potřebuje asistenta, stupně podpory, speciální školy, kraje.
-- `skripty/` – výpočty z veřejných dat MŠMT. Vytvářejí soubory `web/skoly.js` a `web/deti-data.js`.
+  - `pribehy.html` a `pribehy/` – příběhy rodin a formulář pro poslání příběhu.
+  - `petice.html`, `o-nas.html` – požadavky petice a kdo za iniciativou stojí.
+- `skripty/` – výpočty z veřejných dat MŠMT (`web/skoly.js`, `web/deti-data.js`) a generátor stránek příběhů (`pribehy.mjs`).
 - `metodika/` – rešerše zdrojů dat a výzkumu, ze kterých web vychází.
 - `data/` – návod, odkud stáhnout data a jak výpočet zopakovat. Samotná data v repozitáři nejsou.
 - `grafika/` – zdrojová grafika v plném rozlišení. Na web se nenasazuje, web používá zmenšené verze ve `web/images/`.
+
+Pokyny pro AI agenty: [`AGENTS.md`](AGENTS.md).
 
 ## Spuštění na vlastním počítači
 

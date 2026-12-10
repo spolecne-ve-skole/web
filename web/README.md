@@ -37,4 +37,7 @@ Web je cesta: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), i
 - Data jsou k 30. 9. 2025. Výkaz k 30. 9. 2026 zatím na DSIA není.
 - Písma jsou systémová (Charter na Macu, jinde Cambria nebo Georgia), takže se vzhled mezi zařízeními liší.
 - Odkaz na podpis petice zatím není, `petice.html` ukazuje jen požadavky.
+- Náhledový obrázek pro sdílení (og:image) mají zatím jen stránky příběhů.
+- Kalkulačka snižuje hodiny za hmotnou nouzi postupně (polovina až při 20 %), RIA a rozbor říkají „nad 10 % na polovinu“.
+- Na stránce Kdo jsme jsou zatím ukázková, vymyšlená jména (`ukazka: true`).
 - Volná místa ve speciálních školách jsou z rejstříku (nejvyšší povolený počet žáků), tedy horní mez, ne skutečně obsazené učebny a učitelé. Rejstřík je k prosinci 2026, žáci k 30. 9. 2025.

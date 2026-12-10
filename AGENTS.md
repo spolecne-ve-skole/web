@@ -1,0 +1,32 @@
+# Pokyny pro AI agenty (Codex, Claude)
+
+Web rodičovské iniciativy Společně ve škole k novele školského zákona o asistentech pedagoga (sněmovní tisk 354). Strategie, úkoly a soukromé podklady jsou v soukromém repozitáři `spolecne-ve-skole/podklady` (na disku `../spolecne-ve-skole`). Začněte souborem `../spolecne-ve-skole/AGENTS.md` a úkolníčkem `../spolecne-ve-skole/06-ukoly.md`.
+
+## Jak web funguje
+
+- Čisté HTML, CSS a JS bez sestavování a bez knihoven. Popis souborů: [`web/README.md`](web/README.md).
+- Nasazení: push do `main` → GitHub Actions (`.github/workflows/pages.yml`) → https://spolecneveskole.cz. Při nasazení se spouští `node skripty/pribehy.mjs`.
+- Mapa stránek je cesta návštěvníka: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), informovat (`fakta.html`, `deti.html`), dojmout (`pribehy.html`), podepsat (`petice.html`). `o-nas.html` je v patičce.
+- Menu a patička jsou v každém HTML souboru zvlášť a navíc v šabloně `skripty/pribehy.mjs`. Při změně upravte všechny.
+
+## Pravidla, která se snadno poruší
+
+- **Cache:** po každé změně CSS, JS nebo dat zvyšte `?v=…` u `<link>` a `<script>` ve všech HTML, které soubor načítají. Jinak návštěvníci dostanou starou verzi.
+- **Generované soubory ručně neupravujte:** `web/skoly.js` (`skripty/skoly_js.py`), `web/deti-data.js` (`skripty/deti.py`), `web/pribehy/*.html` (`skripty/pribehy.mjs`). Postup je v `data/README.md`.
+- **Práh 5 dětí:** údaje o dětech s podporou a hodinách asistentů za jednotlivou školu jen při aspoň 5 dětech, jinak `null` (ani nula). Jde o ochranu dětí v malých školách.
+- **Tvrzení:** co tvrdí vláda a RIA o novele, rozebírá `proc-novela.html`. Co se říká o inkluzi obecně, je v mapě na `fakta.html` (`CARDS` v `data.js`). Karta s polem `rozbor` je jen odkazem do rozboru. Každé tvrzení je na jednom místě.
+- **Zdroje:** každé tvrzení má zdroj (zákon, důvodová zpráva a RIA, MŠMT, ČŠI, výzkum). Vlastní výpočet označte. Doslovné citace jen ověřené v původním dokumentu, jinak „shrnutí stanoviska“.
+- **Ukázková data:** modelové příběhy (`model: true` v `pribehy-data.js`) a ukázkoví lidé a organizace (`ukazka: true` v `o-nas-data.js`) jsou vymyšlené a na webu viditelně označené. Nic vymyšleného nesmí vypadat jako skutečné. Žádná skutečná jména bez výslovného souhlasu.
+- **Do spuštění:** všechny stránky mají `noindex` a v patičce „Pracovní prototyp, neveřejné“. Neodstraňovat bez pokynu.
+- **Commity:** autor s noreply e-mailem GitHubu, ne pracovním. Před commitem `git status`: na repozitáři pracuje víc agentů, cizí rozdělanou práci necommitujte naslepo.
+
+## Tón a texty
+
+- Česky, krátké věty, konkrétně. Žádné nadsázky, které by oponent snadno vyvrátil.
+- „Směr ano, parametry takhle ne.“ Dobré části novely otevřeně podporujeme. Úvodní stránka musí sedět příznivci i odpůrci inkluze: ukazuje, co je v systému špatně tak jako tak a co novela ještě zhorší.
+- Nestranicky, napříč diagnózami, se školami, ne proti nim.
+- Vzhled: motiv školního sešitu (modrý inkoust, červený okraj). Bez křiklavých žlutých rámečků, bez generických „SaaS“ karet.
+
+## Ověření před pushem
+
+Spusťte `python3 -m http.server 8766` ve složce `web/`, projděte změněné stránky na šířce 1280 i 390 px a zkontrolujte, že nic nepřetéká do strany a v konzoli nejsou chyby. Kalkulačka: vyberte školu a ověřte, že se čísla spočítají.
