@@ -12,9 +12,9 @@ Web rodičovské iniciativy Společně ve škole k novele školského zákona o 
 ## Pravidla, která se snadno poruší
 
 - **Cache:** po každé změně CSS, JS nebo dat zvyšte `?v=…` u `<link>` a `<script>` ve všech HTML, které soubor načítají. Jinak návštěvníci dostanou starou verzi.
-- **Generované soubory ručně neupravujte:** `web/skoly.js` (`skripty/skoly_js.py`), `web/deti-data.js` (`skripty/deti.py`), `web/pribehy/*.html` (`skripty/pribehy.mjs`). Postup je v `data/README.md`.
+- **Generované soubory ručně neupravujte:** `web/skoly.js` (`skripty/skoly_js.py`), `web/deti-data.js` (`skripty/deti.py`), `web/pribehy/*.html` (`skripty/pribehy.mjs`) a `web/fakta/*.html` (`skripty/fakta.mjs`). Postup je v `data/README.md` a `web/README.md`.
 - **Práh 5 dětí:** údaje o dětech s podporou a hodinách asistentů za jednotlivou školu jen při aspoň 5 dětech, jinak `null` (ani nula). Jde o ochranu dětí v malých školách.
-- **Tvrzení:** co tvrdí vláda a RIA o novele, rozebírá `proc-novela.html`. Co se říká o inkluzi obecně, je v mapě na `fakta.html` (`CARDS` v `data.js`). Karta s polem `rozbor` je jen odkazem do rozboru. Každé tvrzení je na jednom místě.
+- **Tvrzení:** co tvrdí vláda a RIA o novele, rozebírá `proc-novela.html`. Otázky o inkluzi obecně jsou v `fakta-data.js`; přehled je na `fakta.html` a podrobné stránky v `fakta/` vyrábí `skripty/fakta.mjs`. Každé tvrzení je na jednom místě.
 - **Zdroje:** každé tvrzení má zdroj (zákon, důvodová zpráva a RIA, MŠMT, ČŠI, výzkum). Vlastní výpočet označte. Doslovné citace jen ověřené v původním dokumentu, jinak „shrnutí stanoviska“.
 - **Ukázková data:** modelové příběhy (`model: true` v `pribehy-data.js`) a ukázkoví lidé a organizace (`ukazka: true` v `o-nas-data.js`) jsou vymyšlené a na webu viditelně označené. Nic vymyšleného nesmí vypadat jako skutečné. Žádná skutečná jména bez výslovného souhlasu.
 - **Do spuštění:** všechny stránky mají `noindex` a v patičce „Pracovní prototyp, neveřejné“. Neodstraňovat bez pokynu.

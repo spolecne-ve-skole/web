@@ -26,6 +26,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Stránky příběhů z web/pribehy-data.js
         run: node skripty/pribehy.mjs
+      - name: Podrobné stránky faktů z web/fakta-data.js
+        run: node skripty/fakta.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web

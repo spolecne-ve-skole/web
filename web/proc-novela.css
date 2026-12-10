@@ -1,38 +1,51 @@
 /* Stránka Proč novela: argument, co platí (inkoust), co nesedí (červený okraj sešitu) */
 .novela-hero { padding: 3.5rem 0 2.5rem; }
 .novela-hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
+.novela-hero .lede { max-width: 70ch; }
 .novela-hero .nw { white-space: nowrap; }
-.novela-meta { font-size: var(--step--1); color: var(--muted); max-width: var(--measure); }
+
+.novela-docs { max-width: 58rem; margin-top: 1.8rem; padding: 1.4rem 1.5rem 1.5rem; background: var(--surface); border: 1px solid var(--rule); border-left: 5px solid var(--ink); border-radius: var(--radius-m); }
+.novela-docs__label { margin: 0 0 .35rem; color: var(--red); font-size: var(--step--1); font-weight: 700; text-transform: uppercase; letter-spacing: .035em; }
+.novela-docs h2 { margin: 0 0 .45rem; font-size: var(--step-1); }
+.novela-docs > p:not(.novela-docs__label) { max-width: var(--measure); margin: 0; line-height: 1.55; }
+.novela-docs__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1.1rem; }
+.novela-docs__links a { display: flex; flex-direction: column; gap: .2rem; padding: .8rem 1rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius-s); color: var(--ink); text-decoration: none; }
+.novela-docs__links a:hover { border-color: var(--ink); }
+.novela-docs__links strong::after { content: " ↗"; }
+.novela-docs__links span { color: var(--muted); font-size: var(--step--1); line-height: 1.35; }
+@media (max-width: 650px) { .novela-docs__links { grid-template-columns: 1fr; } }
 
 .claims { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+.claims__title { margin: 0 0 .7rem; font-family: var(--serif); color: var(--ink); font-size: var(--step-1); font-weight: 700; }
 .claims ol { margin: 0; padding: 0 0 0 1.6rem; columns: 2 22rem; column-gap: 3rem; }
 .claims li { break-inside: avoid; padding: .2rem 0; color: var(--muted); }
 .claims a { color: var(--ink); text-decoration: none; }
 .claims a:hover { text-decoration: underline; }
 
-.args { padding-top: 1rem; }
-.arg { padding: 2.6rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 4.5rem; }
-.arg:first-child { border-top: 0; padding-top: 0; }
-.arg h2 { font-size: var(--step-2); max-width: 38ch; display: flex; gap: .8rem; align-items: baseline; }
-.arg__num { flex: none; font-family: var(--sans); font-size: var(--step--1); font-weight: 700; color: var(--muted); min-width: 1.6rem; }
-.arg h2 .arg__num { transform: translateY(-.15em); }
-.arg__who { color: var(--muted); max-width: var(--measure); margin-left: 2.4rem; }
-.arg__quote { margin: 0 0 1.6rem 2.4rem; max-width: 52ch; }
+.args { padding-top: 2rem; background: var(--paper); }
+.arg { padding: clamp(1.35rem, 3vw, 2.4rem); margin-bottom: 1.4rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-m); scroll-margin-top: 4.5rem; }
+.arg h2 { font-size: var(--step-2); display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: .85rem; align-items: start; }
+.arg__num { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--sans); font-size: var(--step--1); font-weight: 700; line-height: 1; }
+.arg__who { color: var(--muted); max-width: var(--measure); margin: -.25rem 0 1rem 3.1rem; }
+.arg__quote { margin: 0 0 1.35rem 3.1rem; padding-left: 1rem; border-left: 3px solid var(--ink); max-width: 58ch; }
 .arg__quote p { margin: 0; font-family: var(--serif); font-style: italic; font-size: var(--step-1); line-height: 1.4; color: var(--ink); }
 .arg__quote footer { margin-top: .35rem; font-size: var(--step--1); color: var(--muted); }
 .arg__quote--critic { margin-top: 1.6rem; margin-bottom: 0; }
 .arg__quote--critic p { color: var(--text); }
 
-.arg__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.5rem; margin-left: 2.4rem; }
+.arg__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: 1rem; margin-left: 3.1rem; }
+.arg__yes, div.arg__no { padding: 1.2rem 1.25rem; border-radius: var(--radius-s); }
+.arg__yes { background: rgba(31, 45, 122, .055); }
 .arg__grid h3 { font-family: var(--sans); font-size: var(--step--1); font-weight: 700; margin: 0 0 .5rem; }
 .arg__yes h3 { color: var(--ink); }
 .arg__yes p { margin: 0; }
-div.arg__no { padding-left: 1.4rem; border-left: 2px solid var(--red); }
+div.arg__no { border-left: 4px solid var(--red); background: #fff8f9; }
 div.arg__no h3 { color: var(--red); }
 div.arg__no ul { margin: 0; padding: 0; list-style: none; }
-div.arg__no li { margin: 0 0 .7rem; }
+div.arg__no li { position: relative; margin: 0 0 .75rem; padding-left: 1rem; }
+div.arg__no li::before { content: ""; position: absolute; left: 0; top: .65em; width: .38rem; height: .38rem; border-radius: 50%; background: var(--red); }
 div.arg__no li:last-child { margin-bottom: 0; }
-.arg__src { margin: 1.4rem 0 0 2.4rem; font-size: .8rem; color: var(--muted); }
+.arg__src { margin: 1.25rem 0 0 3.1rem; font-size: .8rem; color: var(--muted); }
 @media (max-width: 760px) {
   .arg__who, .arg__quote, .arg__grid, .arg__src { margin-left: 0; }
   .arg__grid { grid-template-columns: 1fr; gap: 1.4rem; }
@@ -44,4 +57,15 @@ div.arg__no li:last-child { margin-bottom: 0; }
 .contra__said { font-family: var(--serif); font-style: italic; font-size: var(--step-1); line-height: 1.35; color: var(--ink); margin-bottom: .6rem; }
 .contra__but { margin-bottom: .6rem; }
 .contra__src { font-size: .8rem; color: var(--muted); margin: 0; }
-.novela-cta { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+.timing { display: grid; grid-template-columns: minmax(16.5rem, 17rem) minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: start; margin-bottom: clamp(3rem, 7vw, 5rem); padding: clamp(1.4rem, 4vw, 2.4rem); background: var(--surface); border: 1px solid var(--rule); border-left: 5px solid var(--red); border-radius: var(--radius-m); }
+.timing__date { display: flex; flex-direction: column; padding-top: .2rem; color: var(--ink); }
+.timing__date strong { font-family: var(--serif); font-size: clamp(2.15rem, 3.5vw, 3rem); line-height: 1; letter-spacing: -.025em; white-space: nowrap; }
+.timing__date span { margin-top: .45rem; color: var(--muted); font-size: var(--step--1); font-weight: 700; text-transform: uppercase; letter-spacing: .035em; }
+.timing__label { margin: 0 0 .4rem; color: var(--red); font-size: var(--step--1); font-weight: 700; text-transform: uppercase; letter-spacing: .035em; }
+.timing h2 { margin: 0 0 .8rem; font-size: var(--step-2); }
+.timing p:not(.timing__label, .timing__src) { max-width: 68ch; }
+.timing__src { margin: 1.1rem 0 0; color: var(--muted); font-size: .8rem; }
+@media (max-width: 800px) {
+  .timing { grid-template-columns: 1fr; gap: 1.2rem; }
+}

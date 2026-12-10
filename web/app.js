@@ -221,6 +221,7 @@
       state.source = { kind: "type", id, name: info.name, t };
       state.estimate = "Počty dětí jsou průměr škol tohoto typu. Pokud víte, kolik jich je ve vaší škole, přepište je.";
       $("#find").value = "";
+      setSchoolParam(null);
       markType(id); applyChild(); render();
     }
 
@@ -229,6 +230,18 @@
     const index = SKOLY.map((s) => norm(`${s[14] || ""} ${s[0]} ${s[1]}`));
     // Název školy z rejstříku (s[14]); obec připojíme, jen když v názvu není. Bez názvu obec a ulice.
     const schoolLabel = (s) => !s[14] ? `${s[0]}, ${s[1]}` : norm(s[14]).includes(norm(s[0])) ? s[14] : `${s[14]}, ${s[0]}`;
+    // Název + obec + adresa tvoří stabilní a jednoznačný klíč pro sdílený odkaz na školu.
+    const schoolKey = (s) => `${s[14] || ""}|${s[0]}|${s[1]}`;
+    function setSchoolParam(value) {
+      try {
+        const url = new URL(location.href);
+        if (value) url.searchParams.set("skola", value);
+        else url.searchParams.delete("skola");
+        history.replaceState(null, "", url);
+      } catch (_) {
+        // Kalkulačka funguje i v prohlížečích, které nepovolí změnit lokální file:// adresu.
+      }
+    }
     let hits = [], active = -1;
     function closeList() { list.hidden = true; find.setAttribute("aria-expanded", "false"); find.removeAttribute("aria-activedescendant"); active = -1; }
     function showList() {
@@ -279,6 +292,7 @@
       state.estimate = (gaps.length ? `Počet ${gaps.join(" a ")} nezveřejňujeme, protože jich je méně než 5, nebo žádné. Pokud ho znáte, doplňte ho. ` : "")
         + (s45 === null ? "Každé dítě se 4. nebo 5. stupněm znamená pro školu 24 hodin asistenta týdně." : "");
       find.value = schoolLabel(s);
+      setSchoolParam(schoolKey(s));
       state.source.group = GROUP_OF[s[13]] || null;
       closeList(); markType(null, state.source.group); applyChild(); syncNow(); render();
     }
@@ -447,7 +461,13 @@
       tf.replaceChildren(el("tr", {}, el("td", { text: "Celkem" }), el("td", { class: "num", text: fmt(r.total, 1) })));
     }
 
-    pickType(TYPE_INFO[0].id);
+    let requestedSchool = null;
+    try { requestedSchool = new URLSearchParams(location.search).get("skola"); } catch (_) {}
+    const requestedSchoolIndex = requestedSchool
+      ? SKOLY.findIndex((s) => norm(schoolKey(s)) === norm(requestedSchool) || norm(schoolLabel(s)) === norm(requestedSchool))
+      : -1;
+    if (requestedSchoolIndex >= 0) pickSchool(requestedSchoolIndex);
+    else pickType(TYPE_INFO[0].id);
   }
 
   /* ---------- Graf: úbytek podle velikosti školy ---------- */
@@ -494,139 +514,6 @@
     for (const b of SIZE_BANDS) tb.append(el("tr", {}, el("td", { text: b.label }), ...[b.n, b.under15, b.now, b.nov].map((v) => el("td", { class: "num", text: fmt(v, 0) })), el("td", { class: "num", text: `−${fmt((1 - b.nov / b.now) * 100, 0)} %` })));
     t.append(tb);
     $("#table-size").append(t);
-  }
-
-  /* ---------- Mapa argumentů a FAQ (fakta.html) ---------- */
-  // Tvrzení o samotné novele (pole rozbor) rozebírá proc-novela.html; v mapě a FAQ jsou jen mýty o celém tématu.
-  const MYTHS = CARDS.filter((c) => !c.rozbor);
-  const branchName = (id) => (BRANCHES.find((b) => b.id === id) || {}).name || "";
-
-  function renderCard(c, focus) {
-    const card = $("#card");
-    card.innerHTML = "";
-    const url = location.href.split("#")[0] + "#karta-" + c.id;
-    const copyBtn = el("button", { class: "copy", type: "button", text: "Kopírovat odpověď" });
-    copyBtn.addEventListener("click", () => copy(`${c.short} Víc: ${url}`, copyBtn, "Odpověď zkopírována"));
-    const linkBtn = el("button", { class: "copy", type: "button", text: "Kopírovat odkaz" });
-    linkBtn.addEventListener("click", () => copy(url, linkBtn, "Odkaz zkopírován"));
-
-    card.append(...[
-      el("p", { class: "card__branch", text: branchName(c.branch) }),
-      el("p", { class: "card__claim", text: c.claim }),
-      el("h4", { text: "Krátká odpověď" }),
-      el("p", { class: "card__short", text: c.short }),
-      el("div", { class: "card__actions" }, copyBtn, linkBtn),
-      c.truth ? [el("h4", { text: "Co je na tom pravdy" }), el("p", { class: "card__truth", text: c.truth })] : null,
-      c.data && c.data.length ? [el("h4", { text: "Co říkají data" }), el("ul", {}, c.data.map((d) => el("li", { text: d })))] : null,
-      c.chart ? el("p", {}, el("a", { href: c.chart === "pisa-countries" ? "#chart-countries" : "#chart-cz", text: "Podívat se na graf" })) : null,
-      c.detail ? el("p", { class: "card__detail" }, el("a", { href: c.detail.href, text: c.detail.text })) : null,
-      c.t354 ? [el("h4", { text: "Co to znamená pro novelu" }), el("p", { text: c.t354 })] : null,
-      el("h4", { text: "Zdroje" }),
-      el("ul", { class: "card__sources" }, c.sources.map((k) => SRC[k] ? el("li", {}, el("a", { href: SRC[k].url, rel: "noopener", target: "_blank", text: SRC[k].label })) : null)),
-      c.verify ? el("p", { class: "card__verify", text: "Prototyp: " + c.verify }) : null,
-    ].flat().filter(Boolean));
-    document.querySelectorAll(".claim").forEach((g) => g.classList.toggle("is-active", g.dataset.id === c.id));
-    if (focus) card.focus({ preventScroll: true });
-  }
-
-  async function copy(text, btn, doneText) {
-    try { await navigator.clipboard.writeText(text); }
-    catch { const t = el("textarea"); t.value = text; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
-    const orig = btn.textContent;
-    btn.textContent = doneText; btn.dataset.done = "";
-    setTimeout(() => { btn.textContent = orig; delete btn.dataset.done; }, 1800);
-  }
-
-  function initMap() {
-    const W = 700, PW = 240, PH = 30, GAP = 6, LABEL = 28, BLOCK_GAP = 24;
-    const left = ["vysledky", "kdo"], right = ["lide", "trida", "penize"];
-    const colHeight = (ids) => ids.reduce((s, id) => s + LABEL + MYTHS.filter((c) => c.branch === id).length * (PH + GAP), 0) + BLOCK_GAP * (ids.length - 1);
-    const H = Math.max(colHeight(left), colHeight(right)) + 10;
-    const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "presentation" });
-    const hub = { x: W / 2, y: H / 2, r: 54 };
-    const links = svg("g"), nodes = svg("g");
-    root.append(links, nodes);
-
-    const g = svg("g", { class: "hub" });
-    g.append(svg("circle", { cx: hub.x, cy: hub.y, r: hub.r, fill: "#fff", stroke: "#1f2d7a", "stroke-width": 2 }));
-    g.append(svg("text", { x: hub.x, y: hub.y - 4, "text-anchor": "middle", "font-size": 16 }, "Co se říká"));
-    g.append(svg("text", { x: hub.x, y: hub.y + 16, "text-anchor": "middle", "font-size": 13, fill: "#535a72", "font-weight": 400 }, `${MYTHS.length} tvrzení`));
-    nodes.append(g);
-
-    function column(ids, x, side) {
-      let y = (H - colHeight(ids)) / 2;
-      for (const id of ids) {
-        const items = MYTHS.filter((c) => c.branch === id);
-        const anchorX = side === "left" ? x + PW : x;
-        const labelY = y + 17;
-        nodes.append(svg("text", { class: "branch-label", x: side === "left" ? x + PW : x, y: labelY, "text-anchor": side === "left" ? "end" : "start" }, branchName(id)));
-        const blockMid = y + (LABEL + items.length * (PH + GAP)) / 2;
-        const hx = side === "left" ? hub.x - hub.r : hub.x + hub.r;
-        const bx = side === "left" ? anchorX + 10 : anchorX - 10;
-        const mx = (hx + bx) / 2;
-        links.append(svg("path", { class: "link", d: `M${hx},${hub.y} C${mx},${hub.y} ${mx},${blockMid} ${bx},${blockMid}` }));
-        y += LABEL;
-        for (const c of items) {
-          const cg = svg("g", { class: "claim", tabindex: 0, role: "button", "aria-label": c.claim, "data-id": c.id });
-          cg.append(svg("rect", { x, y, width: PW, height: PH, rx: 6 }));
-          cg.append(svg("text", { x: side === "left" ? x + PW - 10 : x + 10, y: y + PH / 2 + 4.5, "text-anchor": side === "left" ? "end" : "start" }, c.label));
-          const pick = () => { renderCard(c, true); history.replaceState(null, "", "#karta-" + c.id); };
-          cg.addEventListener("click", pick);
-          cg.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
-          nodes.append(cg);
-          y += PH + GAP;
-        }
-        y += BLOCK_GAP;
-      }
-    }
-    column(left, 0, "left");
-    column(right, W - PW, "right");
-    $("#argmap").append(root);
-  }
-
-  function initFaq() {
-    const list = $("#faq-list"), q = $("#q");
-    function render() {
-      const term = norm(q.value.trim());
-      list.innerHTML = "";
-      let count = 0;
-      for (const b of BRANCHES) {
-        const items = MYTHS.filter((c) => c.branch === b.id && (!term || norm([c.claim, c.label, c.short, c.truth || "", (c.data || []).join(" ")].join(" ")).includes(term)));
-        if (!items.length) continue;
-        count += items.length;
-        list.append(el("div", { class: "faq__group" }, el("h3", { text: b.name }),
-          items.map((c) => {
-            const d = el("details", { class: "faq__item", id: "faq-" + c.id },
-              el("summary", { text: c.claim }),
-              el("div", { class: "faq__body" },
-                el("p", { text: c.short }),
-                c.truth ? el("p", { class: "card__truth", text: c.truth }) : null,
-                el("p", {}, el("a", { href: "#karta-" + c.id, text: "Data a zdroje" }))));
-            return d;
-          })));
-      }
-      if (!count) list.append(el("p", { class: "faq__empty", text: "Takové tvrzení zatím v mapě nemáme. Zkuste jiné slovo." }));
-    }
-    q.addEventListener("input", render);
-    list.addEventListener("click", (e) => {
-      const a = e.target.closest("a[href^='#karta-']");
-      if (!a) return;
-      e.preventDefault();
-      openFromHash(a.getAttribute("href"));
-    });
-    render();
-  }
-
-  function openFromHash(hash) {
-    const m = /^#karta-(.+)$/.exec(hash || "");
-    if (!m) return false;
-    const c = MYTHS.find((x) => x.id === m[1]);
-    if (!c) return false;
-    renderCard(c, false);
-    history.replaceState(null, "", "#karta-" + c.id);
-    const target = window.matchMedia("(max-width: 700px)").matches ? $("#card") : $("#argumenty");
-    target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    return true;
   }
 
   /* ---------- Tooltip ---------- */
@@ -751,28 +638,15 @@
     $("#timeline").append(...TIMELINE.map((t) => el("li", { class: t.now ? "is-now" : null }, el("time", { text: t.date }), el("p", { text: t.text }))));
   }
 
-  // Tvrzení o novele: odkazy do rozboru novely
-  function initNovelaClaims() {
-    $("#novela-claims").append(...CARDS.filter((c) => c.rozbor).map((c) =>
-      el("li", {}, el("a", { href: "proc-novela.html" + c.rozbor, text: c.claim }))));
-  }
-
-  // Mapa argumentů se přestěhovala z úvodní stránky na fakta.html: staré odkazy index.html#karta-… přesměrujeme.
-  if (!$("#argmap") && /^#(karta-|argumenty$)/.test(location.hash)) { location.replace("fakta.html" + location.hash); return; }
+  // Staré odkazy z úvodní stránky pošleme na nový přehled, který je přesměruje na správné téma.
+  if (/^#(karta-|argumenty$)/.test(location.hash)) { location.replace("fakta.html" + location.hash); return; }
 
   // Každá stránka spustí jen to, co na ní je.
   const run = (sel, fn) => { if ($(sel)) fn(); };
   run("#calc", initCalc);
   run("#plot-size", initSize);
-  run("#argmap", initMap);
-  run("#faq-list", initFaq);
   run("#plot-countries", initCountries);
   run("#plot-cz", initCz);
   run("#quotes", initQuotes);
   run("#timeline", initTimeline);
-  run("#novela-claims", initNovelaClaims);
-  run("#card", () => {
-    if (!openFromHash(location.hash)) renderCard(MYTHS[0], false);
-    window.addEventListener("hashchange", () => openFromHash(location.hash));
-  });
 })();
