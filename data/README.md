@@ -23,7 +23,7 @@ python3 skripty/xlsx2csv.py data/raw/R13_2025.xlsx data/csv v1325_3
 
 # kalkulačka: profil každé školy a typické školy
 python3 skripty/skoly.py data/csv                      # vytvoří data/skoly_rows.json a data/skoly_typy.json
-python3 skripty/skoly_js.py data/csv web/skoly.js data/skoly_typy.json
+python3 skripty/skoly_js.py data/csv web/skoly.js data/skoly_typy.json data/raw/RSSZ-cela-CR.jsonld   # rejstřík: názvy škol
 
 # stránka My, děti: součty za ČR a kraje
 python3 skripty/deti.py data/csv data/raw/RSSZ-cela-CR.jsonld > web/deti-data.js

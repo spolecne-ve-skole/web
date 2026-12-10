@@ -5,6 +5,18 @@ import csv, json, sys, re
 from collections import defaultdict
 MIN = 5
 D, OUT, TYPY = sys.argv[1], sys.argv[2], sys.argv[3]
+RSSZ = sys.argv[4] if len(sys.argv) > 4 else None   # rejstřík škol: název školy podle RED_IZO
+
+def nazev(n):
+    # „Základní škola a Mateřská škola Dolní Lhota, okres Blansko, příspěvková organizace“ → bez okresu a právní formy
+    n = re.sub(r',\s*okres [^,]+', '', n)
+    n = re.sub(r',?\s*(příspěvková organizace|p\. ?o\.|školská právnická osoba|z\. ?ú\.|o\. ?p\. ?s\.|spol\. s r\. ?o\.|s\. ?r\. ?o\.)\s*$', '', n, flags=re.I)
+    n = re.sub(r'základní škola', 'ZŠ', n, flags=re.I)
+    n = re.sub(r'mateřská škola', 'MŠ', n, flags=re.I)
+    return n.strip(' ,')
+NAZVY = {}
+if RSSZ:
+    NAZVY = {r['redIzo']: nazev(r.get('uplnyNazev') or '') for r in json.load(open(RSSZ))['list']}
 KRAJ = {'CZ010':'Praha','CZ020':'Středočeský','CZ031':'Jihočeský','CZ032':'Plzeňský','CZ041':'Karlovarský','CZ042':'Ústecký',
         'CZ051':'Liberecký','CZ052':'Královéhradecký','CZ053':'Pardubický','CZ063':'Vysočina','CZ064':'Jihomoravský',
         'CZ071':'Olomoucký','CZ072':'Zlínský','CZ080':'Moravskoslezský'}
@@ -40,7 +52,7 @@ for red, a in agg.items():
     # skupina jako v skoly.py: A malotřídka, B jen 1. stupeň, C malá úplná (do 250), D 251–500, E nad 500, X jen 2. stupeň
     st1, st2 = a[0] + a[2] > 0, a[4] > 0; P = a[1] + a[3] + a[5]
     typ = ('A' if mixed1[red] else 'B') if not st2 else ('X' if not st1 else ('C' if P <= 250 else 'D' if P <= 500 else 'E'))
-    rows.append([*meta[red], *a, gate(s3, s3), gate(s45, s45), gate(round(uv * 36), napo), typ])   # dnes: hodiny přímé práce (36 h/úvazek)
+    rows.append([*meta[red], *a, gate(s3, s3), gate(s45, s45), gate(round(uv * 36), napo), typ, NAZVY.get(red, '')])   # dnes: hodiny přímé práce (36 h/úvazek)
 rows.sort(key=lambda x: (x[0], x[1]))
 n = len(rows)
 print('předvyplněno: 3. st.', sum(r[10] is not None for r in rows), '| 4./5. st.', sum(r[11] is not None for r in rows), '| dnes AP', sum(r[12] is not None for r in rows), 'z', n)
@@ -48,7 +60,8 @@ typy = json.load(open(TYPY))
 with open(OUT, 'w') as f:
     f.write('/* Běžné základní školy: třídy a žáci v běžných třídách podle výkazu M 3 k 30. 9. 2025 (MŠMT, DSIA, CC BY 4.0).\n'
             '   Pole: obec, ulice, kraj, tříd 1. r., žáků 1. r., tříd 2.–5. r., žáků 2.–5. r., tříd 6.–9. r., žáků 6.–9. r., tříd 1. r. s aspoň 15 prvňáky,\n'
-            '   žáků se 3. stupněm PO, žáků se 4./5. stupněm PO, dnešní hodiny přímé práce asistentů (R 43, požadováno financování, 36 h/úvazek), skupina (A–E, X).\n'
+            '   žáků se 3. stupněm PO, žáků se 4./5. stupněm PO, dnešní hodiny přímé práce asistentů (R 43, požadováno financování, 36 h/úvazek), skupina (A–E, X),\n'
+            '   název školy (rejstřík škol a školských zařízení, bez okresu a právní formy, ZŠ a MŠ zkráceně; prázdný, když v rejstříku chybí).\n'
             '   Údaje o PO a asistentech jen při aspoň 5 dětech, jinak null (i když je skutečnost nula), aby nešlo poznat konkrétní dítě.\n'
             '   Spojené třídy jsou zařazeny k ročníku, ze kterého je v nich nejvíc žáků (jako ve výkazu). */\n')
     f.write('const SKOLY = ' + json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + ';\n')

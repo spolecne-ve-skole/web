@@ -443,6 +443,26 @@ input[type=search] { width: 100%; font: inherit; padding: .6rem .8rem; border: 1
 .prose > h2:first-child { margin-top: 0; }
 .prose p, .prose li { line-height: 1.6; }
 
+/* Kdo jsme: skupiny lidí a organizací (o-nas.js) */
+.whogroup + .whogroup { margin-top: 3.5rem; }
+.whogroup h2 { font-size: var(--step-2); margin-bottom: .4rem; }
+.whogroup__n { font-family: var(--sans); font-size: var(--step-0); font-weight: 400; color: var(--muted); }
+.whogroup__intro { max-width: var(--measure); color: var(--muted); margin: 0 0 1rem; }
+.whos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+.whos--organizace { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.who { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+.who__pic { width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; }
+.who__logo { width: 3.5rem; height: 3.5rem; border-radius: var(--radius-s); object-fit: contain; background: #fff; border: 1px solid var(--rule); }
+.who__pic--mono, .who__logo--mono { display: grid; place-items: center; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); font-family: var(--serif); font-weight: 700; font-size: var(--step-1); }
+.who__name { font-family: var(--serif); font-size: var(--step-1); color: var(--ink); line-height: 1.25; margin: 0; }
+.who__role { font-size: var(--step--1); color: var(--muted); margin: .25rem 0 0; }
+.who__quote { margin: .7rem 0 0; padding: 0; font-family: var(--serif); font-style: italic; line-height: 1.45; }
+.who__quote p { margin: 0; }
+.who__quote p::before { content: "„"; } .who__quote p::after { content: "“"; }
+.who__badge { margin: 0 0 .45rem; font-size: .75rem; }
+.whos__more { margin-top: 1rem; cursor: pointer; font: inherit; font-weight: 600; border: 0; }
+#zakladatele .who__pic { width: 5.5rem; height: 5.5rem; font-size: var(--step-2); }
+
 .foot { padding: 2.5rem 0 3rem; font-size: var(--step--1); color: var(--muted); }
 .foot p { max-width: var(--measure); }
 

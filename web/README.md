@@ -12,7 +12,8 @@ Web je cesta: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), i
 
 - `index.html` – úvodní stránka: heslo, co na novele podporujeme, kalkulačka, graf podle velikosti školy, rozcestník „Na co se lidé ptají“, citace, časová osa.
 - `fakta.html` – Fakta a mýty: mapa tvrzení a vyhledávání, grafy PISA, odkazy na tvrzení o novele. Logika je v `app.js`, obsah v `data.js`.
-- `petice.html` – požadavky petice. `o-nas.html` – kdo za iniciativou stojí.
+- `petice.html` – požadavky petice.
+- `o-nas.html`, `o-nas.js`, `o-nas-data.js` – Kdo jsme: zakladatel, organizace, školy a školky, osobnosti, politici. **Nový člověk nebo organizace = nový objekt v `o-nas-data.js`** (formát v hlavičce souboru). Položky s `ukazka: true` jsou vymyšlené, před spuštěním je smažte.
 - `styles.css` – vzhled. Motiv školního sešitu: modrý inkoust, červený okraj pro háčky a škrty.
 - `data.js` – **veškerý obsah, který se bude měnit**: karty mapy argumentů (`CARDS`), zdroje (`SRC`), data grafů, časová osa, citace. Nové tvrzení = nový objekt v `CARDS`.
 - `app.js` – kalkulačka PHAmax (jeden blok: 1. domečky typických škol nebo vyhledání školy, 2. dítě a počty dětí s podporou, 3. dnes vs. podle novely s rozvrhem průměrné třídy; „Upravit všechna čísla“ pro ředitele), třída v úvodu, mapa argumentů, vyhledávání, grafy. Sdílí ho `index.html` i `fakta.html`; každá stránka spustí jen části, jejichž prvky na ní jsou. Staré odkazy `index.html#karta-…` přesměruje na `fakta.html`.
@@ -22,7 +23,7 @@ Web je cesta: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), i
 - `pribehy-data.js` – **data příběhů** (formát je popsaný v hlavičce souboru). Nový příběh = nový objekt v `PRIBEHY`.
 - `pribehy/<id>.html` – samostatné stránky příběhů s náhledem pro sdílení. Vyrábí je `node ../skripty/pribehy.mjs` z `pribehy-data.js`, ručně je neupravujte. Při nasazení se skript spouští znovu, takže web je vždy podle dat; lokálně ho spusťte po každé změně příběhů.
 - `images/pribehy/` – ilustrace k příběhům: `<id>-800.webp` (karta), `<id>-1200.webp` (stránka příběhu), `sdileni/<id>.jpg` (1200 × 630, náhled při sdílení). Originály jsou v `../grafika/pribehy/`.
-- `skoly.js` – generovaný soubor: za každou z 3 966 běžných ZŠ třídy a žáci, počty dětí se 3. a se 4.–5. stupněm PO a dnešní hodiny asistentů (výkaz M 3 a příloha R 43 k 30. 9. 2025), plus souhrny typických škol. Vzniká skriptem `../skripty/skoly_js.py`, ručně ho neupravujte. **Pravidlo: údaje o dětech a asistentech jen při aspoň 5 dětech**, jinak `null` (i když je skutečnost nula), aby nešlo poznat konkrétní dítě. Pokrytí: 3. stupeň u 2 476 škol, 4./5. stupeň u 59, dnešní asistenti u 2 071.
+- `skoly.js` – generovaný soubor: za každou z 3 966 běžných ZŠ název (rejstřík škol), třídy a žáci, počty dětí se 3. a se 4.–5. stupněm PO a dnešní hodiny asistentů (výkaz M 3 a příloha R 43 k 30. 9. 2025), plus souhrny typických škol. Vzniká skriptem `../skripty/skoly_js.py`, ručně ho neupravujte. **Pravidlo: údaje o dětech a asistentech jen při aspoň 5 dětech**, jinak `null` (i když je skutečnost nula), aby nešlo poznat konkrétní dítě. Pokrytí: 3. stupeň u 2 476 škol, 4./5. stupeň u 59, dnešní asistenti u 2 071.
 
 **Po každé změně CSS, JS nebo dat** zvyšte značku `?v=…` u `<link>` a `<script>` ve všech HTML souborech, které soubor načítají (`styles.css` načítají všechny). Jinak prohlížeče návštěvníků načtou starou verzi z mezipaměti a stránka se rozbije (např. nová data se starým skriptem).
 

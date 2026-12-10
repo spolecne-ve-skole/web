@@ -226,7 +226,9 @@
 
     /* --- vyhledání školy --- */
     const find = $("#find"), list = $("#find-list");
-    const index = SKOLY.map((s) => norm(`${s[0]} ${s[1]}`));
+    const index = SKOLY.map((s) => norm(`${s[14] || ""} ${s[0]} ${s[1]}`));
+    // Název školy z rejstříku (s[14]); obec připojíme, jen když v názvu není. Bez názvu obec a ulice.
+    const schoolLabel = (s) => !s[14] ? `${s[0]}, ${s[1]}` : norm(s[14]).includes(norm(s[0])) ? s[14] : `${s[14]}, ${s[0]}`;
     let hits = [], active = -1;
     function closeList() { list.hidden = true; find.setAttribute("aria-expanded", "false"); find.removeAttribute("aria-activedescendant"); active = -1; }
     function showList() {
@@ -236,12 +238,12 @@
       const toks = q.split(/\s+/);
       hits = [];
       for (let k = 0; k < SKOLY.length && hits.length < 8; k++) if (toks.every((t) => index[k].includes(t))) hits.push(k);
-      if (!hits.length) list.append(el("li", { class: "find__empty", role: "option", "aria-disabled": "true", text: "Žádná běžná základní škola. Zkuste jen název obce." }));
+      if (!hits.length) list.append(el("li", { class: "find__empty", role: "option", "aria-disabled": "true", text: "Žádná běžná základní škola. Zkuste jen název obce nebo školy." }));
       hits.forEach((k, n) => {
         const s = SKOLY[k], pupils = s[4] + s[6] + s[8];
         const li = el("li", { id: `find-${n}`, role: "option", "aria-selected": "false" },
-          el("span", { class: "find__name", text: `${s[0]}, ${s[1]}` }),
-          el("span", { class: "find__meta", text: `${s[2]} kraj, ${fmt(pupils, 0)} žáků` }));
+          el("span", { class: "find__name", text: schoolLabel(s) }),
+          el("span", { class: "find__meta", text: `${s[1]}, ${s[0]}, ${s[2]} kraj, ${fmt(pupils, 0)} žáků` }));
         li.addEventListener("mousedown", (e) => { e.preventDefault(); pickSchool(k); });
         list.append(li);
       });
@@ -270,13 +272,13 @@
       state.nowMode = nowH === null ? "estimate" : "data";
       set({ c1: s[3], p1: s[4], c25: s[5], p25: s[6], c69: s[7], p69: s[8], s3, s45, sd45: 0, hn: 0, jaz: 0, now: nowH });
       state.c1big = s[9];
-      state.source = { kind: "school", name: `${s[0]}, ${s[1]}` };
+      state.source = { kind: "school", name: schoolLabel(s) };
       const gaps = [];
       if (s3 === null) gaps.push("dětí se 3. stupněm");
       if (s45 === null) gaps.push("dětí se 4. a 5. stupněm");
       state.estimate = (gaps.length ? `Počet ${gaps.join(" a ")} nezveřejňujeme, protože jich je méně než 5, nebo žádné. Pokud ho znáte, doplňte ho. ` : "")
         + (s45 === null ? "Každé dítě se 4. nebo 5. stupněm znamená pro školu 24 hodin asistenta týdně." : "");
-      find.value = `${s[0]}, ${s[1]}`;
+      find.value = schoolLabel(s);
       state.source.group = GROUP_OF[s[13]] || null;
       closeList(); markType(null, state.source.group); applyChild(); syncNow(); render();
     }

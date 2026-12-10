@@ -75,9 +75,9 @@ function page(p, i) {
       <a class="brand" href="../index.html">Společně ve škole</a>
       <nav aria-label="Hlavní navigace">
         <ul class="nav">
-          <li><a href="../proc-novela.html">Rozbor novely</a></li>
-          <li><a href="../fakta.html">Fakta a mýty</a></li>
-          <li><a href="../deti.html">My, děti</a></li>
+          <li><a href="../proc-novela.html">Novela</a></li>
+          <li><a href="../fakta.html">Fakta</a></li>
+          <li><a href="../deti.html">Děti</a></li>
           <li><a href="../pribehy.html" aria-current="page">Příběhy</a></li>
           <li><a class="nav__cta" href="../petice.html">Petice</a></li>
         </ul>
