@@ -76,9 +76,10 @@ function page(p, i) {
       <nav aria-label="Hlavní navigace">
         <ul class="nav">
           <li><a href="../proc-novela.html">Rozbor novely</a></li>
+          <li><a href="../fakta.html">Fakta a mýty</a></li>
           <li><a href="../deti.html">My, děti</a></li>
           <li><a href="../pribehy.html" aria-current="page">Příběhy</a></li>
-          <li><a class="nav__cta" href="../index.html#petice">Petice</a></li>
+          <li><a class="nav__cta" href="../petice.html">Petice</a></li>
         </ul>
       </nav>
     </div>
@@ -99,14 +100,14 @@ ${p.hrozi ? `        <p class="story__risk"><strong>Co hrozí: </strong>${esc(p.
 
       <section class="tale__cta" aria-label="Co můžete udělat">
         <p>Takových dětí jsou tisíce. Novela se dá ještě změnit.</p>
-        <p class="tale__actions"><a class="btn" href="../index.html#petice">Podepsat petici</a> <a class="btn btn--quiet" href="../pribehy.html#poslat">Poslat náš příběh</a></p>
+        <p class="tale__actions"><a class="btn" href="../petice.html">Podepsat petici</a> <a class="btn btn--quiet" href="../pribehy.html#poslat">Poslat náš příběh</a></p>
       </section>${pager}
     </article>
   </main>
 
   <footer class="foot">
     <div class="wrap">
-      <p><strong>Pracovní prototyp, neveřejné.</strong> Společně ve škole je pracovní název rodičovské iniciativy. Kontakt: <a href="mailto:info@spolecneveskole.cz">info@spolecneveskole.cz</a>. <a href="../zasady.html">Ochrana osobních údajů</a>.</p>
+      <p><strong>Pracovní prototyp, neveřejné.</strong> Společně ve škole je pracovní název rodičovské iniciativy. Kontakt: <a href="mailto:info@spolecneveskole.cz">info@spolecneveskole.cz</a>. <a href="../o-nas.html">Kdo jsme</a>. <a href="../zasady.html">Ochrana osobních údajů</a>.</p>
     </div>
   </footer>
 </body>

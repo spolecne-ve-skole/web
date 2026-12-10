@@ -1,4 +1,4 @@
-/* Společně ve škole – logika hlavní stránky. Bez knihoven, funguje i z file://. */
+/* Společně ve škole – logika úvodní stránky (index.html) a stránky Fakta a mýty (fakta.html). Bez knihoven, funguje i z file://. */
 (() => {
   "use strict";
 
@@ -494,7 +494,9 @@
     $("#table-size").append(t);
   }
 
-  /* ---------- Mapa argumentů a FAQ ---------- */
+  /* ---------- Mapa argumentů a FAQ (fakta.html) ---------- */
+  // Tvrzení o samotné novele (pole rozbor) rozebírá proc-novela.html; v mapě a FAQ jsou jen mýty o celém tématu.
+  const MYTHS = CARDS.filter((c) => !c.rozbor);
   const branchName = (id) => (BRANCHES.find((b) => b.id === id) || {}).name || "";
 
   function renderCard(c, focus) {
@@ -515,6 +517,7 @@
       c.truth ? [el("h4", { text: "Co je na tom pravdy" }), el("p", { class: "card__truth", text: c.truth })] : null,
       c.data && c.data.length ? [el("h4", { text: "Co říkají data" }), el("ul", {}, c.data.map((d) => el("li", { text: d })))] : null,
       c.chart ? el("p", {}, el("a", { href: c.chart === "pisa-countries" ? "#chart-countries" : "#chart-cz", text: "Podívat se na graf" })) : null,
+      c.detail ? el("p", { class: "card__detail" }, el("a", { href: c.detail.href, text: c.detail.text })) : null,
       c.t354 ? [el("h4", { text: "Co to znamená pro novelu" }), el("p", { text: c.t354 })] : null,
       el("h4", { text: "Zdroje" }),
       el("ul", { class: "card__sources" }, c.sources.map((k) => SRC[k] ? el("li", {}, el("a", { href: SRC[k].url, rel: "noopener", target: "_blank", text: SRC[k].label })) : null)),
@@ -534,8 +537,8 @@
 
   function initMap() {
     const W = 700, PW = 240, PH = 30, GAP = 6, LABEL = 28, BLOCK_GAP = 24;
-    const left = ["vysledky", "kdo", "lide"], right = ["trida", "penize", "novela"];
-    const colHeight = (ids) => ids.reduce((s, id) => s + LABEL + CARDS.filter((c) => c.branch === id).length * (PH + GAP), 0) + BLOCK_GAP * (ids.length - 1);
+    const left = ["vysledky", "kdo"], right = ["lide", "trida", "penize"];
+    const colHeight = (ids) => ids.reduce((s, id) => s + LABEL + MYTHS.filter((c) => c.branch === id).length * (PH + GAP), 0) + BLOCK_GAP * (ids.length - 1);
     const H = Math.max(colHeight(left), colHeight(right)) + 10;
     const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "presentation" });
     const hub = { x: W / 2, y: H / 2, r: 54 };
@@ -545,13 +548,13 @@
     const g = svg("g", { class: "hub" });
     g.append(svg("circle", { cx: hub.x, cy: hub.y, r: hub.r, fill: "#fff", stroke: "#1f2d7a", "stroke-width": 2 }));
     g.append(svg("text", { x: hub.x, y: hub.y - 4, "text-anchor": "middle", "font-size": 16 }, "Co se říká"));
-    g.append(svg("text", { x: hub.x, y: hub.y + 16, "text-anchor": "middle", "font-size": 13, fill: "#535a72", "font-weight": 400 }, `${CARDS.length} tvrzení`));
+    g.append(svg("text", { x: hub.x, y: hub.y + 16, "text-anchor": "middle", "font-size": 13, fill: "#535a72", "font-weight": 400 }, `${MYTHS.length} tvrzení`));
     nodes.append(g);
 
     function column(ids, x, side) {
       let y = (H - colHeight(ids)) / 2;
       for (const id of ids) {
-        const items = CARDS.filter((c) => c.branch === id);
+        const items = MYTHS.filter((c) => c.branch === id);
         const anchorX = side === "left" ? x + PW : x;
         const labelY = y + 17;
         nodes.append(svg("text", { class: "branch-label", x: side === "left" ? x + PW : x, y: labelY, "text-anchor": side === "left" ? "end" : "start" }, branchName(id)));
@@ -586,7 +589,7 @@
       list.innerHTML = "";
       let count = 0;
       for (const b of BRANCHES) {
-        const items = CARDS.filter((c) => c.branch === b.id && (!term || norm([c.claim, c.label, c.short, c.truth || "", (c.data || []).join(" ")].join(" ")).includes(term)));
+        const items = MYTHS.filter((c) => c.branch === b.id && (!term || norm([c.claim, c.label, c.short, c.truth || "", (c.data || []).join(" ")].join(" ")).includes(term)));
         if (!items.length) continue;
         count += items.length;
         list.append(el("div", { class: "faq__group" }, el("h3", { text: b.name }),
@@ -615,7 +618,7 @@
   function openFromHash(hash) {
     const m = /^#karta-(.+)$/.exec(hash || "");
     if (!m) return false;
-    const c = CARDS.find((x) => x.id === m[1]);
+    const c = MYTHS.find((x) => x.id === m[1]);
     if (!c) return false;
     renderCard(c, false);
     history.replaceState(null, "", "#karta-" + c.id);
@@ -746,14 +749,28 @@
     $("#timeline").append(...TIMELINE.map((t) => el("li", { class: t.now ? "is-now" : null }, el("time", { text: t.date }), el("p", { text: t.text }))));
   }
 
-  initCalc();
-  initSize();
-  initMap();
-  initFaq();
-  initCountries();
-  initCz();
-  initQuotes();
-  initTimeline();
-  if (!openFromHash(location.hash)) renderCard(CARDS[0], false);
-  window.addEventListener("hashchange", () => openFromHash(location.hash));
+  // Tvrzení o novele: odkazy do rozboru novely
+  function initNovelaClaims() {
+    $("#novela-claims").append(...CARDS.filter((c) => c.rozbor).map((c) =>
+      el("li", {}, el("a", { href: "proc-novela.html" + c.rozbor, text: c.claim }))));
+  }
+
+  // Mapa argumentů se přestěhovala z úvodní stránky na fakta.html: staré odkazy index.html#karta-… přesměrujeme.
+  if (!$("#argmap") && /^#(karta-|argumenty$)/.test(location.hash)) { location.replace("fakta.html" + location.hash); return; }
+
+  // Každá stránka spustí jen to, co na ní je.
+  const run = (sel, fn) => { if ($(sel)) fn(); };
+  run("#calc", initCalc);
+  run("#plot-size", initSize);
+  run("#argmap", initMap);
+  run("#faq-list", initFaq);
+  run("#plot-countries", initCountries);
+  run("#plot-cz", initCz);
+  run("#quotes", initQuotes);
+  run("#timeline", initTimeline);
+  run("#novela-claims", initNovelaClaims);
+  run("#card", () => {
+    if (!openFromHash(location.hash)) renderCard(MYTHS[0], false);
+    window.addEventListener("hashchange", () => openFromHash(location.hash));
+  });
 })();

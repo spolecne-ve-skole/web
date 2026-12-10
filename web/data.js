@@ -38,6 +38,9 @@ const BRANCHES = [
   { id: "novela", name: "Co dělá novela" },
 ];
 
+/* Tvrzení. Na stránce Fakta a mýty (fakta.html) jsou v mapě a FAQ všechna kromě těch s polem rozbor:
+   ta jsou o samotné novele, rozebírá je proc-novela.html (kotva v poli rozbor) a Fakta a mýty na ně jen odkazují.
+   Volitelné pole detail = odkaz na podrobnější výklad tématu jinde na webu. */
 const CARDS = [
   {
     id: "vysledky-klesaji", branch: "vysledky", label: "Výsledky klesají kvůli inkluzi",
@@ -121,7 +124,7 @@ const CARDS = [
     sources: ["paq26", "t354", "prima", "timss"],
   },
   {
-    id: "volny-cas", branch: "kdo", label: "Ať se potkávají v kroužcích",
+    id: "volny-cas", branch: "kdo", detail: { href: "deti.html#specialni", text: "Do speciálních škol se nevejdeme (My, děti)" }, label: "Ať se potkávají v kroužcích",
     claim: "Ať se děti potkávají v kroužcích, ne ve třídě. Bankovní analytik taky nesedí v montážní hale.",
     short: "Bankovní analytik i chirurg nejdřív prošli základní školou mezi všemi ostatními. Základní škola není pracoviště hotových profesionálů. A většina dětí s podporou chodila do běžných tříd vždycky.",
     truth: "Ne každému dítěti se v běžné třídě daří. Pro některé děti je lepší speciální třída nebo škola. Ty v Česku dál existují a nezpochybňujeme je.",
@@ -132,7 +135,7 @@ const CARDS = [
     sources: ["stech", "paq25"],
   },
   {
-    id: "zvlastni-skoly", branch: "kdo", label: "Děti ze zvláštních škol",
+    id: "zvlastni-skoly", branch: "kdo", detail: { href: "deti.html#kdo", text: "Kdo dnes chodí do speciálních škol (My, děti)" }, label: "Děti ze zvláštních škol",
     claim: "Inkluze nahnala do běžných tříd děti ze zvláštních škol.",
     short: "Podíl dětí ve speciálních třídách a školách klesal postupně v letech 2009–2017 ze 4,8 na 2,9 % a od té doby se nemění. Reforma z roku 2016 velký přesun nezpůsobila.",
     truth: "Pokles je skutečný, asi dvě procenta žáků. Stál za ním hlavně úbytek diagnóz lehkého mentálního postižení po rozsudku Evropského soudu pro lidská práva z roku 2007.",
@@ -154,7 +157,7 @@ const CARDS = [
     sources: ["stech"],
   },
   {
-    id: "zs-specialni", branch: "kdo", label: "Zvláštní školy jen přejmenovali",
+    id: "zs-specialni", branch: "kdo", detail: { href: "deti.html#kdo", text: "Kdo dnes chodí do speciálních škol (My, děti)" }, label: "Zvláštní školy jen přejmenovali",
     claim: "Zvláštní školy dnes jen přejmenovali na základní školy speciální.",
     short: "Základní školy speciální navazují na bývalé pomocné školy pro děti s těžším postižením. Nástupcem zvláštních škol jsou školy pro žáky s lehkým mentálním postižením, lidově praktické.",
     data: ["Obojí jsou dnes školy zřízené podle § 16 odst. 9 školského zákona."],
@@ -179,7 +182,7 @@ const CARDS = [
     sources: ["t354", "paq26"],
   },
   {
-    id: "jen-financovani", branch: "novela", label: "Mění se jen financování",
+    id: "jen-financovani", branch: "novela", rozbor: "#rozpory-title", label: "Mění se jen financování",
     claim: "Reforma jen mění financování. O podporu nikdo nepřijde.",
     short: "Doporučení na asistenta dnem účinnosti zaniknou. Škola s průměrem pod 15 žáků dostane za děti se 3. stupněm nula hodin. Malé školy přijdou v průměru o 80 % úvazků.",
     data: [
@@ -190,7 +193,7 @@ const CARDS = [
     sources: ["t354", "paq26"],
   },
   {
-    id: "zvladne-sam", branch: "novela", label: "V malé třídě to učitel zvládne",
+    id: "zvladne-sam", branch: "novela", rozbor: "#a8", label: "V malé třídě to učitel zvládne",
     claim: "V malé třídě to učitel zvládne sám.",
     short: "Ve třídě se 14 žáky smí podle vyhlášky být až pět dětí s podpůrnými opatřeními. Sdružení místních samospráv to označuje za „z pedagogické praxe zcela nereálné“.",
     data: [
@@ -201,7 +204,7 @@ const CARDS = [
     sources: ["eklep"],
   },
   {
-    id: "doplati-obec", branch: "novela", label: "Doplatí to obec",
+    id: "doplati-obec", branch: "novela", rozbor: "#a6", label: "Doplatí to obec",
     claim: "Když to nezaplatí stát, doplatí to obec.",
     short: "S tím počítá i důvodová zpráva. Malé obce na to podle Sdružení místních samospráv nemají.",
     data: ["Ochránce práv dětí označuje přenášení dofinancování na zřizovatele za „zásadně nesystémové a rizikové“."],
@@ -209,7 +212,7 @@ const CARDS = [
     sources: ["t354", "eklep"],
   },
   {
-    id: "reditel", branch: "novela", label: "Ředitel rozdělí líp",
+    id: "reditel", branch: "novela", rozbor: "#a1", label: "Ředitel rozdělí líp",
     claim: "Ředitel dostane volnost a rozdělí asistenty líp.",
     short: "Volnost ředitele je skutečná výhoda a podporujeme ji. Rozděluje ale menší balík a v malé škole žádný.",
     truth: "Dnešní přidělování asistenta podle diagnózy jednoho dítěte, který pak pracuje pro celou třídu, se opravdu špatně plánuje.",

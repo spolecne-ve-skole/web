@@ -405,6 +405,44 @@ input[type=search] { width: 100%; font: inherit; padding: .6rem .8rem; border: 1
 .demands li { margin-bottom: .5rem; }
 .petition__soon { display: inline-block; background: var(--hi); color: var(--text); padding: .2rem .5rem; font-weight: 600; margin-top: .5rem; }
 
+/* Úvodní stránka: rozcestník podle otázky, se kterou návštěvník přišel */
+.routes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
+.route { padding: 1.6rem 0 1.8rem; border-top: 1px solid var(--rule); display: flex; flex-direction: column; }
+.route__q { font-size: var(--step-2); line-height: 1.2; margin: 0 0 .7rem; }
+.route__a { margin: 0 0 1rem; max-width: 52ch; line-height: 1.55; }
+.route__a q { font-family: var(--serif); font-style: italic; }
+.route__go { margin: auto 0 0; font-weight: 600; }
+.route__go a::after { content: " ›"; }
+@media (max-width: 760px) { .routes { grid-template-columns: 1fr; } }
+
+/* Pás s peticí: na konci každé stránky */
+.sign { background: var(--ink); color: #fff; padding: 3.5rem 0; }
+.sign__in { max-width: 46rem; }
+.sign h2 { color: #fff; margin-bottom: .6rem; }
+.sign p { font-size: var(--step-1); line-height: 1.5; margin: 0 0 1.4rem; }
+.sign .btn { background: #fff; color: var(--ink); }
+.sign .btn:hover { background: var(--hi); color: var(--text); }
+.sign .btn--quiet { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7); }
+.sign .btn--quiet:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.sign__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.sign .demands { margin: 0 0 1.6rem; }
+
+/* Podstránky: Fakta a mýty, Petice, Kdo jsme */
+.page-hero { padding: 3.5rem 0 1.5rem; }
+.page-hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
+.page-hero .lede { max-width: 52ch; }
+.page-hero__note { max-width: var(--measure); color: var(--muted); margin-top: 1rem; }
+.card__detail { margin-top: 1rem; font-weight: 600; }
+.card__detail a::after { content: " ›"; }
+.claimlist { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
+.claimlist li { border-top: 1px solid var(--rule); padding: .9rem 0; }
+.claimlist a { font-family: var(--serif); font-size: var(--step-1); color: var(--ink); }
+.claimlist a::before { content: "„"; } .claimlist a::after { content: "“"; }
+.prose { max-width: var(--measure); }
+.prose h2 { font-size: var(--step-2); margin-top: 2.5rem; }
+.prose > h2:first-child { margin-top: 0; }
+.prose p, .prose li { line-height: 1.6; }
+
 .foot { padding: 2.5rem 0 3rem; font-size: var(--step--1); color: var(--muted); }
 .foot p { max-width: var(--measure); }
 

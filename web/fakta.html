@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Do spuštění webu: vyhledávače stránku neindexují. Před zveřejněním odstranit. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fakta a mýty o společném vzdělávání – Společně ve škole</title>
+  <meta name="description" content="Co se říká o inkluzi a asistentech pedagoga a co na tom je pravdy. Krátké odpovědi ke zkopírování, data a zdroje.">
+  <link rel="stylesheet" href="styles.css?v=20261210a">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přejít na obsah</a>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="index.html">Společně ve škole</a>
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav">
+          <li><a href="proc-novela.html">Rozbor novely</a></li>
+          <li><a href="fakta.html" aria-current="page">Fakta a mýty</a></li>
+          <li><a href="deti.html">My, děti</a></li>
+          <li><a href="pribehy.html">Příběhy</a></li>
+          <li><a class="nav__cta" href="petice.html">Petice</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+
+    <section class="page-hero" aria-labelledby="fakta-title">
+      <div class="wrap">
+        <h1 id="fakta-title">Fakta a mýty</h1>
+        <p class="lede">Co se o společném vzdělávání říká v hospodě, ve sborovně i na Facebooku. A co na tom je pravdy.</p>
+        <p class="page-hero__note">Tvrzení o samotné novele rozebíráme zvlášť v <a href="proc-novela.html">Rozboru novely</a>.</p>
+      </div>
+    </section>
+
+    <!-- MAPA ARGUMENTŮ -->
+    <section id="argumenty" class="section section--tint" aria-labelledby="arg-title">
+      <div class="wrap">
+        <h2 id="arg-title">Co se říká</h2>
+        <p class="intro">Najděte tvrzení v mapě nebo ho vyhledejte. U každého je krátká odpověď, kterou můžete zkopírovat, poctivé přiznání, co na tvrzení je pravdy, a zdroje.</p>
+
+        <div class="argmap">
+          <div class="argmap__map" id="argmap" role="group" aria-label="Mapa argumentů podle témat"></div>
+          <article class="card" id="card" tabindex="-1" aria-live="polite">
+            <p class="card__empty">Vyberte tvrzení v mapě nebo v seznamu.</p>
+          </article>
+        </div>
+
+        <div class="faq">
+          <div class="faq__search">
+            <label for="q">Hledat tvrzení</label>
+            <input id="q" type="search" placeholder="např. výsledky, zvláštní školy, učitelé">
+          </div>
+          <div id="faq-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VÝSLEDKY V DATECH -->
+    <section id="vysledky" class="section" aria-labelledby="vysledky-title">
+      <div class="wrap">
+        <h2 id="vysledky-title">Výsledky a inkluze v datech</h2>
+        <p class="intro">Nejčastější tvrzení je, že výsledky českých dětí zhoršila inkluze. Data z mezinárodního srovnání PISA to nepotvrzují.</p>
+        <figure class="chart" id="chart-countries">
+          <h3 class="chart__title">Výsledky klesají i tam, kde děti oddělují</h3>
+          <p class="chart__sub">Změna výsledku v matematice PISA mezi lety 2012 a 2025, v bodech. Barva podle podílu žáků 2. stupně, kteří se učí mimo běžné školy.</p>
+          <div class="legend" id="legend-countries"></div>
+          <div class="chart__plot" id="plot-countries"></div>
+          <figcaption>Zdroj: OECD PISA 2012–2025 (<a href="https://hm.ee/sites/default/files/documents/2026-09/PISA2025%20Insights%20and%20interpretations_FINAL_v2.pdf">PISA 2025 Insights and Interpretations</a>); podíl mimo běžné školy <a href="https://www.european-agency.org/resources/publications/EASIE-2022-2023-CCR">EASIE 2022/23</a> (indikátor 1.4, bez speciálních tříd). Hranice 2,5 % je zvolená pro přehlednost. <strong>Prototyp: čísla mimo ČR ověřit v tabulkách OECD.</strong></figcaption>
+          <details class="chart__table"><summary>Zobrazit jako tabulku</summary><div id="table-countries"></div></details>
+        </figure>
+
+        <figure class="chart" id="chart-cz">
+          <h3 class="chart__title">České výsledky kolísají od roku 2000, ne od reformy</h3>
+          <p class="chart__sub">Výsledky českých patnáctiletých v PISA, body. Svislá čára: reforma společného vzdělávání (2016). Velké propady přišly před ní. Pokles po roce 2018 zažila většina zemí OECD, včetně těch, které děti oddělují (graf výše).</p>
+          <div class="legend" id="legend-cz"></div>
+          <div class="chart__plot" id="plot-cz"></div>
+          <figcaption>Zdroj: OECD (<a href="https://mzv.gov.cz/file/6275910/PISA_2025_Czechia_Country_Profile.pdf">PISA 2025 Country Note Czechia</a>); ČŠI, národní zprávy PISA (<a href="https://csicr.cz/html/2019/Narodni_zprava_PISA_2018/resources/_pdfs_/PISA_2018_narodni_zprava_37.pdf">PISA 2018</a>). Přírodní vědy se měří srovnatelně od roku 2006.</figcaption>
+          <details class="chart__table"><summary>Zobrazit jako tabulku</summary><div id="table-cz"></div></details>
+        </figure>
+      </div>
+    </section>
+
+    <!-- TVRZENÍ O NOVELE -->
+    <section id="o-novele" class="section section--tint" aria-labelledby="o-novele-title">
+      <div class="wrap">
+        <h2 id="o-novele-title">A co novela?</h2>
+        <p class="intro">Tvrzení o samotném tisku 354 rozebíráme v Rozboru novely: kdo je říká, na čem stojí, co z nich platí a co ne.</p>
+        <ul class="claimlist" id="novela-claims"></ul>
+      </div>
+    </section>
+
+    <!-- PETICE -->
+    <section class="sign" aria-labelledby="sign-title">
+      <div class="wrap"><div class="sign__in">
+        <h2 id="sign-title">Novela se dá ještě změnit</h2>
+        <p>Rozhoduje se od ledna do června 2027. Chceme, aby malé školy nepřišly o asistenty a aby dítě, které podporu potřebuje, o ni nepřišlo kvůli tabulce.</p>
+        <p class="sign__actions"><a class="btn" href="petice.html">Podepsat petici</a></p>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>Pracovní prototyp, neveřejné.</strong> Společně ve škole je pracovní název rodičovské iniciativy. Kontakt: <a href="mailto:info@spolecneveskole.cz">info@spolecneveskole.cz</a>. Každé tvrzení má zdroj, najdete ho u příslušné karty nebo grafu. <a href="o-nas.html">Kdo jsme</a>. <a href="zasady.html">Ochrana osobních údajů</a>.</p>
+    </div>
+  </footer>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+  <script src="data.js?v=20261210a"></script>
+  <script src="app.js?v=20261210a"></script>
+</body>
+</html>
