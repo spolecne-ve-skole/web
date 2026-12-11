@@ -8,11 +8,11 @@
   <script>
     // Odkazy se zbytkem interpunkce (např. „/zasady).“ z formuláře) přesměrujeme na správnou stránku.
     (function () {
-      var m = location.pathname.match(/^\/(zasady|pribehy|deti|proc-novela|fakta|petice|o-nas|index)(?:\.html)?[^a-z0-9-]*$/i);
+      var m = location.pathname.match(/^\/(zasady|pribehy|deti|proc-novela|fakta|petice|navrh-epetice|o-nas|index)(?:\.html)?[^a-z0-9-]*$/i);
       if (m) location.replace("/" + m[1].toLowerCase() + ".html" + location.hash);
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=20261210i">
+  <link rel="stylesheet" href="/styles.css?v=20261211i">
 </head>
 <body>
   <header class="top">

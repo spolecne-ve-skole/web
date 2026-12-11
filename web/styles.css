@@ -66,12 +66,14 @@ a:hover { text-decoration-thickness: 2px; }
 .nav a:hover { color: var(--ink); text-decoration: underline; }
 .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
 .nav .nav__cta { display: inline-block; background: var(--ink); color: #fff; font-weight: 600; padding: .45rem 1rem; border-radius: var(--radius-s); }
+.nav .nav__cta[aria-current="page"] { color: #fff; text-decoration: none; }
 .nav .nav__cta:hover { background: #17225e; color: #fff; text-decoration: none; }
 @media (max-width: 760px) {
   .top__in { flex-wrap: wrap; row-gap: .1rem; padding-block: .5rem; }
-  .top nav { width: 100%; }
-  .nav { justify-content: space-between; gap: .25rem .9rem; font-size: var(--step--1); }
-  .nav .nav__cta { padding: .35rem .8rem; }
+  .top nav { width: 100%; min-width: 0; }
+  .nav { flex-wrap: nowrap; justify-content: flex-start; gap: .25rem .8rem; font-size: .8rem; }
+  .nav li:last-child { margin-left: auto; }
+  .nav .nav__cta { padding: .35rem .7rem; }
 }
 
 /* Tlačítka */
@@ -393,12 +395,80 @@ input[type=search] { width: 100%; font: inherit; padding: .6rem .8rem; border: 1
 .demand-card__detail p, .demand-card__detail li { line-height: 1.55; }
 .demand-card__detail p { margin: 0; }
 .demand-card__detail ul { margin: 0; padding-left: 1.15rem; }
-.demand-card__open { padding-left: 1.25rem; border-left: 3px solid var(--hi); }
-.petition-draft__status { max-width: 46rem; margin: 1.5rem 0 0; padding: .85rem 1rem; background: var(--hi); color: var(--text); font-size: var(--step-0); line-height: 1.45; }
+.demand-card__detail--single { grid-template-columns: minmax(0, 1fr); }
+.demand-card__backing { margin: 1.15rem 0 0; color: var(--muted); font-size: var(--step--1); line-height: 1.5; }
+.demand-card__backing strong { color: var(--text); }
+.petition-action { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 2.5rem; align-items: center; margin: 2rem 0 0; padding: clamp(1.35rem, 3vw, 2rem); border-left: 6px solid var(--red); background: var(--surface); color: var(--text); }
+.petition-action h2, .petition-action h3 { margin-bottom: .35rem; }
+.petition-action p { margin: 0; line-height: 1.5; }
+.petition-action__label { color: var(--red); font-size: var(--step--1); font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.petition-action__cta { width: min(28rem, 100%); }
+.petition-action__cta iframe { display: block; width: 100%; min-height: 211px; border: 0; }
+.petition-action__cta .btn { font-size: var(--step-0); text-align: center; }
+.petition-action__cta p { margin-top: .65rem; color: var(--muted); font-size: var(--step--1); }
+.petition-action__cta p a { color: inherit; }
+.petition-action__cta .petition-action__fallback { margin-top: .25rem; }
+.petition-action--compact { margin: 1.5rem 0 2.25rem; border: 1px solid var(--rule); border-left: 5px solid var(--red); }
+.petition-action--compact h3 { font-size: var(--step-1); }
 @media (max-width: 700px) {
   .demand-card__ask { margin-left: 0; }
   .demand-card__detail { grid-template-columns: 1fr; }
-  .demand-card__open { padding: 1rem 0 0; border-left: 0; border-top: 3px solid var(--hi); }
+  .petition-action { grid-template-columns: 1fr; }
+  .petition-action__cta, .petition-action__cta .btn { width: 100%; }
+}
+
+/* Petice: přehled veřejných stanovisek, ze kterých návrh vychází */
+.public-positions__intro { max-width: 48rem; }
+.public-positions__intro > p:last-child { font-size: var(--step-1); line-height: 1.5; }
+.section-kicker { margin: 0 0 .45rem; color: var(--red); font-size: var(--step--1); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.consensus-bridge { max-width: 48rem; margin: 2rem 0 3.5rem; padding: 1.15rem 1.3rem 1.2rem; border-left: 4px solid var(--red); background: var(--paper); }
+.consensus-bridge p { margin: 0; font-family: var(--serif); font-size: var(--step-1); line-height: 1.5; color: var(--ink); }
+.position-sources { border-top: 1px solid var(--ink); }
+.position-sources > h3 { margin: 1.6rem 0 .25rem; font-size: var(--step-2); }
+.position-sources__note { margin: 0 0 1.25rem; color: var(--muted); font-size: var(--step--1); }
+.position-source { display: grid; grid-template-columns: minmax(13rem, .45fr) minmax(0, 1.55fr); gap: 1rem 2.5rem; padding: 1.25rem 0; border-top: 1px solid var(--rule); }
+.position-source:first-of-type { border-top-color: var(--ink); }
+.position-source header h4 { margin: 0; color: var(--ink); font-size: var(--step-1); line-height: 1.3; }
+.position-source header p { margin: .25rem 0 0; color: var(--muted); font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.position-source > p { max-width: 72ch; margin: 0; line-height: 1.55; }
+.position-source a { font-weight: 700; white-space: nowrap; }
+@media (max-width: 700px) {
+  .position-source { grid-template-columns: 1fr; gap: .5rem; }
+  .position-source a { white-space: normal; }
+}
+
+/* Pracovní znění ePetice jako samostatný dokument */
+.epetition-page { padding: 3rem 0 4.5rem; }
+.epetition-intro { max-width: 58rem; }
+.epetition-intro h1 { font-size: var(--step-4); }
+.epetition-back { margin-bottom: 1.5rem; font-weight: 700; }
+.epetition-sheet { position: relative; max-width: 58rem; margin-top: 2rem; padding: clamp(2.2rem, 6vw, 5rem) clamp(1.6rem, 7vw, 5.5rem); overflow: hidden; border: 1px solid var(--rule); background: var(--surface); box-shadow: 0 16px 45px rgba(31, 45, 122, .12); }
+.epetition-sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: clamp(1rem, 3vw, 2.2rem); width: 2px; background: rgba(184, 16, 43, .72); }
+.epetition-sheet__content { position: relative; }
+.epetition-sheet__head { padding-bottom: 1.7rem; border-bottom: 2px solid var(--ink); }
+.epetition-sheet__meta { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; color: var(--muted); font-size: var(--step--1); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.epetition-sheet__head h2 { max-width: 26ch; font-size: clamp(2rem, 1.55rem + 1.5vw, 3rem); }
+.epetition-sheet__head > p { margin: 1.3rem 0 0; }
+.epetition-recipient-note { color: var(--muted); font-size: var(--step--1); line-height: 1.55; }
+.epetition-summary { margin: 2rem 0; padding: 1.2rem 1.35rem; background: var(--paper); }
+.epetition-summary h3 { margin-bottom: .35rem; font-size: var(--step-0); }
+.epetition-summary p { margin: 0; }
+.epetition-summary .epetition-summary__note { margin-bottom: .35rem; color: var(--muted); font-size: var(--step--1); }
+.epetition-text h3 { margin: 2.2rem 0 1rem; font-size: var(--step-2); }
+.epetition-text p, .epetition-text li { line-height: 1.7; }
+.epetition-text ol { margin: 1.5rem 0 2rem; padding-left: 1.5rem; }
+.epetition-text li { padding-left: .5rem; margin-bottom: 1.15rem; }
+.epetition-text li strong { display: block; color: var(--ink); font-family: var(--serif); font-size: var(--step-1); }
+.epetition-sheet__foot { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.epetition-sheet__foot p { margin: 0; }
+.epetition-signature { color: var(--muted); font-size: var(--step--1); }
+.epetition-review { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 3rem; align-items: center; max-width: 58rem; padding-top: 3rem; }
+.epetition-review h2 { font-size: var(--step-2); }
+.epetition-review p { max-width: 65ch; }
+@media (max-width: 700px) {
+  .epetition-sheet::before { left: .65rem; }
+  .epetition-sheet__meta { display: grid; gap: .35rem; }
+  .epetition-review { grid-template-columns: 1fr; }
 }
 
 /* Úvodní stránka: rozcestník podle otázky, se kterou návštěvník přišel */
@@ -416,6 +486,8 @@ input[type=search] { width: 100%; font: inherit; padding: .6rem .8rem; border: 1
 .sign__in { max-width: 46rem; }
 .sign h2 { color: #fff; margin-bottom: .6rem; }
 .sign p { font-size: var(--step-1); line-height: 1.5; margin: 0 0 1.4rem; }
+.sign a:not(.btn) { color: #fff; text-decoration-color: rgba(255, 255, 255, .72); text-decoration-thickness: .09em; text-underline-offset: .16em; }
+.sign a:not(.btn):hover { text-decoration-color: var(--hi); }
 .sign .btn { background: #fff; color: var(--ink); }
 .sign .btn:hover { background: var(--hi); color: var(--text); }
 .sign .btn--quiet { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7); }
@@ -428,6 +500,18 @@ input[type=search] { width: 100%; font: inherit; padding: .6rem .8rem; border: 1
 .page-hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
 .page-hero .lede { max-width: 52ch; }
 .page-hero__note { max-width: var(--measure); color: var(--muted); margin-top: 1rem; }
+
+/* Společný hero hlavních obsahových stránek */
+.section-hero { padding: clamp(2.75rem, 6vw, 4.75rem) 0; background: var(--ink); color: #fff; overflow: hidden; }
+.section-hero h1 { color: #fff; font-size: var(--step-4); letter-spacing: -.01em; }
+.section-hero .lede { max-width: 56ch; color: rgba(255, 255, 255, .88); }
+.section-hero .page-hero__note { max-width: 56ch; color: rgba(255, 255, 255, .72); }
+.section-hero .page-hero__note a { color: #fff; }
+.section-hero .btn { background: #fff; color: var(--ink); }
+.section-hero .btn:hover { background: var(--hi); color: var(--text); }
+.section-hero .kids-stats .stat { border-color: rgba(255, 255, 255, .58); }
+.section-hero .kids-stats .stat strong,
+.section-hero .kids-stats .stat span { color: #fff; }
 .prose { max-width: var(--measure); }
 .prose h2 { font-size: var(--step-2); margin-top: 2.5rem; }
 .prose > h2:first-child { margin-top: 0; }
@@ -507,8 +591,24 @@ input[type=search] { width: 100%; font: inherit; padding: .6rem .8rem; border: 1
 .whos__more { margin-top: 1rem; cursor: pointer; font: inherit; font-weight: 600; border: 0; }
 #zakladatele .who__pic { width: 5.5rem; height: 5.5rem; font-size: var(--step-2); }
 
-.foot { padding: 2.5rem 0 3rem; font-size: var(--step--1); color: var(--muted); }
-.foot p { max-width: var(--measure); }
+.foot { padding: 2.75rem 0 3rem; border-top: 1px solid var(--rule); background: var(--surface); color: var(--muted); font-size: var(--step--1); }
+.foot__main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 5rem; align-items: start; }
+.foot__identity { max-width: 34rem; }
+.foot__brand { color: var(--ink); font-family: var(--serif); font-size: var(--step-1); font-weight: 700; text-decoration: none; }
+.foot__brand:hover { text-decoration: underline; }
+.foot__about { margin: .45rem 0 .75rem; line-height: 1.5; }
+.foot__contact { margin: 0; }
+.foot__status { margin: 1rem 0 0; font-size: .78rem; font-weight: 700; letter-spacing: .015em; }
+.foot__nav { display: grid; gap: .7rem; min-width: 13rem; text-align: right; }
+.foot__nav a { color: var(--ink); font-weight: 700; }
+.foot__sources { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.foot__sources p { max-width: 74rem; margin: 0; line-height: 1.55; }
+.foot__sources p + p { margin-top: .65rem; }
+@media (max-width: 680px) {
+  .foot__main { grid-template-columns: 1fr; gap: 1.5rem; }
+  .foot__nav { grid-template-columns: max-content max-content; gap: .6rem 1.25rem; min-width: 0; text-align: left; }
+}
+@media (max-width: 420px) { .foot__nav { grid-template-columns: 1fr; } }
 
 @media print {
   .top { display: none; }
@@ -556,7 +656,7 @@ input[type=search] { width: 100%; font: inherit; padding: .6rem .8rem; border: 1
 .size__key--lost { border: 1.5px dashed var(--red); }
 
 /* ===== Stránka My, děti ===== */
-.kids-hero h1 { font-size: clamp(3rem, 2rem + 5vw, 5.5rem); letter-spacing: -.02em; margin-bottom: .3em; }
+.kids-hero h1 { margin-bottom: .5em; }
 .kids-stats { margin-top: 2.5rem; }
 .kids-stats .stat span { font-size: var(--step-0); color: var(--text); }
 

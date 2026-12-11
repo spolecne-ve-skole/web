@@ -175,7 +175,18 @@ ${sourceList}
 
   <footer class="foot">
     <div class="wrap">
-      <p><strong>Pracovní prototyp, neveřejné.</strong> Společně ve škole je pracovní název rodičovské iniciativy. Kontakt: <a href="mailto:info@spolecneveskole.cz">info@spolecneveskole.cz</a>. <a href="../o-nas.html">Kdo jsme</a>. <a href="../zasady.html">Ochrana osobních údajů</a>.</p>
+      <div class="foot__main">
+        <div class="foot__identity">
+          <a class="foot__brand" href="../index.html">Společně ve škole</a>
+          <p class="foot__about">Rodičovská iniciativa za změny, které nenechají děti bez podpory.</p>
+          <p class="foot__contact">Napište nám: <a href="mailto:info@spolecneveskole.cz">info@spolecneveskole.cz</a></p>
+          <p class="foot__status">Pracovní prototyp, neveřejné.</p>
+        </div>
+        <nav class="foot__nav" aria-label="Informace o webu">
+          <a href="../o-nas.html">Kdo jsme</a>
+          <a href="../zasady.html">Ochrana osobních údajů</a>
+        </nav>
+      </div>
     </div>
   </footer>${scripts}
 </body>

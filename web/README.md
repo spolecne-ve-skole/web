@@ -13,7 +13,8 @@ Web je cesta: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), i
 - `index.html` – úvodní stránka: heslo, co na novele podporujeme, kalkulačka, graf podle velikosti školy, rozcestník „Na co se lidé ptají“, citace, časová osa.
 - `fakta.html`, `fakta.js`, `fakta-data.js` – stručný přehled hlavních otázek o společném vzdělávání. Obsah je ve `fakta-data.js`; podrobné stránky vyrábí `node ../skripty/fakta.mjs` do `fakta/<id>.html`. Generátor se spouští i při nasazení. Grafy PISA jsou na detailu tématu výsledků.
 - `fakta/<id>.html` – vygenerované podrobné stránky témat. Ručně je neupravujte; po změně `fakta-data.js` spusťte generátor.
-- `petice.html` – požadavky petice.
+- `petice.html` – požadavky petice a přehled veřejných stanovisek, ze kterých vycházejí.
+- `navrh-epetice.html` – samostatný pracovní návrh textu ePetice určený k připomínkám.
 - `o-nas.html`, `o-nas.js`, `o-nas-data.js` – Kdo jsme: zakladatel, organizace, školy a školky, osobnosti, politici. **Nový člověk nebo organizace = nový objekt v `o-nas-data.js`** (formát v hlavičce souboru). Položky s `ukazka: true` jsou vymyšlené, před spuštěním je smažte.
 - `styles.css` – vzhled. Motiv školního sešitu: modrý inkoust, červený okraj pro háčky a škrty.
 - `data.js` – data kalkulačky, grafů, časové osy a citací na úvodní stránce a detailu výsledků.

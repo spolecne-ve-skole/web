@@ -61,7 +61,9 @@
     const kinds = [];
     for (let i = 0; i < n0; i++) kinds.push("none");
     for (let i = 0; i < n12; i++) kinds.push("low");
-    for (let i = 0; i < n35; i++) kinds.push(i < nAp ? "ap" : "high");
+    const nApDots = Math.min(nAp, n35);
+    for (let i = 0; i < n35 - nApDots; i++) kinds.push("high");
+    for (let i = 0; i < nApDots; i++) kinds.push("ap");
     for (const k of kinds) grid.append(el("i", { class: `dot dot--${k}` }));
     grid.setAttribute("aria-label", `Ze sta dětí v běžné škole jich ${n0} nemá žádnou podporu, ${n12} má 1. nebo 2. stupeň a ${n35} má 3. až 5. stupeň podpory. Z nich ${nAp} má asistenta.`);
     const legend = $("#hundred-legend");

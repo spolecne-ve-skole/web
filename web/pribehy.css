@@ -1,7 +1,5 @@
 /* Příběhy rodin: rozcestník karet (pribehy.html) a samostatné stránky příběhů (pribehy/<id>.html) */
-.stories-hero { padding: 3.5rem 0 1rem; }
-.stories-hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
-.stories-section { padding-top: 1.5rem; }
+.stories-section { padding-top: 2.5rem; }
 .stories { margin: 0 0 3rem; }
 .stories__empty { font-family: var(--serif); font-style: italic; font-size: var(--step-1); color: var(--muted); margin: 0; }
 .stories__note { max-width: var(--measure); margin: 0 0 2.2rem; }
