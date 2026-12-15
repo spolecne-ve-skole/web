@@ -185,6 +185,7 @@ ${sourceList}
         <nav class="foot__nav" aria-label="Informace o webu">
           <a href="../o-nas.html">Kdo jsme</a>
           <a href="../zasady.html">Ochrana osobních údajů</a>
+          <a href="https://www.facebook.com/spolecneveskole">Facebook</a>
         </nav>
       </div>
     </div>
