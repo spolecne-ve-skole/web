@@ -40,12 +40,12 @@
     const classes = i.c1 + i.c25 + i.c69;
     const pupils = i.p1 + i.p25 + i.p69;
     const avgAll = classes ? pupils / classes : 0;
-    const avg1 = i.c1 ? lift(i.p1 / i.c1) : 0;
+    const avg1 = i.c1 ? i.p1 / i.c1 : 0;
     const avg25 = i.c25 ? lift(i.p25 / i.c25) : 0;
     const avg69 = i.c69 ? lift(i.p69 / i.c69) : 0;
     const zeroed = !opts.liftTo15 && classes > 0 && avgAll < 15;
     // tříd 1. ročníku s aspoň 15 prvňáky: u vybrané školy známe přesně, jinak podle průměru 1. ročníku
-    const big1 = !opts.liftTo15 && Number.isFinite(i.c1big) ? Math.min(i.c1big, i.c1) : (avg1 >= 15 ? i.c1 : 0);
+    const big1 = Number.isFinite(i.c1big) ? Math.min(i.c1big, i.c1) : (avg1 >= 15 ? i.c1 : 0);
 
     // snížení nad 10 % žáků v hmotné nouzi
     const hnShare = pupils ? i.hn / pupils : 0;
@@ -61,38 +61,23 @@
       { label: `Třídy 1. ročníku s aspoň 15 prvňáky (${big1} × 18 h)`, h: big1 * 18, z: true },
       { label: `Třídy 2.–5. ročníku (${i.c25} × 4,5 h × ${fmt(coef(avg25), 1)})`, h: i.c25 * 4.5 * coef(avg25), z: true },
       { label: `Třídy 6.–9. ročníku (${i.c69} × 1,5 h × ${fmt(coef(avg69), 1)})`, h: i.c69 * 1.5 * coef(avg69), z: true },
-      { label: `Žáci se 3. stupněm (${i.s3} × 5 h)`, h: i.s3 * 5 * needFactor, z: true },
-      { label: `Žáci se 4. a 5. stupněm (${i.s45} × 24 h)`, h: i.s45 * 24, z: false },
+      { label: `Žáci se 3. stupněm (${i.s3 === null ? "?" : i.s3} × 5 h)`, h: i.s3 * 5 * needFactor, z: true },
+      { label: `Žáci se 4. a 5. stupněm (${i.s45 === null ? "?" : i.s45} × 24 h)`, h: i.s45 * 24, z: false },
       { label: `Z nich v družině (${i.sd45} × 8 h)`, h: i.sd45 * 8, z: false },
       { label: `Žáci z rodin v hmotné nouzi (${i.hn} × 2 h)`, h: hnHours, z: true },
       { label: `Žáci s nedostatečnou znalostí češtiny (${i.jaz} × 1 h)`, h: i.jaz * 1 * needFactor, z: true },
     ];
     for (const r of rows) { r.gross = r.h; r.zeroed = zeroed && r.z && r.h > 0; if (zeroed && r.z) r.h = 0; }
-    const total = rows.reduce((s, r) => s + r.h, 0);
-    return { rows, total, avgAll, zeroed, hnShare, sdHours: rows[5].h };
+    // Neznámé PO nesmějí vytvořit zdánlivě úplný součet. Pod 15 se PO3 neuplatňuje.
+    const missing = [];
+    if (i.c1 > 0 && i.c1big === null && !zeroed) { missing.push("počet prvních tříd s alespoň 15 prvňáky"); rows[0].h = null; }
+    if (i.s3 === null && !zeroed) { missing.push("počet dětí se 3. stupněm"); rows[3].h = null; }
+    if (i.s45 === null) { missing.push("počet dětí se 4. a 5. stupněm"); rows[4].h = null; }
+    const total = missing.length ? null : rows.reduce((s, r) => s + r.h, 0);
+    return { rows, total, missing, avgAll, zeroed, hnShare, sdHours: rows[5].h };
   }
 
-  /* ---------- Rozvrh průměrné třídy ---------- */
-  // Týdenní počet vyučovacích hodin podle RVP ZV: 1. stupeň 118 hodin za 5 let, 2. stupeň 122 za 4 roky.
-  const LESSONS = { c1: 21, c25: 24.25, c69: 30.5 };
-  const lessonsPerClass = (i) => {
-    const classes = i.c1 + i.c25 + i.c69;
-    return classes ? (i.c1 * LESSONS.c1 + i.c25 * LESSONS.c25 + i.c69 * LESSONS.c69) / classes : 0;
-  };
-
-  // Jedna průměrná třída: kolik z jejích vyučovacích hodin může být asistent (zelené zleva)
-  function buildClassBar(L, kExact, classes) {
-    const k = Math.min(Math.max(kExact, 0), L), K = Math.round(k), perDay = k / 5;
-    const day = perDay < 0.05 ? "ani hodinu denně" : `asi ${hoursAcc(Math.round(perDay * 2) / 2)} denně`;
-    const bar = el("div", { class: "cbar", style: `--n:${L}`, "aria-hidden": "true" });
-    for (let n = 0; n < L; n++) bar.append(el("span", { class: "cbar__cell" + (n < K ? " is-ap" : "") }));
-    return el("figure", { class: "cbar__fig" },
-      el("figcaption", {},
-        classes > 1 ? "V jedné třídě to vychází na " : "Ve třídě je to ",
-        el("strong", { text: `${fmt(k, 0)} z ${L}` }), " vyučovacích hodin týdně, ", el("strong", { text: day }), "."),
-      bar);
-  }
-
+  /* ---------- Rozvrh: součty PPČ zůstávají za celou školu ---------- */
 
   /* ---------- Kalkulačka ---------- */
   const plural = (n, one, few, many) => (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
@@ -147,36 +132,20 @@
       b.addEventListener("click", () => d.showModal());
       d.addEventListener("click", (e) => { if (e.target === d) d.close(); });   // klik mimo okno zavře
     }
-    const ids = ["c1", "p1", "c25", "p25", "c69", "p69", "s3", "s45", "sd45", "hn", "jaz", "now"];
+    const ids = ["c1", "p1", "c25", "p25", "c69", "p69", "s3", "s45", "sd45", "hn", "jaz", "now", "c1big"];
     const inp = Object.fromEntries(ids.map((id) => [id, $("#" + id)]));
-    // nowMode: odkud je dnešní číslo – type (typická škola), data (výkaz), estimate (odhad z počtu dětí), user (zadal rodič)
-    const state = { c1big: null, source: null, estimate: "", typeNow: null, schoolNow: null, nowMode: "type" };
-    // Odhad dnešních hodin: asistent se dnes přiznává dítěti. Průměr ČR (R 43 a M 3, 2025):
-    // na dítě se 3. stupněm 12 h přímé práce (financované úvazky; doporučeného asistenta má asi 7 z 10), se 4./5. stupněm 34 h.
-    const NOW_PER_S3 = 12, NOW_PER_S45 = 34;
-    const estimateNow = () => Math.round(NOW_PER_S3 * (+inp.s3.value || 0) + NOW_PER_S45 * (+inp.s45.value || 0));
-    const syncNow = () => { if (state.nowMode === "estimate") inp.now.value = estimateNow(); };
-
+    // nowMode: type (medián typu), data (R43), reference (jiná typická škola), unknown, user
+    const state = { c1big: null, source: null, estimate: "", typeNow: null, schoolNow: null, nowMode: "type", typeAdjusted: false, assumedCounts: new Set() };
     const read = () => {
       const i = Object.fromEntries(ids.map((id) => [id, Math.max(0, parseFloat(inp[id].value) || 0)]));
+      for (const id of ["s3", "s45"]) if (inp[id].value === "") i[id] = null;
       i.c1big = state.c1big;
       return i;
     };
     const child = () => (document.querySelector('input[name="child"]:checked') || {}).value || "0";
     const set = (vals) => { for (const [k, v] of Object.entries(vals)) inp[k].value = v === null || v === undefined ? "" : String(v); };
 
-    // Vaše dítě: škola ho ve výpočtu musí mít
-    function applyChild() {
-      const c = child();
-      if (c === "3" && (+inp.s3.value || 0) < 1) inp.s3.value = 1;
-      if (c === "45" && (+inp.s45.value || 0) < 1) inp.s45.value = 1;
-    }
-    document.querySelectorAll('input[name="child"]').forEach((r) => r.addEventListener("change", () => {
-      const before = inp.s3.value + "/" + inp.s45.value;
-      applyChild();
-      if (before !== inp.s3.value + "/" + inp.s45.value && (state.nowMode === "type" || state.nowMode === "estimate")) { state.nowMode = "estimate"; syncNow(); }
-      render();
-    }));
+    document.querySelectorAll('input[name="child"]').forEach((r) => r.addEventListener("change", render));
 
     /* --- ulice s domečky --- */
     const street = $("#types");
@@ -185,12 +154,12 @@
       const t = TYPY[info.id];
       if (!t) continue;
       const b = el("button", { type: "button", class: "house", role: "radio", "aria-checked": "false", "data-id": info.id,
-        "aria-label": `${info.name}, ${fmt(t.n, 0)} škol v Česku, podle novely o ${fmt(lossPct(t), 0)} % asistentů méně`, title: info.desc },
+        "aria-label": `${info.name}, ${fmt(t.n, 0)} škol v Česku, modelově o ${fmt(lossPct(t), 0)} % úvazků méně`, title: info.desc },
         el("span", { class: "house__art" }, el("span", { class: "house__tag", text: "Sem patří vaše škola" }), houseSvg(HOUSES[info.id])),
         el("span", { class: "house__name", text: info.name }),
         el("span", { class: "house__count", text: `${fmt(t.n, 0)} škol` }),
         el("span", { class: "house__loss", title: "O kolik procent úvazků asistentů by školy této skupiny přišly, souhrnně za celou skupinu" },
-          el("span", { "aria-hidden": "true", text: "↓ " }), `${fmt(lossPct(t), 0)} % asistentů`));
+          el("span", { "aria-hidden": "true", text: "↓ " }), `${fmt(lossPct(t), 0)} % úvazků`));
       b.addEventListener("click", () => pickType(info.id));
       b.addEventListener("keydown", (e) => {
         const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
@@ -215,14 +184,17 @@
       const t = TYPY[id], info = TYPE_INFO.find((x) => x.id === id);
       state.typeNow = t.ap_now_med_h;
       state.nowMode = "type";
+      state.typeAdjusted = false;
+      state.assumedCounts.clear();
       set({ c1: t.c1, p1: t.p1, c25: t.c25, p25: t.p25, c69: t.c69, p69: t.p69,
             s3: t.po3, s45: Math.round(t.po45), sd45: 0, hn: 0, jaz: 0, now: state.typeNow });
       state.c1big = t.c1 && t.p1 / t.c1 >= 15 ? t.c1 : 0;
+      inp.c1big.value = state.c1big;
       state.source = { kind: "type", id, name: info.name, t };
-      state.estimate = "Počty dětí jsou průměr škol tohoto typu. Pokud víte, kolik jich je ve vaší škole, přepište je.";
+      state.estimate = "Ukázkové počty vycházejí z průměru této skupiny škol. Šipkami je můžete upravit.";
       $("#find").value = "";
       setSchoolParam(null);
-      markType(id); applyChild(); render();
+      markType(id); render();
     }
 
     /* --- vyhledání školy --- */
@@ -282,36 +254,67 @@
       const s = SKOLY[k];
       const [s3, s45, nowH] = [s[10], s[11], s[12]];        // null = pod prahem 5 dětí, nezveřejňujeme
       state.schoolNow = nowH;
-      state.nowMode = nowH === null ? "estimate" : "data";
-      set({ c1: s[3], p1: s[4], c25: s[5], p25: s[6], c69: s[7], p69: s[8], s3, s45, sd45: 0, hn: 0, jaz: 0, now: nowH });
+      state.assumedCounts = new Set([...(s3 === null ? ["s3"] : []), ...(s45 === null ? ["s45"] : [])]);
+      state.nowMode = nowH === null ? "unknown" : "data";
+      set({ c1: s[3], p1: s[4], c25: s[5], p25: s[6], c69: s[7], p69: s[8], s3: s3 ?? 0, s45: s45 ?? 0, sd45: 0, hn: 0, jaz: 0, now: nowH });
       state.c1big = s[9];
+      inp.c1big.value = state.c1big;
       state.source = { kind: "school", name: schoolLabel(s) };
-      const gaps = [];
-      if (s3 === null) gaps.push("dětí se 3. stupněm");
-      if (s45 === null) gaps.push("dětí se 4. a 5. stupněm");
-      state.estimate = (gaps.length ? `Počet ${gaps.join(" a ")} nezveřejňujeme, protože jich je méně než 5, nebo žádné. Pokud ho znáte, doplňte ho. ` : "")
-        + (s45 === null ? "Každé dítě se 4. nebo 5. stupněm znamená pro školu 24 hodin asistenta týdně." : "");
+      state.estimate = "";
       find.value = schoolLabel(s);
       setSchoolParam(schoolKey(s));
       state.source.group = GROUP_OF[s[13]] || null;
-      closeList(); markType(null, state.source.group); applyChild(); syncNow(); render();
+      closeList(); markType(null, state.source.group); render();
     }
+
+    // Vlastní šipky fungují i na dotykových zařízeních bez číselné klávesnice.
+    for (const button of document.querySelectorAll("[data-count-target]")) {
+      button.addEventListener("click", () => {
+        const field = inp[button.dataset.countTarget];
+        const current = field.value === "" ? 0 : Number(field.value);
+        field.value = Math.max(0, current + Number(button.dataset.countStep));
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    }
+
+    $("#use-type-baseline").addEventListener("click", () => {
+      const group = state.source && state.source.group;
+      if (!group || !TYPY[group]) return;
+      inp.now.value = TYPY[group].ap_now_med_h;
+      state.referenceType = TYPE_INFO.find(t => t.id === group).name;
+      state.nowMode = "reference";
+      render();
+    });
+
+    $("#out-incomplete").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-confirm-zero]");
+      if (!button) return;
+      const field = inp[button.dataset.confirmZero];
+      field.value = "0";
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+      field.focus();
+    });
 
     /* --- ruční úpravy --- */
     $("#calc").addEventListener("input", (e) => {
       const id = e.target.id;
       if (!ids.includes(id)) return;
-      if (id === "c1" || id === "p1") state.c1big = null;
-      if (["c1", "p1", "c25", "p25", "c69", "p69"].includes(id) && state.source && state.source.kind !== "own") {
+      if (id === "c1" || id === "p1") { state.c1big = null; inp.c1big.value = ""; }
+      if (id === "c1big") state.c1big = inp.c1big.value === "" ? null : Math.max(0, +inp.c1big.value);
+      if (["c1", "p1", "c25", "p25", "c69", "p69", "c1big"].includes(id) && state.source && state.source.kind !== "own") {
         state.source = { kind: "own", name: state.source.name };
         markType(null);
       }
       if (id === "s3" || id === "s45") {
+        state.assumedCounts.delete(id);
         state.estimate = "";
-        // dnešní hodiny závisí na dětech s podporou: u typické školy a odhadu je přepočítáme
-        if (state.nowMode === "type" || state.nowMode === "estimate") { state.nowMode = "estimate"; syncNow(); }
+        // Medián skupiny slouží dál jako pevná srovnávací základna scénáře.
+        if (state.nowMode === "type") {
+          state.typeAdjusted = true;
+          state.estimate = "";
+        }
       }
-      if (id === "now") state.nowMode = inp.now.value === "" ? "estimate" : "user";
+      if (id === "now") state.nowMode = inp.now.value === "" ? "unknown" : "user";
       render();
     });
 
@@ -338,127 +341,127 @@
           tiles.push(tile(`${fmt(g.zero, 0)} z ${fmt(g.n, 0)}`, "takových škol v Česku má průměr pod 15", g.zero ? "fact--alert" : "",
             el("span", { class: "fact__bar", "aria-hidden": "true" }, el("i", { style: `width:${((g.zero / g.n) * 100).toFixed(1)}%` }))));
         } else {
-          tiles.push(tile(`↓ ${fmt(lossPct(g), 0)} %`, `asistentů ztratí ${info.group} jako celek`, "fact--alert"));
+          tiles.push(tile(`↓ ${fmt(lossPct(g), 0)} %`, `modelová změna úvazků: ${info.group} jako celek`, "fact--alert"));
         }
       }
       box.append(el("p", { class: "facts__title", text: title }), el("div", { class: "facts__row" }, tiles));
     }
 
     function nowSource() {
-      const v = inp.now.value, src = state.source;
-      if (v === "") return "Nevíme. Pokud víte, doplňte.";
-      if (state.nowMode === "type") return "Typická škola tohoto typu";
-      if (state.nowMode === "data") return "Podle výkazu MŠMT k 30. 9. 2025";
-      if (state.nowMode === "estimate") return `Odhad: ${NOW_PER_S3} h na dítě se 3. stupněm, ${NOW_PER_S45} h se 4./5. stupněm`;
-      return "Vaše číslo";
+      if (inp.now.value === "") return "Údaj chybí — můžete ho doplnit.";
+      if (state.nowMode === "reference") return `Typická ${state.referenceType.toLowerCase()} (2025), nikoli údaj této školy`;
+      if (state.nowMode === "type") return state.typeAdjusted
+        ? "Hodiny typové školy; vámi upravené počty dětí je nemění"
+        : "Typická škola této skupiny (2025)";
+      if (state.nowMode === "data") return "Podle požadovaného financování školy (2025)";
+      return "Vámi zadaný počet hodin";
     }
 
     function childText(i, r) {
       const box = $("#out-child"), c = child();
-      if (!(i.c1 + i.c25 + i.c69)) { box.hidden = true; return; }
-      if (c === "0") {
-        box.hidden = false; box.classList.remove("is-zero");
-        box.replaceChildren(el("strong", { text: "I když vaše dítě podporu nepotřebuje, novela se ho týká. " }), "Asistent ve třídě pomáhá i ostatním dětem a učitel na ně má víc času.");
-        return;
-      }
-      box.hidden = false; box.innerHTML = "";
-      box.classList.toggle("is-zero", c === "3" && r.zeroed);
-      const director = "Asistent ale patří celé škole. Do které třídy půjde, rozhodne ředitel.";
-      if (c === "3") {
-        if (r.zeroed) box.append(el("strong", { text: "Za vaše dítě nedostane škola ani hodinu asistenta, " }), "protože má v průměru méně než 15 žáků na třídu.");
-        else box.append(el("strong", { text: `Za vaše dítě dostane škola ${hoursAcc(r.rows[3].h / Math.max(1, i.s3))} asistenta týdně. ` }), director);
+      box.hidden = !(i.c1 + i.c25 + i.c69);
+      box.classList.toggle("is-zero", r.zeroed && c === "3");
+      if (box.hidden) return;
+      if ((c === "3" && i.s3 === 0 && !state.assumedCounts.has("s3")) || (c === "45" && i.s45 === 0 && !state.assumedCounts.has("s45"))) {
+        box.textContent = `Dítě se ${c === "3" ? "3. stupněm" : "4. nebo 5. stupněm"} zahrňte také do počtu výše.`;
+      } else if (r.zeroed && c !== "45") {
+        box.textContent = "Kvůli průměru pod 15 žáků na třídu se započítává jen podpora dětí se 4. a 5. stupněm.";
+      } else if (c === "3") {
+        const factor = r.hnShare > .10 ? 1 - Math.min((r.hnShare - .10) / .10, 1) / 2 : 1;
+        box.textContent = `Za každé dítě se 3. stupněm se do výsledku přičítá ${hoursAcc(5 * factor)} týdně.`;
+      } else if (c === "45") {
+        box.textContent = "Za každé dítě se 4. nebo 5. stupněm se do výsledku přičítá 24 hodin týdně.";
       } else {
-        box.append(el("strong", { text: "Za vaše dítě dostane škola 24 hodin asistenta týdně, " }), "i když má v průměru méně než 15 žáků na třídu. " + director);
+        box.hidden = true;
+        box.textContent = "";
       }
-    }
-
-    // Co novela znamená pro celou třídu, i pro děti bez podpory
-    function classImpact(i, r, known) {
-      const box = $("#out-class"), list = $("#out-class-list");
-      const classes = i.c1 + i.c25 + i.c69;
-      box.hidden = !classes;
-      if (!classes) return;
-      box.classList.toggle("is-main", child() === "0");
-      const L = Math.round(lessonsPerClass(i));
-      const kNew = Math.min(Math.max(0, r.total - r.sdHours) / classes, L), kNow = known ? Math.min(i.now / classes, L) : null;
-      const item = (lead, text) => el("li", {}, el("strong", { text: lead + " " }), text);
-      const items = [];
-      if (Math.round(kNew) === 0) items.push(item("Učitel bude na všechno sám.", `Podle novely nepřijde asistent do průměrné třídy ani na hodinu${kNow ? `, dnes tam je ${fmt(kNow, 0)} z ${L} vyučovacích hodin týdně` : ""}.`));
-      else items.push(item(`Asistent bude ve třídě ${fmt(kNew, 0)} z ${L} hodin týdně.`, kNow !== null ? `Dnes je to ${fmt(kNow, 0)}. Zbytek týdne zůstane učitel s celou třídou sám.` : "Zbytek týdne zůstane učitel s celou třídou sám."));
-      items.push(item("Spádová škola musí přijmout i děti, které potřebují podporu.", "Přednostně bere děti ze své spádové oblasti, dokud má volná místa. Když na ně nedostane asistenta, postará se o ně učitel sám a méně času mu zbude na ostatní děti, i na to vaše."));
-      items.push(item("Děti s podporou odjinud mohou odejít.", "Jejich rodiče mohou slyšet, že jim škola podporu nezajistí. Dítě se pak nepřihlásí nebo přejde jinam."
-        + (r.zeroed ? " Malá škola tím přijde o žáky a její průměr dál klesne. Pod hranicí 15 žáků na třídu tak zůstane i příští rok." : "")));
-      // jen pokud má škola první třídu s aspoň 15 prvňáky (jinak povinnost neplatí ani dnes)
-      const big1 = Number.isFinite(i.c1big) ? Math.min(i.c1big, i.c1) : (i.c1 && i.p1 / i.c1 >= 15 ? i.c1 : 0);
-      if (big1 > 0) items.push(item("Prvňáci přijdou o jistotu asistenta.", "Od září 2026 musí mít každá první třída s aspoň 15 prvňáky asistenta. Novela tuto povinnost ruší a rozhodnutí nechává na řediteli."
-        + (r.zeroed ? " Ve škole s průměrem pod 15 navíc škola za první třídu nedostane žádné hodiny." : "")));
-      items.push(item("Družina přijde o asistenty dětí se 3. stupněm.", "Dnes může mít dítě se 3. stupněm asistenta i v družině, když ho doporučí poradna. Novela platí hodiny v družině jen za děti se 4. a 5. stupněm, 8 hodin týdně. Za dítě se 3. stupněm nedostane družina nic, ani ve velké škole."));
-      items.push(item("Asistent pro celou třídu je dobrý nápad.", "Novela chce, aby asistent pomáhal všem dětem ve třídě, ne jen jednomu. S tím souhlasíme. Škola ho ale musí mít."));
-      list.replaceChildren(...items);
     }
 
     function render() {
       const i = read(), r = phamax(i);
       const classes = i.c1 + i.c25 + i.c69;
       summary(i, r);
-      $("#estimate-note").textContent = state.estimate;
+      const complete = r.total !== null;
+      const assumedLabels = [...state.assumedCounts].map(id => id === "s3" ? "3. stupněm" : "4. a 5. stupněm");
+      const assumptionAffectsResult = state.assumedCounts.has("s45") || state.assumedCounts.has("s3") && !r.zeroed;
+      $("#estimate-note").textContent = complete && assumedLabels.length
+        ? `${assumedLabels.length > 1 ? "Počty v obou skupinách jsou skryté" : `Počet dětí se ${assumedLabels[0]} je skrytý`} kvůli ochraně dětí. Pro orientační výpočet používáme 0. Pro ředitele: znáte-li skutečné počty, upravte je výše.`
+        : complete ? state.estimate : "";
+      $("#model-source").textContent = assumptionAffectsResult ? "Odhad: u skrytých počtů předpokládáme 0" : "Orientační výpočet";
       $("#s3-word").textContent = plural(i.s3, "dítě", "děti", "dětí");
       $("#s45-word").textContent = plural(i.s45, "dítě", "děti", "dětí");
 
       // políčka k doplnění rostou s číslem
       for (const b of document.querySelectorAll("#calc .blank")) b.style.width = `${Math.max(1.6, (b.value || b.placeholder).length + 0.7)}ch`;
       // podle novely
-      $("#out-hours").textContent = fmt(r.total, 0);
+      $("#out-hours").textContent = complete ? fmt(r.total, 0) : "—";
+      const guidance = $("#out-incomplete");
+      guidance.hidden = complete;
+      guidance.replaceChildren();
+      for (const id of ["s3", "s45", "c1big"]) {
+        const needed = !complete && inp[id].value === "" && (id === "s45" || !r.zeroed && (id === "s3" || i.c1 > 0));
+        inp[id].classList.toggle("is-missing", needed);
+      }
+      if (!complete) {
+        const protectedCounts = state.source?.kind === "school" && state.estimate.startsWith("Otazník");
+        guidance.append(el("p", {}, el("strong", { text: `Doplňte ${r.missing.join(" a ")}.` }),
+          protectedCounts ? " Malé počty dětí nezveřejňujeme kvůli jejich ochraně." : ""));
+        const actions = el("div", { class: "count-confirm" });
+        for (const [id, label] of [["s3", "3. stupeň"], ["s45", "4./5. stupeň"]]) {
+          if (!inp[id].classList.contains("is-missing")) continue;
+          actions.append(el("button", { type: "button", class: "count-confirm__button", "data-confirm-zero": id,
+            "aria-controls": id, text: `${label}: žádné děti (0)` }));
+        }
+        if (actions.children.length) {
+          guidance.append(el("p", { text: "Zadejte známý počet výše. Pokud takové děti ve škole nejsou, potvrďte nulu:" }), actions);
+        }
+      }
       $("#new-big").classList.toggle("is-zero", r.total === 0 && classes > 0);
       // dnes
       $("#now-src").textContent = nowSource();
       const known = inp.now.value !== "";
+      const canReference = !!(state.source?.group && TYPY[state.source.group]);
+      $("#use-type-baseline").hidden = known || !canReference;
 
-      // jedna průměrná třída
-      const L = Math.round(lessonsPerClass(i));
-      const scope = `pro celou školu (${classes} ${plural(classes, "třída", "třídy", "tříd")})`;
-      $("#scope-now").textContent = $("#scope-new").textContent = classes ? scope : "";
-      $("#grid-new").replaceChildren(classes ? buildClassBar(L, Math.max(0, r.total - r.sdHours) / classes, classes) : "");
-      $("#grid-now").replaceChildren(classes && known ? buildClassBar(L, i.now / classes, classes)
-        : el("p", { class: "compare__empty", text: "Až doplníte dnešní hodiny asistentů, ukážeme i dnešní stav v jedné třídě." }));
+      const scope = classes ? `za celou školu (${classes} ${plural(classes, "třída", "třídy", "tříd")})` : "";
+      $("#scope-now").textContent = scope;
+      $("#scope-new").textContent = scope + (i.sd45 > 0 ? " a družinu" : "");
+      $("#grid-new").textContent = complete && r.sdHours > 0 ? `Z toho ${fmt(r.sdHours, 0)} hodin pro družinu.` : "";
+      $("#grid-now").textContent = known ? "" : state.source?.kind === "school" && state.schoolNow === null
+        ? `Při malém počtu podpůrných opatření hodiny nezveřejňujeme. Doplňte údaj od školy${canReference ? ", nebo použijte srovnání níže" : ""}.`
+        : "Zadejte hodiny přímé práce asistentů za týden.";
 
       // rozdíl
       const diffEl = $("#out-diff");
-      diffEl.hidden = !(known && classes);
+      diffEl.hidden = !(known && complete && classes);
       if (!diffEl.hidden) {
-        const d = r.total - i.now;
+        const d = r.total - r.sdHours - i.now;
         diffEl.classList.toggle("is-loss", d < 0);
-        diffEl.textContent = Math.round(d) === 0 ? "Podle novely zhruba stejně jako dnes."
-          : d < 0 ? `Podle novely o ${hoursAcc(Math.round(-d))} týdně méně než dnes${i.now ? ` (−${fmt((-d / i.now) * 100, 0)} %)` : ""}.`
-          : `Podle novely o ${hoursAcc(Math.round(d))} týdně víc než dnes.`;
+        const comparison = state.nowMode === "reference" ? "Oproti typické škole" : "Oproti výchozím hodinám";
+        const estimateWord = assumptionAffectsResult ? "odhadem " : "";
+        const scopeNote = r.sdHours > 0 ? " (bez družiny)" : "";
+        diffEl.textContent = Math.round(d) === 0 ? `${comparison} vychází ${estimateWord}přibližně stejně hodin týdně${scopeNote}.`
+          : d < 0 ? `${comparison} vychází ${estimateWord}o ${hoursAcc(Math.round(-d))} týdně méně${scopeNote}${i.now ? ` (−${fmt((-d / i.now) * 100, 0)} %)` : ""}.`
+          : `${comparison} vychází ${estimateWord}o ${hoursAcc(Math.round(d))} týdně více${scopeNote}.`;
       }
 
       childText(i, r);
-      const flag = $("#out-flag");
-      flag.hidden = !r.zeroed;
-      if (r.zeroed) {
-        const lifted = phamax(i, { liftTo15: true });
-        flag.innerHTML = "";
-        flag.append(el("strong", { text: "Pod hranicí 15 žáků na třídu. " }),
-          `Novela pak počítá jen děti se 4. a 5. stupněm. Kdyby měla škola v průměru 15 žáků, dostala by asi ${hoursAcc(Math.round(lifted.total))} týdně.`);
-      }
-
-      classImpact(i, r, known);
+      $("#out-class").hidden = !classes;
 
       // rozpis pro ředitele
-      $("#out-fte").textContent = fmt(r.total / PPC, 2);
+      $("#out-fte").textContent = complete ? fmt(r.total / PPC, 2) : "—";
       $("#out-avg").textContent = r.avgAll ? `Průměr celé školy: ${avgPupils(r.avgAll)} na třídu.` : "";
       const rowsEl = $("#out-rows"), table = rowsEl.closest("table");
       rowsEl.innerHTML = "";
       for (const row of r.rows) {
-        if (row.gross === 0) continue;
+        if (row.gross === 0 && row.h !== null) continue;
         rowsEl.append(el("tr", { class: row.zeroed ? "is-zeroed" : null },
-          el("td", { text: row.label }), el("td", { class: "num", text: row.zeroed ? `${fmt(row.gross, 1)} → 0` : fmt(row.h, 1) })));
+          el("td", { text: row.label }), el("td", { class: "num", text: row.h === null ? "neznámé" : row.zeroed ? `${fmt(row.gross, 1)} → 0` : fmt(row.h, 1) })));
       }
       if (!rowsEl.children.length) rowsEl.append(el("tr", {}, el("td", { text: "Zatím nic k výpočtu." }), el("td")));
       let tf = table.querySelector("tfoot");
       if (!tf) { tf = el("tfoot"); table.append(tf); }
-      tf.replaceChildren(el("tr", {}, el("td", { text: "Celkem" }), el("td", { class: "num", text: fmt(r.total, 1) })));
+      tf.replaceChildren(el("tr", {}, el("td", { text: "Celkem" }), el("td", { class: "num", text: complete ? fmt(r.total, 1) : "neúplné" })));
     }
 
     let requestedSchool = null;
@@ -472,48 +475,86 @@
 
   /* ---------- Graf: úbytek podle velikosti školy ---------- */
   function initSize() {
-    const u = UNDER15;
-    const stats = $("#stats-under15");
-    const tiles = [
-      [fmt(u.schools, 0), "škol má průměr pod 15 žáků na třídu"],
-      [fmt(u.s3, 0), "dětí se 3. stupněm do nich chodí. Škola za ně nedostane ani hodinu."],
-      [`${fmt(u.apNow, 0)} → ${fmt(u.apNov, 0)}`, "úvazků asistentů v těchto školách: dnes a podle novely"],
-      [fmt(u.zeroWithApNow, 0), "z nich dnes asistenta má a podle novely nedostane nic"],
-    ];
-    for (const [n, t] of tiles) stats.append(el("p", { class: "stat" }, el("strong", { text: n }), el("span", { text: t })));
+    const select = $("#size-region");
+    const regionKey = () => Object.hasOwn(SIZE_REGIONS, select.value) ? select.value : "CZ";
+    select.replaceChildren(...Object.entries(SIZE_REGIONS).map(([key, region]) => el("option", { value: key, text: region.name })));
+    function readRegion() {
+      const key = new URLSearchParams(location.search).get("kraj");
+      select.value = key && Object.hasOwn(SIZE_REGIONS, key) ? key : "CZ";
+    }
+    function changeText(b) {
+      if (!b.now) return b.nov ? "nové úvazky" : "—";
+      const change = Math.round((b.nov / b.now - 1) * 100);
+      return `${change > 0 ? "+" : change < 0 ? "−" : ""}${fmt(Math.abs(change), 0)} %`;
+    }
+    function render() {
+      hideTip();
+      const region = SIZE_REGIONS[regionKey()], bands = region.bands, u = region.under15;
+      const total = bands.reduce((sum, b) => ({ n: sum.n + b.n, now: sum.now + b.now, nov: sum.nov + b.nov }), { n: 0, now: 0, nov: 0 });
+      $("#size-region-summary").textContent = `Celkem ${fmt(total.now, 0)} → ${fmt(total.nov, 0)} úvazků (${changeText(total)}) · ${fmt(total.n, 0)} škol`;
 
-    const plot = $("#plot-size");
-    const narrow = plot.clientWidth < 640;
-    const W = narrow ? 500 : 900, rowH = 46, top = 8, left = narrow ? 92 : 112, right = narrow ? 150 : 170, H = top + SIZE_BANDS.length * rowH + 4;
-    const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Podíl úvazků asistentů, který podle novely zůstane, podle velikosti školy" });
-    const bw = W - left - right;
-    SIZE_BANDS.forEach((b, k) => {
-      const y = top + k * rowH, keep = b.nov / b.now, loss = 1 - keep;
-      const g = svg("g", { class: "size__row", tabindex: 0 });
-      g.append(svg("text", { x: left - 12, y: y + 17, "text-anchor": "end", class: "size__label" }, b.label));
-      g.append(svg("text", { x: left - 12, y: y + 33, "text-anchor": "end", class: "size__n" }, `${fmt(b.n, 0)} škol`));
-      g.append(svg("rect", { x: left + bw * keep + 2, y: y + 8, width: Math.max(0, bw * loss - 2), height: 22, rx: 4, class: "size__lost" }));
-      g.append(svg("rect", { x: left, y: y + 8, width: bw * keep, height: 22, rx: 4, class: "size__keep" }));
-      g.append(svg("text", { x: left + bw + 12, y: y + 17, class: "size__pct" }, `−${fmt(loss * 100, 0)} %`));
-      g.append(svg("text", { x: left + bw + 12, y: y + 33, class: "size__n" }, `${fmt(b.now, 0)} → ${fmt(b.nov, 0)} úvazků`));
-      g.append(svg("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }));
-      const tipText = `${b.label}: ${fmt(b.n, 0)} škol, z toho ${fmt(b.under15, 0)} s průměrem pod 15. Úvazky asistentů ${fmt(b.now, 0)} dnes, ${fmt(b.nov, 0)} podle novely.`;
-      g.addEventListener("mousemove", (e) => showTip(tipText, e.clientX, e.clientY));
-      g.addEventListener("mouseleave", hideTip);
-      g.addEventListener("focus", () => { const r = g.getBoundingClientRect(); showTip(tipText, r.left + r.width / 2, r.top); });
-      g.addEventListener("blur", hideTip);
-      s.append(g);
+      const stats = $("#stats-under15");
+      const tiles = [
+        [fmt(u.schools, 0), "škol má průměr pod 15 žáků na třídu"],
+        [fmt(u.s3, 0), "dětí se 3. stupněm do nich chodí. Model za ně nepřičítá žádné hodiny."],
+        [`${fmt(u.apNow, 0)} → ${fmt(u.apNov, 0)}`, "úvazků v těchto školách: požadované financování 2025 → návrh"],
+        [fmt(u.zeroWithApNow, 0), "škol žádalo o financování AP a v modelu má nulový příspěvek pro školu"],
+      ];
+      stats.replaceChildren();
+      for (const [n, t] of tiles) stats.append(el("p", { class: "stat" }, el("strong", { text: n }), el("span", { text: t })));
+
+      const plot = $("#plot-size");
+      const narrow = plot.clientWidth < 640;
+      const W = narrow ? 420 : 900, rowH = 46, top = 8, left = narrow ? 92 : 112, right = narrow ? 130 : 170, H = top + bands.length * rowH + 4;
+      const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Modelová změna úvazků podle velikosti školy: ${region.name}` });
+      const bw = W - left - right;
+      const maxRatio = Math.max(1, ...bands.map((b) => b.now ? b.nov / b.now : 1));
+      const baselineWidth = bw / maxRatio;
+      const hasGains = bands.some((b) => b.nov > b.now);
+      bands.forEach((b, k) => {
+        const y = top + k * rowH, keep = b.now ? Math.min(1, b.nov / b.now) : b.nov ? 1 : 0, loss = b.now ? 1 - keep : 0;
+        const g = svg("g", { class: "size__row", tabindex: 0 });
+        g.append(svg("text", { x: left - 12, y: y + 17, "text-anchor": "end", class: "size__label" }, b.label));
+        g.append(svg("text", { x: left - 12, y: y + 33, "text-anchor": "end", class: "size__n" }, `${fmt(b.n, 0)} škol`));
+        g.append(svg("rect", { x: left + baselineWidth * keep + 2, y: y + 8, width: Math.max(0, baselineWidth * loss - 2), height: 22, rx: 4, class: "size__lost" }));
+        g.append(svg("rect", { x: left, y: y + 8, width: baselineWidth * keep, height: 22, rx: 4, class: "size__keep" }));
+        if (b.now && b.nov > b.now) g.append(svg("rect", { x: left + baselineWidth, y: y + 8, width: baselineWidth * (b.nov / b.now - 1), height: 22, rx: 4, class: "size__added" }));
+        g.append(svg("text", { x: left + bw + 12, y: y + 17, class: "size__pct" + (b.nov > b.now ? " size__pct--gain" : "") }, changeText(b)));
+        g.append(svg("text", { x: left + bw + 12, y: y + 33, class: "size__n" }, `${fmt(b.now, 0)} → ${fmt(b.nov, 0)} úvazků`));
+        g.append(svg("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }));
+        const tipText = `${region.name}, ${b.label}: ${fmt(b.n, 0)} škol, z toho ${fmt(b.under15, 0)} s průměrem pod 15. Úvazky AP: ${fmt(b.now, 0)} požadováno v roce 2025, ${fmt(b.nov, 0)} model RIA.`;
+        g.addEventListener("mousemove", (e) => showTip(tipText, e.clientX, e.clientY));
+        g.addEventListener("mouseleave", hideTip);
+        g.addEventListener("focus", () => { const r = g.getBoundingClientRect(); showTip(tipText, r.left + r.width / 2, r.top); });
+        g.addEventListener("blur", hideTip);
+        s.append(g);
+      });
+      plot.replaceChildren(s);
+      plot.append(el("p", { class: "size__legend" },
+        el("span", {}, el("i", { class: "size__key size__key--keep" }), "zůstane"),
+        el("span", {}, el("i", { class: "size__key size__key--lost" }), "ubude"),
+        hasGains ? el("span", {}, el("i", { class: "size__key size__key--added" }), "přibude") : null));
+
+      const t = el("table", {}, el("thead", {}, el("tr", {}, ...["Velikost školy", "Škol", "Z toho pod 15", "Požadováno 2025", "Model RIA", "Změna"].map((h) => el("th", { scope: "col", text: h })))));
+      const tb = el("tbody");
+      for (const b of bands) tb.append(el("tr", {}, el("td", { text: b.label }), ...[b.n, b.under15, b.now, b.nov].map((v) => el("td", { class: "num", text: fmt(v, 0) })), el("td", { class: "num", text: changeText(b) })));
+      t.append(tb);
+      $("#table-size").replaceChildren(t);
+    }
+    readRegion(); render();
+    select.addEventListener("change", () => {
+      const url = new URL(location.href);
+      if (regionKey() === "CZ") url.searchParams.delete("kraj");
+      else url.searchParams.set("kraj", regionKey());
+      history.replaceState(null, "", url);
+      render();
     });
-    plot.append(s);
-    plot.append(el("p", { class: "size__legend" },
-      el("span", {}, el("i", { class: "size__key size__key--keep" }), "zůstane"),
-      el("span", {}, el("i", { class: "size__key size__key--lost" }), "ubude")));
-
-    const t = el("table", {}, el("thead", {}, el("tr", {}, ...["Velikost školy", "Škol", "Z toho pod 15", "Úvazky dnes", "Podle novely", "Změna"].map((h) => el("th", { scope: "col", text: h })))));
-    const tb = el("tbody");
-    for (const b of SIZE_BANDS) tb.append(el("tr", {}, el("td", { text: b.label }), ...[b.n, b.under15, b.now, b.nov].map((v) => el("td", { class: "num", text: fmt(v, 0) })), el("td", { class: "num", text: `−${fmt((1 - b.nov / b.now) * 100, 0)} %` })));
-    t.append(tb);
-    $("#table-size").append(t);
+    window.addEventListener("popstate", () => { readRegion(); render(); });
+    let narrow = $("#plot-size").clientWidth < 640;
+    window.addEventListener("resize", () => {
+      const next = $("#plot-size").clientWidth < 640;
+      if (next !== narrow) { narrow = next; render(); }
+    });
   }
 
   /* ---------- Tooltip ---------- */

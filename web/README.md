@@ -18,6 +18,7 @@ Web je cesta: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), i
 - `o-nas.html`, `o-nas.js`, `o-nas-data.js` – Kdo jsme: zakladatel, organizace, školy a školky, osobnosti, politici. **Nový člověk nebo organizace = nový objekt v `o-nas-data.js`** (formát v hlavičce souboru). Položky s `ukazka: true` jsou vymyšlené, před spuštěním je smažte.
 - `styles.css` – vzhled. Motiv školního sešitu: modrý inkoust, červený okraj pro háčky a škrty.
 - `data.js` – data kalkulačky, grafů, časové osy a citací na úvodní stránce a detailu výsledků.
+- `kraje-data.js` – generované agregace grafu podle velikosti školy za ČR a 14 krajů, z úplných M 3 + R 43 k 30. 9. 2025. Obnova: `python3 skripty/kraje.py data/csv web/kraje-data.js` z kořene repozitáře. Výstup obsahuje jen krajské a celostátní součty. Model přebírá ze `skoly.py`. Výběr kraje aktualizuje graf, souhrn, statistiky pod hranicí 15 a tabulku; parametr `?kraj=CZ064#data` umožňuje sdílení konkrétního kraje. Graf srovnává úvazky (výchozí 36 a modelové 32 hodin přímé práce na úvazek), nikoli přímé hodiny.
 - `app.js` – kalkulačka PHAmax, grafy, citace a časová osa. Sdílí ho úvodní stránka a detail tématu výsledků; každá stránka spustí jen části, jejichž prvky na ní jsou.
 - `deti.html`, `deti.js` – stránka „My, děti“: kolik dětí potřebuje asistenta, pět stupňů podpory (rozbalovací detail podle vyhlášky 27/2016, příloha 1), proč děti nejde přesunout do speciálních škol, kraje, druh postižení.
 - `deti-data.js` – generovaný soubor s celostátními a krajskými součty pro `deti.html` (výkazy M 3 a R 13 k 30. 9. 2025). Vzniká skriptem `../skripty/deti.py` z výkazů a z rejstříku škol (kapacity), ručně ho neupravujte. Jen součty za kraje a ČR, žádné údaje za jednotlivé školy.
@@ -34,10 +35,27 @@ Web je cesta: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), i
 
 - Citace v sekci „Neříkají to jen rodiče“ jsou shrnutí stanovisek, ne doslovné citace. Na webu jsou tak i označené.
 - Kalkulačka počítá podle RIA k tisku 354. Konečná čísla stanoví nařízení vlády. Pravidlo koncentrace (175 % průměru obce) zahrnuté není.
-- Typické školy a graf podle velikosti jsou bez hmotné nouze a češtiny (data po školách nejsou veřejná). U škol s průměrem pod 15 to výsledek nemění, u větších škol je novela spíš podhodnocená.
-- „Dnes“ = úvazky asistentů, na které školy v příloze R 43 žádaly peníze (17,9 tis.; RIA uvádí 17,1 tis. skutečných úvazků). Výkaz R 13 (asistenti v oddíle XIV, ř. 1401d) je jen za ředitelství, ne za školu, proto ho používáme jen pro celostátní a krajské součty na stránce „My, děti“.
+- Typické školy a graf podle velikosti jsou bez hmotné nouze a češtiny (data po školách nejsou veřejná). U škol s průměrem pod 15 to výsledek nemění, u ostatních škol se výsledek může změnit oběma směry kvůli kombinaci příspěvků a krácení.
+- „Dnes“ = úvazky asistentů, na které školy v příloze R 43 žádaly peníze (17,9 tis.; RIA uvádí 17,1 tis. skutečných úvazků). Pro profily agregované podle RED_IZO používáme jako výchozí srovnání R 43; jde o metodickou volbu a ekvivalent PPČ, nikoli skutečně odpracované hodiny. R 13 používáme pro celostátní a krajské součty na stránce „My, děti“.
 - Data jsou k 30. 9. 2025. Výkaz k 30. 9. 2026 zatím na DSIA není.
 - Písma jsou systémová (Charter na Macu, jinde Cambria nebo Georgia), takže se vzhled mezi zařízeními liší.
 - Odkaz na podpis petice zatím není, `petice.html` ukazuje jen požadavky.
 - Na stránce Kdo jsme jsou zatím ukázková, vymyšlená jména (`ukazka: true`).
 - Volná místa ve speciálních školách jsou z rejstříku (nejvyšší povolený počet žáků), tedy horní mez, ne skutečně obsazené učebny a učitelé. Rejstřík je k prosinci 2026, žáci k 30. 9. 2025.
+
+## Revize kalkulačky 16. 12. 2026
+
+- Neznámé PO3/PO4/5 zůstávají ve veřejném datasetu `null`. Na Martinův pokyn se ve formuláři předvyplní 0 jako výslovný předpoklad orientačního odhadu. Stav `assumedCounts` tyto nuly odlišuje od známých nebo ručně zadaných hodnot; u výsledku se označí, pokud jej ovlivňují. Ručně vyprázdněná potřebná hodnota stále blokuje součet a rozdíl. Pod celoškolním průměrem 15 neznámé PO3 součet neblokuje, protože se nulují. Uživatelem zadaná nula se přijímá. Volba typu dítěte nemění počty školy.
+- Chybějící výchozí hodiny se nedopočítávají celostátním průměrem. Po změně PO v typovém profilu zůstává medián jako pevná srovnávací základna, výslovně označená jako medián původního typu. Počty PO lze měnit i tlačítky se šipkami, nejméně na nulu; šipka z prázdného pole představuje ruční zadání.
+- Výsledkové karty ukazují pouze celkové týdenní hodiny. Pomocné průměry na třídu se nezobrazují. Rozdíl s R 43 je pouze za školu (bez modelové družiny).
+- `liftTo15` znamená scénář bez omezení minimální naplněností, nikoli přidání žáků: vypnout celoškolní nulování, koeficienty 2.–5. a 6.–9. nejméně 0,8, počet skutečně způsobilých prvních tříd zachovat. Shoduje se s `ph_lift` v Pythonu. Základní předpočítané souhrny se nemění.
+- Omezení dat (30. 9. 2025, hmotná nouze, koncentrace, jazyk a družina) jsou viditelná v části „Jak výsledek číst“. Výzva k doplnění neznámých údajů zůstává přímo u výsledku.
+- Regresní kontrola: `node skripty/test-kalkulacky.mjs` (včetně porovnání JS a Pythonu; vyžaduje Python 3).
+
+Na Martinův pokyn byl pomocný scénář bez hranice 15 odstraněn z rozhraní kalkulačky. „Jak počítáme“ vysvětluje pouze standardní výsledek; technické sazby a zdroje jsou v dalším rozbalovacím detailu. Funkce pro historickou analýzu scénáře zůstává otestována, ale už se v rozhraní nevolá.
+
+U vybrané školy se skrytými výchozími hodinami je nabídnuto výslovné tlačítko pro srovnání s mediánem stejného typu. Režim `reference` rozlišuje srovnávací medián od údaje konkrétní školy. Volba srovnávacího mediánu nemění počty dětí ani jejich předpoklady. Popis hranice 15 se pod výsledkem uvádí jen jednou.
+
+Po celkovém průchodu texty má každá část jednu úlohu: karty ukazují hodiny a zdroj výchozí hodnoty; pod nimi je rozdíl a jedna související věta o podpoře dítěte. „Jak výsledek číst“ popisuje význam a omezení, „Jak počítáme“ postup a jeho vnořený detail obsahuje sazby, přepočty a zdroje. Samostatná nápověda u výchozích hodin a duplicitní seznam zdrojů byly odstraněny. Volba podpory dítěte při zadaném nulovém počtu vyzve k jeho zahrnutí do vstupů; hodnotu sama nemění.
+
+Skryté počty se nyní předvyplňují nulou s poznámkou pro ředitele u vstupů. Při ručním vyprázdnění potřebného pole je výzva přímo v kroku 2, včetně možnosti potvrdit nulu tlačítkem.

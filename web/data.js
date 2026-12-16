@@ -74,17 +74,7 @@ const QUOTES = [
   { who: "Asociace ředitelů ZŠ", what: "valná hromada, říjen 2026", text: "Systém nesmí vylučovat malé a podlimitní školy.", src: null, paraphrase: true },
 ];
 
-/* Vlastní výpočet z M 3 a R 43 (MŠMT, 30. 9. 2025), viz metodika/reserse-data-o-skolach.md, oddíl 5.
-   Úvazky AP: dnes = PO s požadovaným financováním; novela = PHAmax bez hmotné nouze a češtiny. */
-const SIZE_BANDS = [
-  { label: "do 50 žáků", n: 912, under15: 713, now: 797, nov: 226 },
-  { label: "51–100", n: 571, under15: 286, now: 1112, nov: 535 },
-  { label: "101–200", n: 674, under15: 169, now: 2325, nov: 1521 },
-  { label: "201–350", n: 660, under15: 6, now: 3600, nov: 3008 },
-  { label: "351–500", n: 543, under15: 0, now: 4124, nov: 3514 },
-  { label: "nad 500", n: 606, under15: 0, now: 5966, nov: 5322 },
-];
-const UNDER15 = { schools: 1174, publicSchools: 953, pupils: 62696, s3: 3798, s45: 370, apNow: 1823, apNov: 278, zeroSchools: 907, zeroWithApNow: 686 };
+/* Krajské a celostátní agregace grafu jsou v generovaném kraje-data.js. */
 
 /* Typické školy pro kalkulačku: pořadí, názvy a popisy. Čísla bere z TYPY ve skoly.js. */
 const TYPE_INFO = [

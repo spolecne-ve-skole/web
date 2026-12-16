@@ -36,7 +36,8 @@ const FACTA = {
     csiVZ25: ["ČŠI: Výroční zpráva za školní rok 2024/2025, tabulka rizikového chování", "https://www.csicr.cz/CSICR/media/Prilohy/2024_p%C5%99%C3%ADlohy/Dokumenty/VZ_2025_everze.pdf#page=84"],
     apiv: ["NPI ČR: Vnímání a hodnocení proměn pedagogických procesů společného vzdělávání", "https://npi.cz/images/APIV/KA2/Prubezna_zprava_2_ZS_-kvantitativni_setreni.pdf"],
     skolskyZakon: ["Školský zákon, § 16", "https://www.zakonyprolidi.cz/cs/2004-561#p16"],
-    vyhlaska27: ["Vyhláška č. 27/2016 Sb.", "https://www.zakonyprolidi.cz/cs/2016-27"]
+    vyhlaska27: ["Vyhláška č. 27/2016 Sb.", "https://www.zakonyprolidi.cz/cs/2016-27"],
+    nautisTn: ["TN Live: Do hloubky — rozhovor s Lenkou Bittmannovou o autismu a vzdělávání (12. 12. 2026)", "https://tn.nova.cz/video/11081-tn-live-do-hloubky/585081-autismus-spokojenemu-zivotu-branit-nemusi-muze-i-pomoci-v-originalite-rika-odbornice"]
   },
   topics: [
     {
@@ -120,11 +121,14 @@ const FACTA = {
         ]},
         { title: "Zvláštní, praktická a speciální škola nejsou totéž", paragraphs: [
           claim("Dnešní základní školy speciální navazují na někdejší pomocné školy pro děti s těžším postižením. Nástupcem dřívějších zvláštních škol jsou školy a třídy pro žáky s lehkým mentálním postižením, někdy označované jako praktické. Obojí dnes patří mezi školy nebo třídy zřízené podle § 16 odst. 9 školského zákona.", "skolskyZakon", "vyhlaska27")
+        ]},
+        { title: "K poslechu: hledání vhodné školy pro dítě s autismem", paragraphs: [
+          claim("Speciální pedagožka Lenka Bittmannová z NAUTIS se v pořadu TN Live: Do hloubky věnuje autismu a vzdělávání. Anotace rozhovoru upozorňuje na nedostatek míst ve speciálních školách a třídách a na obtíže rodičů při hledání školy s individuálním přístupem a potřebnou podporou.", "nautisTn")
         ]}
       ],
       amendment: claim("Novela nevytváří nová místa ani alternativu pro děti, které v běžné škole přijdou o asistenta. Tyto děti ve škole zůstanou, případně budou nucené hledat jinou běžnou školu.", "t354"),
       related: { href: "../deti.html#specialni", text: "Kolik dětí a míst je ve speciálních školách" },
-      sources: ["paq25", "stech", "msmt16", "skolskyZakon", "vyhlaska27", "t354"]
+      sources: ["paq25", "stech", "msmt16", "skolskyZakon", "vyhlaska27", "t354", "nautisTn"]
     },
     {
       id: "asistenti",

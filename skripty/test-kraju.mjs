@@ -1,0 +1,27 @@
+// Agregace krajů musí sedět na ČR a na již ověřený jihomoravský pilot.
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const context=vm.createContext({});
+vm.runInContext(fs.readFileSync(new URL('../web/kraje-data.js',import.meta.url),'utf8')+'\nglobalThis.data = SIZE_REGIONS;',context);
+const data=context.data,regions=Object.entries(data).filter(([k])=>k!=='CZ');
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,`${a} != ${b}`);
+assert.equal(regions.length,14);
+assert.equal(Object.keys(data).length,15);
+for(const [,r] of Object.entries(data)){
+ assert.deepEqual(Object.keys(r).sort(),['bands','name','under15']);
+ assert.equal(r.bands.length,6);
+ for(const b of r.bands){assert.ok(b.n>=0&&b.now>=0&&b.nov>=0);assert.ok(b.under15<=b.n);}
+ assert.equal(r.bands.reduce((s,b)=>s+b.under15,0),r.under15.schools);
+}
+for(let band=0;band<6;band++)for(const key of ['n','under15','now','nov'])close(regions.reduce((s,[,r])=>s+r.bands[band][key],0),data.CZ.bands[band][key]);
+for(const key of Object.keys(data.CZ.under15))close(regions.reduce((s,[,r])=>s+r.under15[key],0),data.CZ.under15[key]);
+const jmk=data.CZ064;
+assert.equal(jmk.bands.reduce((s,b)=>s+b.n,0),473);
+close(jmk.bands.reduce((s,b)=>s+b.now,0)*36,77142.4992);
+close(jmk.bands.reduce((s,b)=>s+b.nov,0)*32,57108.2);
+assert.equal(jmk.under15.schools,137);
+assert.equal(jmk.under15.s3,438);
+assert.equal(jmk.under15.s45,40);
+assert.equal(data.CZ.bands.reduce((s,b)=>s+b.n,0),3966);
+console.log('OK: 14 krajů, šest pásem, shoda s ČR a jihomoravským pilotem.');

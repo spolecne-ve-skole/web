@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Změny v podpoře ano. Omezení podpory ne. Portrét Jana Amose Komenského.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=20261214a">
+  <link rel="stylesheet" href="styles.css?v=20261216revize14">
 </head>
 <body>
   <a class="skip" href="#obsah">Přejít na obsah</a>
@@ -159,8 +159,8 @@
     <!-- KALKULAČKA -->
     <section id="kalkulacka" class="section section--tint" aria-labelledby="kalk-title">
       <div class="wrap">
-        <h2 id="kalk-title">Kolik hodin asistentů dostane vaše škola</h2>
-        <p class="intro">Vyberte školu a uvidíte, kolik hodin asistentů má dnes a kolik by měla podle novely. Počítáme podle důvodové zprávy k tisku 354. Konečná čísla stanoví až nařízení vlády.</p>
+        <h2 id="kalk-title">Orientační výpočet podpory pro vaši školu</h2>
+        <p class="intro">Vyberte svou školu nebo jeden z domečků. Doplňte počty dětí a podívejte se, kolik hodin podpory vychází podle návrhu.</p>
 
         <div class="calc" id="calc">
           <div class="calc__step">
@@ -188,46 +188,62 @@
               <label class="pill"><input type="radio" name="child" value="0"><span>nepotřebuje podporu</span></label>
             </div>
             <p class="madlib">Ve škole je celkem
-              <input class="blank" id="s3" type="number" min="0" inputmode="numeric" placeholder="?" aria-label="Počet dětí se 3. stupněm podpory v celé škole">
+              <span class="count-control">
+                <input class="blank" id="s3" aria-describedby="estimate-note out-incomplete" type="number" min="0" inputmode="numeric" placeholder="?" aria-label="Počet dětí se 3. stupněm podpory v celé škole">
+                <span class="count-control__arrows">
+                  <button type="button" class="count-control__button" data-count-target="s3" data-count-step="1" aria-label="Zvýšit počet dětí se 3. stupněm podpory" aria-controls="s3"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M2 6 6 2 10 6"/></svg></button>
+                  <button type="button" class="count-control__button" data-count-target="s3" data-count-step="-1" aria-label="Snížit počet dětí se 3. stupněm podpory" aria-controls="s3"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M2 2 6 6 10 2"/></svg></button>
+                </span>
+              </span>
               <span id="s3-word">dětí</span> se 3. stupněm a
-              <input class="blank" id="s45" type="number" min="0" inputmode="numeric" placeholder="?" aria-label="Počet dětí se 4. nebo 5. stupněm podpory v celé škole">
+              <span class="count-control">
+                <input class="blank" id="s45" aria-describedby="estimate-note out-incomplete" type="number" min="0" inputmode="numeric" placeholder="?" aria-label="Počet dětí se 4. nebo 5. stupněm podpory v celé škole">
+                <span class="count-control__arrows">
+                  <button type="button" class="count-control__button" data-count-target="s45" data-count-step="1" aria-label="Zvýšit počet dětí se 4. nebo 5. stupněm podpory" aria-controls="s45"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M2 6 6 2 10 6"/></svg></button>
+                  <button type="button" class="count-control__button" data-count-target="s45" data-count-step="-1" aria-label="Snížit počet dětí se 4. nebo 5. stupněm podpory" aria-controls="s45"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M2 2 6 6 10 2"/></svg></button>
+                </span>
+              </span>
               <span id="s45-word">dětí</span> se 4. nebo 5. stupněm.</p>
             <p class="calc__fine" id="estimate-note"></p>
+            <div class="calc__notice" id="out-incomplete" role="status" hidden></div>
           </div>
 
           <div class="calc__step" aria-live="polite">
-            <h3 class="step"><span class="step__n" aria-hidden="true">3</span> Kolik hodin asistentů bude ve škole</h3>
+            <h3 class="step"><span class="step__n" aria-hidden="true">3</span> Kolik hodin podpory vychází</h3>
             <div class="compare">
               <div class="compare__col">
                 <div class="compare__head">
-                  <label class="compare__label" for="now">Dnes</label>
-                  <button type="button" class="help-btn" data-dialog="help-now" aria-haspopup="dialog"><span aria-hidden="true">?</span> Jak to funguje dnes</button>
+                  <label class="compare__label" for="now">Výchozí hodiny</label>
                 </div>
                 <p class="compare__src" id="now-src"></p>
                 <p class="compare__big"><input class="blank blank--big" id="now" type="number" min="0" inputmode="numeric" placeholder="?"> <small>hodin týdně</small></p>
                 <p class="compare__scope" id="scope-now"></p>
                 <div id="grid-now"></div>
+                <button type="button" class="help-btn" id="use-type-baseline" hidden>Použít typickou školu pro srovnání</button>
               </div>
               <div class="compare__col">
-                <p class="compare__label">Podle novely</p>
-                <p class="compare__src">Odhad podle modelu z důvodové zprávy</p>
+                <p class="compare__label">Podle návrhu</p>
+                <p class="compare__src" id="model-source">Orientační výpočet</p>
                 <p class="compare__big" id="new-big"><span id="out-hours">0</span> <small>hodin týdně</small></p>
                 <p class="compare__scope" id="scope-new"></p>
                 <div id="grid-new"></div>
               </div>
             </div>
-            <p class="week__legend"><span class="week__key week__key--ap"></span> vyučovací hodina s asistentem <span class="week__key"></span> učitel je se třídou sám</p>
             <p class="calc__diff" id="out-diff" hidden></p>
             <p class="calc-out__child" id="out-child" hidden></p>
-            <p class="calc-out__flag" id="out-flag" hidden></p>
-            <div class="impact" id="out-class" hidden>
-              <h4 class="impact__title">Co to znamená pro třídu vašeho dítěte</h4>
-              <ul class="impact__list" id="out-class-list"></ul>
-            </div>
+
           </div>
 
           <div class="calc__more">
-            <details class="calc__details">
+            <details class="calc__disclosure" id="out-class" hidden>
+              <summary>Jak výsledek číst</summary>
+              <ul class="impact__list">
+                <li><strong>Hodiny jsou pro celou školu.</strong> Jde o přímou práci asistentů. O jejím rozdělení mezi třídy rozhoduje škola; výsledek neurčuje skutečný rozvrh.</li>
+                <li><strong>Výchozí údaj je z roku 2025.</strong> Vychází z požadovaného financování, ne z evidence odpracovaných hodin. Pozdější změny ve škole v něm nejsou.</li>
+                <li><strong>Některé údaje chybějí.</strong> Hmotná nouze, jazyková podpora a družina začínají v kalkulačce na nule; známé počty můžete doplnit. Bez hmotné nouze mohou chybět přidané hodiny i krácení jiné podpory. Pravidlo koncentrace znevýhodnění vůči obci nepočítáme. Výsledek se proto může lišit oběma směry.</li>
+              </ul>
+            </details>
+            <details class="calc__details calc__disclosure">
               <summary>Upravit všechna čísla (pro ředitele a učitele)</summary>
               <div class="calc__detailgrid">
                 <div>
@@ -237,6 +253,8 @@
                       <div class="field"><label for="c1">Tříd 1. ročníku</label><input id="c1" type="number" min="0" inputmode="numeric"></div>
                       <div class="field"><label for="p1">Žáků v nich</label><input id="p1" type="number" min="0" inputmode="numeric"></div>
                       <span class="field__hint">Hodiny se počítají jen za třídy s aspoň 15 prvňáky.</span>
+                      <div class="field"><label for="c1big">Z toho tříd s alespoň 15 prvňáky</label><input id="c1big" type="number" min="0" inputmode="numeric" placeholder="?"></div>
+                      <span class="field__hint">Po změně prvního ročníku doplňte přesný počet. Samotný průměr prvních tříd nestačí.</span>
                       <div class="field"><label for="c25">Tříd 2.–5. ročníku</label><input id="c25" type="number" min="0" inputmode="numeric"></div>
                       <div class="field"><label for="p25">Žáků v nich</label><input id="p25" type="number" min="0" inputmode="numeric"></div>
                       <span class="field__hint">Spojenou třídu počítejte jednou, u ročníku, ze kterého je v ní nejvíc žáků.</span>
@@ -246,7 +264,7 @@
                     </div>
                   </fieldset>
                   <fieldset>
-                    <legend>Další děti, za které škola dostane hodiny</legend>
+                    <legend>Další údaje pro výpočet</legend>
                     <div class="calc__grid calc__grid--3">
                       <div class="field"><label for="sd45">Dětí se 4./5. stupněm v družině</label><input id="sd45" type="number" min="0" value="0" inputmode="numeric"></div>
                       <div class="field"><label for="hn">Z rodin v hmotné nouzi</label><input id="hn" type="number" min="0" value="0" inputmode="numeric"></div>
@@ -256,60 +274,79 @@
                 </div>
                 <div>
                   <table class="calc-out__table" aria-label="Rozpis výpočtu podle novely">
-                    <thead><tr><th scope="col">Podle novely škola dostane za</th><th scope="col" class="num">Hodin</th></tr></thead>
+                    <thead><tr><th scope="col">Modelový příspěvek za</th><th scope="col" class="num">Hodin</th></tr></thead>
                     <tbody id="out-rows"></tbody>
                   </table>
                   <p class="calc__fine"><span id="out-fte">0</span> úvazku asistenta (32 hodin přímé práce na úvazek). <span id="out-avg"></span></p>
                 </div>
               </div>
             </details>
-            <details class="calc-method" id="calc-method">
+            <details class="calc__disclosure" id="calc-method">
               <summary>Jak počítáme</summary>
-              <ul>
-                <li>Třída 1. ročníku s aspoň 15 prvňáky: 18 hodin. Třída 2.–5. ročníku: 4,5 hodiny, třída 6.–9. ročníku: 1,5 hodiny, obojí krát koeficient podle průměrné naplněnosti daného stupně (pod 15 žáků 0; 15–18 žáků 0,8; do 24 žáků 1,0; do 27 žáků 1,1; nad 27 žáků 1,2).</li>
-                <li>Žák se 3. stupněm: 5 hodin. Se 4. nebo 5. stupněm: 24 hodin, v družině dalších 8. Žák z rodiny v hmotné nouzi: 2 hodiny. Žák s nedostatečnou znalostí češtiny: 1 hodina.</li>
-                <li>Je-li průměr celé školy pod 15 žáků na třídu, počítají se jen žáci se 4. a 5. stupněm.</li>
-                <li>Nad 10 % žáků v hmotné nouzi: za žáky nad touto hranicí jen 1 hodina místo 2. Hodiny za 3. stupeň a za češtinu se krátí podle toho, o kolik je hranice překročená: při 12 % o desetinu, od 20 % na polovinu (příklad z RIA). Pravidlo koncentrace (175 % průměru obce) nepočítáme, chybí k němu data obce.</li>
-                <li>Proužek ukazuje jednu průměrnou třídu: hodiny asistentů celé školy vydělené počtem tříd. Vyučovacích hodin podle RVP ZV: 1. stupeň 118 za pět let, 2. stupeň 122 za čtyři roky. Hodiny v družině se do rozvrhu nepočítají.</li>
-                <li>U vybrané školy: třídy a žáci z výkazu M 3, děti se 3. a se 4.–5. stupněm z jeho oddílu IV, dnešní hodiny asistentů z přílohy R 43 (úvazky, na které škola žádala peníze, krát 36 hodin přímé práce). Vše ke stavu 30. 9. 2025. Údaje o dětech a asistentech ukazujeme, jen když jde aspoň o 5 dětí. Hmotnou nouzi a češtinu po školách nikdo nezveřejňuje, novela proto může u škol s průměrem nad 15 vyjít o něco lépe.</li>
-                <li>Dnešní hodiny, když je neznáme: asistenta dnes dostává konkrétní dítě podle doporučení poradny, proto dnešní stav počítáme z dětí s podporou, ne z tříd. Na dítě se 3. stupněm v průměru 12 hodin přímé práce týdně, na dítě se 4. nebo 5. stupněm 34 hodin. Počítáme jen úvazky, na které školy žádají peníze. Doporučeného asistenta má asi 7 z 10 dětí se 3. stupněm a část z nich ho sdílí s dalšími dětmi. Podrobněji v okně „Jak to funguje dnes“. Průměr ČR z přílohy R 43 a výkazu M 3 (2025). Celostátně tak vychází o 6 % méně hodin, než školy skutečně mají. Asistenti v prvních třídách s aspoň 15 prvňáky (od září 2026) v dnešním stavu nejsou, data jsou starší.</li>
-            <li>Typické školy jsou mediány skutečných škol daného typu: třídy, žáci i dnešní hodiny asistentů. Počty dětí s podporou jsou průměry škol daného typu.</li>
-            <li>Procento pod domečkem: o kolik by se podle novely snížil součet úvazků asistentů všech škol dané skupiny (dnes podle přílohy R 43, novela podle modelu bez hmotné nouze a češtiny). U skupin s průměrem nad 15 žáků může být úbytek proto o něco menší. Důvodová zpráva sama uvádí 36–37 % u škol do 200 žáků a 11–12 % u větších.</li>
-                <li>Zdroj modelu: RIA k tisku 354, část Popis cílového stavu. Data: MŠMT, výkaz M 3 a příloha R 43 za rok 2025 (CC BY 4.0).</li>
-              </ul>
+              <p>Používáme model z hodnocení dopadů návrhu zákona (RIA). Konečné sazby stanoví až nařízení vlády.</p>
+              <ol>
+                <li>Z počtů tříd a dětí vypočteme jednotlivé příspěvky v hodinách.</li>
+                <li>Uplatníme pravidla naplněnosti tříd a případná krácení podpory.</li>
+                <li>Příspěvky sečteme. Rozpis pro vaše zadání najdete v části „Upravit všechna čísla“.</li>
+              </ol>
+              <details>
+                <summary>Přesné sazby, přepočty a zdroje</summary>
+                <h4>Hodiny za třídy a děti</h4>
+                <ul>
+                  <li>První třída s alespoň 15 prvňáky: 18 hodin. U spojených ročníků třídu řadíme k ročníku s nejvíce žáky, při shodě k nižšímu.</li>
+                  <li>Třída 2.–5. ročníku: 4,5 hodiny; třída 6.–9. ročníku: 1,5 hodiny. Tyto sazby násobíme koeficientem podle průměru žáků v příslušné skupině tříd: pod 15 žáků × 0; 15–18 × 0,8; nad 18 do 24 × 1; nad 24 do 27 × 1,1; nad 27 × 1,2.</li>
+                  <li>Dítě se 3. stupněm: 5 hodin. Dítě se 4. nebo 5. stupněm: 24 hodin ve škole a dalších 8 při účasti v družině.</li>
+                  <li>Dítě z rodiny v hmotné nouzi: 2 hodiny. Dítě s nárokem na jazykovou podporu a nedostatečnou znalostí češtiny: 1 hodina.</li>
+                  <li>Při celoškolním průměru pod 15 žáků na třídu se ostatní příspěvky nulují; zůstává podpora dětí se 4. a 5. stupněm ve škole a družině.</li>
+                  <li>Nad 10 % dětí v hmotné nouzi se za děti nad tuto hranici započítá jen 1 hodina místo 2. Příspěvky za 3. stupeň a češtinu se krátí podle relativního překročení hranice: při podílu 12 % o desetinu, od 20 % na polovinu. Jde o postup podle příkladu v RIA.</li>
+                </ul>
+                <h4>Vstupní data a jednotky</h4>
+                <ul>
+                  <li>Třídy a žáci: výkaz M 3, list <code>v0325t</code>. Stupně podpory: jeho oddíl IV, list <code>v0325a_2</code>. Stav k 30. 9. 2025.</li>
+                  <li>Výchozí hodiny konkrétní školy: příloha R 43, požadované financování asistentů v běžných třídách pro školu. Úvazek odpovídá 40hodinové pracovní době; na přímou práci jej převádíme násobením 36. Model podle návrhu používá 32 hodin přímé práce na úvazek.</li>
+                  <li>Rozdíl porovnáváme jen za školu. Přidané hodiny družiny uvádíme zvlášť. Procento rozdílu hodin se může lišit od procenta změny úvazků.</li>
+                  <li>Veřejné počty podpory a výchozí hodiny skrýváme pod prahem 5 (včetně nuly); u hodin jde o počet podpůrných opatření s asistentem. Skryté počty dětí ve formuláři nahrazujeme výchozí nulou jako předpokladem odhadu, nikoli ověřeným údajem. Tento předpoklad označujeme u zadání i výsledku; při ruční změně jej nahradí uživatelův vstup. Ručně vyprázdněné pole nadále blokuje výpočet, pokud je jeho hodnota potřebná.</li>
+                </ul>
+                <h4>Co znamenají domečky</h4>
+                <p>Typická škola je ukázka sestavená z údajů celé skupiny: třídy, žáci a výchozí hodiny jsou mediány (prostřední hodnoty), počty dětí s podporou zaokrouhlené průměry. Nemusí odpovídat žádné skutečné škole. Po úpravě počtů dětí zůstává výchozí hodnota pevná.</p>
+                <p>Procento pod domečkem je změna součtu úvazků celé skupiny, nikoli výsledek této ukázkové školy. Souhrn nezahrnuje hmotnou nouzi, jazykovou podporu ani družinu.</p>
+                <p>Zdroje: <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkaz M 3 a příloha R 43</a> (<a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, CC BY 4.0); model z <a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">RIA k tisku 354</a>, část Popis cílového stavu.</p>
+              </details>
             </details>
-            <p class="calc__fine calc__source" id="find-note">Čísla o školách jsou z veřejného <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkazu M 3</a> a jeho přílohy R 43 (<a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, stav k 30. 9. 2025). Model výpočtu podle novely je z RIA (<a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">sněmovní tisk 354</a>). Údaje o dětech s podporou a o asistentech ukazujeme, jen když jde aspoň o 5 dětí. U menších počtů by se dalo poznat konkrétní dítě. Nic z toho, co zadáte, se nikam neodesílá.</p>
+            <p class="calc__fine calc__source" id="find-note">Nic z toho, co zadáte, se nikam neodesílá.</p>
           </div>
         </div>
 
-        <dialog class="help" id="help-now" aria-labelledby="help-now-title">
-          <h3 id="help-now-title">Dnes má každé dítě asistenta jinak</h3>
-          <ul>
-            <li>Asistenta dnes doporučuje poradna (PPP nebo SPC) konkrétnímu dítěti. Kolik hodin, záleží na jeho potřebách a často i na dohodě školy s poradnou, aby asistent měl rozumný úvazek.</li>
-            <li><strong>Dítě se 3. stupněm:</strong> asistent na 9 až 27 hodin týdně. Nejčastěji 27 hodin (44 % dětí s asistentem), 18 hodin (30 %) nebo 23 hodin (22 %). Asi 3 z 10 dětí se 3. stupněm asistenta doporučeného nemají.</li>
-            <li><strong>Dítě se 4. nebo 5. stupněm:</strong> asistent na celý nebo skoro celý úvazek, 36 hodin (57 %) nebo 32 hodin týdně (43 %).</li>
-            <li><strong>Družina:</strong> asistent v družině je samostatné doporučení. V čísle „Dnes“ ho nepočítáme, data jsou v jiném výkazu.</li>
-            <li>Jeden asistent často pomáhá víc dětem ve stejné třídě. Poradny proto doporučily asistenty v rozsahu 22 tisíc úvazků, ale školy žádají peníze na 18 tisíc.</li>
-            <li>Kalkulačka proto počítá s průměrem: 12 hodin na dítě se 3. stupněm a 34 hodin na dítě se 4. nebo 5. stupněm. Pro konkrétní školu to může vyjít úplně jinak. Pokud víte, kolik hodin asistentů vaše škola má, přepište číslo.</li>
-          </ul>
-          <p class="help__src">Zdroj: MŠMT, příloha R 43 a výkaz M 3, stav k 30. 9. 2025, běžné třídy základních škol.</p>
-          <form method="dialog"><button class="btn">Zavřít</button></form>
-        </dialog>
+
       </div>
     </section>
 
     <!-- DATA -->
     <section id="data" class="section" aria-labelledby="data-title">
       <div class="wrap">
-        <h2 id="data-title">Nejvíc ztratí malé školy na vesnicích</h2>
+        <h2 id="data-title">Dopady podle velikosti školy</h2>
 
-        <figure class="chart" id="chart-size">
-          <h3 class="chart__title">Čím menší škola, tím víc asistentů ztratí</h3>
-          <p class="chart__sub">Úvazky asistentů pedagoga v běžných základních školách: dnes a podle novely, v pásmech podle počtu žáků školy.</p>
-          <div class="stats" id="stats-under15"></div>
+        <figure class="chart" id="chart-size" aria-labelledby="data-title">
+          <p class="chart__sub">Srovnání úvazků asistentů požadovaných v roce 2025 s návrhem financování podle RIA.</p>
+          <div class="chart__regionbar">
+            <div class="chart__filter">
+              <label class="sr-only" for="size-region">Zobrazit dopady pro kraj</label>
+              <select id="size-region" aria-controls="stats-under15 plot-size table-size"><option value="CZ">Celá ČR</option></select>
+            </div>
+            <p class="chart__sub" id="size-region-summary" aria-live="polite" aria-atomic="true"></p>
+          </div>
           <div class="chart__plot" id="plot-size"></div>
-          <figcaption>Zdroj: vlastní výpočet z <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkazu M 3</a> a přílohy R 43 (<a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, stav k 30. 9. 2025) podle modelu PHAmax z RIA (<a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">sněmovní tisk 354</a>). „Dnes“ jsou úvazky, na které školy žádaly peníze. Novela bez parametrů hmotné nouze a češtiny, protože data po školách nejsou veřejná. U velkých škol je proto úbytek spíš nadhodnocený, u škol pod hranicí 15 žáků nic nemění. RIA sama uvádí úbytek 36–37 % u škol do 200 žáků a 11–12 % u větších.</figcaption>
           <details class="chart__table"><summary>Zobrazit jako tabulku</summary><div id="table-size"></div></details>
+          <section class="chart__under15" aria-labelledby="under15-title">
+            <h3 id="under15-title">Školy pod hranicí 15 žáků na třídu</h3>
+            <p class="chart__detail-note">Samostatný souhrn pouze za školy s průměrem pod 15 žáků na třídu ve vybrané oblasti.</p>
+            <div class="stats" id="stats-under15"></div>
+          </section>
+          <details class="chart__extra">
+            <summary>Zdroje a meze výpočtu</summary>
+            <p class="chart__detail-note">Zdroj: vlastní výpočet z <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkazu M 3</a> a přílohy R 43 (<a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, stav k 30. 9. 2025) podle modelu PHAmax z RIA (<a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">sněmovní tisk 354</a>). „Dnes“ jsou úvazky, na které školy žádaly peníze. Novela bez parametrů hmotné nouze a češtiny, protože data po školách nejsou veřejná. U škol s průměrem alespoň 15 není směr odchylky jistý; u škol pod hranicí 15 jsou tyto složky v modelu nulové. Družina v tomto srovnání zahrnuta není. RIA sama uvádí úbytek 36–37 % u škol do 200 žáků a 11–12 % u větších.</p>
+          </details>
+          <figcaption>Jde o součty za velikostní skupiny, nikoli o dopad na každou školu. Výchozí data k 30. 9. 2025.</figcaption>
         </figure>
       </div>
     </section>
@@ -394,8 +431,9 @@
 
   <div class="tip" id="tip" role="tooltip" hidden></div>
 
-  <script src="data.js?v=20261210d"></script>
+  <script src="data.js?v=20261216kraje2"></script>
   <script src="skoly.js?v=20261210a"></script>
-  <script src="app.js?v=20261210d"></script>
+  <script src="kraje-data.js?v=20261216kraje2"></script>
+  <script src="app.js?v=20261216revize13"></script>
 </body>
 </html>

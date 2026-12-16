@@ -1,6 +1,8 @@
 # Data o ZŠ pro kalkulačku PHAmax (tisk 354): rešerše zdrojů
 
-Stav k 8. 12. 2026. Vše jsem jen četl. Z velkých souborů jsem stáhl pouze hlavičky a pár řádků pomocí HTTP range.
+**Doplnění 16. 12. 2026:** níže je původní rešerše. Aktuální kalkulačka rozlišuje neznámé PO od nuly a neuvádí úplný součet, chybí-li potřebný počet. Výchozí hodiny jsou ekvivalentem požadovaného financování R 43, nikoli měřením přítomnosti asistenta. Hmotná nouze může výsledek posunout oběma směry, protože vedle přidaných hodin krátí jiné složky. [Aktuální pravidla a regresní kontrola](../web/README.md#revize-kalkulačky-16-12-2026).
+
+Stav původní rešerše k 8. 12. 2026. Vše jsem jen četl. Z velkých souborů jsem stáhl pouze hlavičky a pár řádků pomocí HTTP range.
 
 ## Shrnutí
 
@@ -102,7 +104,7 @@ Data: `M03_2025.xlsx` (listy `v0325t` = oddíl X, třídy po ročnících; `v032
   - Úvazek v názvu („20 hod.“) je ze 40hodinové pracovní doby: 15,556 h odpovídá 14 h PPČ při 36 h PPČ na úvazek.
   - Všechna PO s AP dávají 22 303 úvazků, ta s požadovaným financováním 17 925. RIA uvádí 17 096 skutečných úvazků (R13). Jako „dnešní stav“ proto bereme PO s `FN = 1`.
 
-**Model:** PHAmax podle RIA. Třídy 1. ročníku počítáme po třídách (aspoň 15 prvňáků). Hmotnou nouzi, češtinu a družinu nepočítáme (data po školách nejsou veřejná). U škol s průměrem pod 15 to nevadí, protože se tam tyto parametry nulují. U ostatních škol je výsledek novely spíš podhodnocený.
+**Model:** PHAmax podle RIA. Třídy 1. ročníku počítáme po třídách (aspoň 15 prvňáků). Hmotnou nouzi, češtinu a družinu nepočítáme (data po školách nejsou veřejná). U škol s průměrem pod 15 to nevadí, protože se tam tyto parametry nulují. U ostatních škol není směr odchylky jistý: hmotná nouze vedle příspěvku také krátí PO3 a jazykovou složku.
 
 **Školy s průměrem pod 15 žáků na třídu**
 
@@ -146,6 +148,12 @@ Skript `skripty/deti.py`, výstup `web/deti-data.js`. Stav k 30. 9. 2025, jen z�
 - **Druh postižení:** oddíl VIII (speciální třídy, ř. 0801–0815, sl. 3 a 5; celkem 29 486) a oddíl IX (běžné třídy, sl. 11 a 14; celkem 108 169). Typ třídy (např. „pro autisty“) výkaz neuvádí, jen druh postižení žáků. Ve speciálních třídách je 1 859 žáků s autismem, v běžných 2 872. Děti s autismem a další vadou jsou v ř. 0810/0910.
 - **Pravidla (ověřeno ve znění k 1. 9. 2026):** speciální třída má 6 až 14 žáků, podle doporučení ŠPZ 4 až 6 (vyhláška 27/2016 § 25 odst. 1). Zařazení jen na písemnou žádost zákonného zástupce, s doporučením ŠPZ a v souladu se zájmem žáka (školský zákon § 16 odst. 9, vyhláška § 20 odst. 1).
 - **Kapacity speciálních škol (rejstřík, stav k 8. 12. 2026):** RŠŠZ JSON-LD (31 MB, viz 1a), ZŠ = `druh B00`, kapacita v měrné jednotce `01` (žáci). 317 z 318 speciálních škol má kapacitu dohromady 39 598 žáků, chodí do nich 25 075 (63 %). Volných míst na papíře 14 524, 56 škol je naplněno na 90 % a víc, 171 škol pod 70 %. Pro srovnání běžné ZŠ: kapacita 1 318 188, žáci 975 778 (74 %). U běžných škol se speciální třídou kapacita speciálních tříd zvlášť není. Kapacita v rejstříku je horní mez daná rozhodnutím o zápisu, neříká nic o učitelích a třídách.
+
+## Krajský filtr grafu (16. 12. 2026)
+
+`skripty/kraje.py` vytváří `web/kraje-data.js` z listů `v0325t`, `v0325a_2` a `v0325_43`. Běžné třídy nezrušených běžných ZŠ jsou agregované podle RED_IZO, kraj je prvními pěti znaky VUSC. Spojené třídy se řadí podle početně nejsilnějšího ročníku (při shodě nižší). Výpočet přebírá `coef` a `phamax` ze `skoly.py`. Výstup obsahuje jen součty za ČR a 14 krajů, nikoli školní údaje. V každém zveřejněném velikostním pásmu kraje je alespoň 9 škol.
+
+Výběr kraje na úvodní stránce mění graf, souhrn, statistiky škol pod hranicí 15 a tabulku. Úvazky se porovnávají ve stejných jednotkách jako dříve: požadované financování R 43 (úvazek / 40) proti modelovým přímým hodinám / 32. Při srovnání přímých hodin je výchozí převod 36 h/úvazek, takže procentní změna hodin se liší od procentní změny úvazků. Model nezahrnuje HN, češtinu, družinu ani pravidlo koncentrace. Součet krajů je ověřen proti ČR; Jihomoravský kraj také proti nezávisle zkontrolovanému krajskému pilotu (473 škol, 77 142,4992 výchozích a 57 108,2 modelových přímých hodin týdně). Reprodukce a kontrola: `python3 skripty/kraje.py data/csv web/kraje-data.js`, `node skripty/test-kraju.mjs`.
 
 ## Co nenalezeno / k ověření
 - Hmotná nouze za jednotlivé školy (neveřejné; k dispozici bude jen agregace pro MŠMT).

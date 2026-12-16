@@ -1,0 +1,44 @@
+// Regrese po revizi: neznámé údaje, hranice, jednotky a shoda scénářů JS/Python.
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+const app = fs.readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
+const ctx = vm.createContext({fmt: String});
+vm.runInContext(app.slice(app.indexOf('  function coef(avg)'), app.indexOf('  /* ---------- Rozvrh')), ctx);
+const base = {c1:0,p1:0,c25:1,p25:20,c69:0,p69:0,c1big:0,s3:5,s45:0,sd45:0,hn:0,jaz:0};
+assert.equal(ctx.phamax(base).total,29.5);
+assert.equal(ctx.phamax({...base,s45:1}).total,53.5);
+assert.equal(ctx.phamax({...base,s45:null}).total,null);
+assert.equal(ctx.phamax({...base,s3:null}).total,null);
+assert.equal(ctx.phamax({...base,p25:14,s3:null}).total,0); // PO3 se pod 15 neuplatňuje
+assert.equal(ctx.phamax({...base,p25:14,s45:null}).total,null);
+assert.equal(ctx.phamax({...base,p25:14,s45:1,sd45:1}).total,32);
+for (const [avg,k] of [[14.99,0],[15,.8],[18,.8],[18.01,1],[24,1],[24.01,1.1],[27,1.1],[27.01,1.2]]) assert.equal(ctx.coef(avg),k);
+const hn=ctx.phamax({...base,c25:5,p25:100,s3:10,hn:12,jaz:10});
+assert.equal(hn.rows[3].h,45);assert.equal(hn.rows[6].h,22);assert.equal(hn.rows[7].h,9);
+const first={...base,c1:1,p1:10,c25:0,p25:0,s3:0};
+assert.equal(ctx.phamax({...first,p1:40,c1:2,c1big:null}).total,null);
+assert.equal(ctx.phamax(first,{liftTo15:true}).total,0); // žádní domyšlení prvňáci
+assert.equal(ctx.phamax({...first,p1:15,c1big:1},{liftTo15:true}).total,18);
+assert.equal(ctx.phamax({...base,s3:null,p25:14},{liftTo15:true}).total,null);
+// Stejné skutečné třídy a PO do obou implementací, včetně původně rozdílných prvních tříd.
+const schools=[];
+for (const n of [10,14,15,18,19,24,25,27,28]) for (const grade of [1,2,6]) {
+ schools.push({classes:[{g:grade,p:n,g1:grade===1?n:0}],po:[0,0,0,5,1,0]});
+}
+const py=spawnSync('python3',['-c', `import ast,json,sys
+source=open(sys.argv[1]).read()
+module=ast.parse(source)
+functions=ast.Module(body=[n for n in module.body if isinstance(n,ast.FunctionDef) and n.name in ('coef','phamax')],type_ignores=[])
+ns={};exec(compile(functions,'skoly.py','exec'),ns)
+print(json.dumps([[ns['phamax'](s,lift)[0] for lift in [False,True]] for s in json.load(sys.stdin)]))
+`,new URL('skoly.py',import.meta.url).pathname],{input:JSON.stringify(schools),encoding:'utf8'});
+assert.equal(py.status,0,py.stderr);
+const expected=JSON.parse(py.stdout);
+schools.forEach((s,n)=>{
+ const cl=s.classes[0], i={...base,c25:0,p25:0,s45:1};
+ const suffix=cl.g===1?'1':cl.g<=5?'25':'69';i['c'+suffix]=1;i['p'+suffix]=cl.p;i.c1big=cl.g===1&&cl.p>=15?1:0;
+ for(const [ix,liftTo15] of [false,true].entries()) assert.equal(ctx.phamax(i,{liftTo15}).total,expected[n][ix]);
+});
+console.log('OK: neznámé hodnoty, explicitní nula, hranice, HN a 54 shod scénářů JS/Python.');
