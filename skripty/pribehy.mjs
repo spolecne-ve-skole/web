@@ -56,13 +56,13 @@ function page(p, i) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Do spuštění webu: vyhledávače stránku neindexují. Před zveřejněním odstranit. -->
   <meta name="robots" content="noindex, nofollow">
-  <title>${esc(p.nadpis)} – Příběhy rodin – Společně ve škole</title>
-  <meta name="description" content="${esc(desc)}">
+  <title>${esc(p.nadpis)} – Příběhy rodin a škol – Společně ve škole</title>
+  <meta name="description" content="${esc((p.model ? "Ilustrativní příběh: " : "") + desc)}">
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Společně ve škole">
   <meta property="og:title" content="${esc(p.nadpis)}">
-  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:description" content="${esc((p.model ? "Ilustrativní příběh: " : "") + desc)}">
   <meta property="og:url" content="${url}">${og}
   <link rel="stylesheet" href="../styles.css?v=${ver("styles.css")}">
   <link rel="stylesheet" href="../pribehy.css?v=${ver("pribehy.css")}">
@@ -89,17 +89,18 @@ function page(p, i) {
     <article class="tale wrap">
       <p class="tale__back"><a href="../pribehy.html#pribeh-${p.id}">Všechny příběhy</a></p>
       <header class="tale__head">
-${p.model ? `        <p class="story__badge">Modelový příběh</p>\n` : ""}        <h1 class="tale__title">${esc(p.nadpis)}</h1>
+${p.model ? `        <p class="story__badge">Ilustrativní příběh</p>\n` : ""}        <h1 class="tale__title">${esc(p.nadpis)}</h1>
         <p class="tale__meta"><span>${esc(p.kdo)}</span>${meta ? `<span>${esc(meta)}</span>` : ""}</p>
+        ${p.model ? `<p class="tale__model">Příběh inspirovaný skutečnými zkušenostmi, převyprávěný v první osobě a upravený pro ochranu soukromí. Nejde o doslovné svědectví konkrétní osoby.</p>` : ""}
       </header>${img}
       <div class="tale__body">
         <div class="tale__text">
 ${paras}
         </div>
-${p.hrozi ? `        <p class="story__risk"><strong>Co hrozí: </strong>${esc(p.hrozi)}</p>\n` : ""}${p.pravidlo ? `        <p class="story__rule"><strong>Pravidlo novely: </strong>${esc(p.pravidlo)}${p.odkaz ? ` <a href="../${esc(p.odkaz)}">V rozboru</a>` : ""}</p>\n` : ""}${p.model ? `        <p class="tale__model">Tenhle příběh jsme si vymysleli. Jméno i rodina jsou smyšlené, pravidlo novely je skutečné. Skutečné příběhy přidáme, až nám je pošle dostatečný počet rodin z důvodu 100% anonymity.</p>\n` : ""}      </div>
+${p.hrozi ? `        <p class="story__risk"><strong>Co hrozí: </strong>${esc(p.hrozi)}</p>\n` : ""}${p.pravidlo ? `        <p class="story__rule"><strong>Pravidlo novely: </strong>${esc(p.pravidlo)}${p.odkaz ? ` <a href="../${esc(p.odkaz)}">V rozboru</a>` : ""}</p>\n` : ""}${p.model ? `        <p class="tale__model">Také máte zkušenost s podporou ve škole? Pošlete nám vlastní příběh. Před zveřejněním vám upravený text pošleme ke schválení.</p>\n` : ""}      </div>
 
       <section class="tale__cta" aria-label="Co můžete udělat">
-        <p>Takových dětí jsou tisíce. Novela se dá ještě změnit.</p>
+        <p>Podpora ve škole ovlivňuje celou rodinu i třídu. Novela se dá ještě změnit.</p>
         <p class="tale__actions"><a class="btn" href="../petice.html">Podepsat petici</a> <a class="btn btn--quiet" href="../pribehy.html#poslat">Poslat náš příběh</a></p>
       </section>${pager}
     </article>

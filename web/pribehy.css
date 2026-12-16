@@ -7,7 +7,7 @@
 .stories__note p + p { margin-top: .6rem; font-family: var(--sans); font-style: normal; font-size: var(--step--1); color: var(--muted); }
 .stories__note strong { font-style: normal; color: var(--ink); }
 
-/* Razítko „Modelový příběh“, červený řádek „Co hrozí“ a pravidlo novely */
+/* Označení ilustrativního zpracování je vidět na kartě i před vyprávěním. */
 .story__badge { display: inline-block; margin: 0 0 .9rem; padding: .15rem .6rem; border: 2px solid currentColor; border-radius: 4px; color: var(--red); opacity: .8; font-family: var(--serif); font-weight: 700; font-size: var(--step--1); letter-spacing: .02em; transform: rotate(-3deg); transform-origin: left center; }
 .story__risk { margin: 1.4rem 0 0; padding-top: .9rem; border-top: 1px solid var(--rule); color: var(--red); font-family: var(--serif); font-style: italic; font-size: var(--step-1); line-height: 1.5; }
 .story__risk strong { font-family: var(--sans); font-style: normal; font-size: var(--step-0); }
@@ -44,6 +44,7 @@
 .tale__body { max-width: var(--measure); }
 .tale__text p { margin: 0 0 1em; font-size: var(--step-0); line-height: 1.65; }
 .tale__model { margin: 1.6rem 0 0; font-size: var(--step--1); color: var(--muted); }
+.tale__head .tale__model { margin: 0 0 2rem; line-height: 1.6; }
 .tale__cta { max-width: var(--measure); margin: 3rem 0 0; padding: 1.4rem 1.6rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-m); }
 .tale__cta p { margin: 0; font-family: var(--serif); font-size: var(--step-1); }
 .tale__cta .tale__actions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .6rem; font-family: var(--sans); font-size: var(--step-0); }

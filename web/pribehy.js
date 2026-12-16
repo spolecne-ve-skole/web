@@ -36,10 +36,10 @@ const PRIBEHY_KONTAKT = { typ: "formular", url: "https://tally.so/r/2jeGZb" };
       el("a", { class: "tile__link", href: `pribehy/${p.id}.html` },
         img,
         el("span", { class: "tile__body" },
-          p.model ? el("span", { class: "story__badge", text: "Modelový příběh" }) : null,
+          p.model ? el("span", { class: "story__badge", text: "Ilustrativní příběh" }) : null,
           el("h3", { class: "tile__title", text: p.nadpis }),
           el("span", { class: "tile__who", text: p.kdo }),
-          p.stitek ? el("span", { class: "tile__rule" }, "Pravidlo novely: ", el("strong", { text: p.stitek })) : null)));
+          p.stitek ? el("span", { class: "tile__rule" }, "Téma: ", el("strong", { text: p.stitek })) : null)));
   }
 
   function render(list) {
@@ -52,9 +52,9 @@ const PRIBEHY_KONTAKT = { typ: "formular", url: "https://tally.so/r/2jeGZb" };
     }
     if (list.some((p) => p.model)) {
       box.append(el("div", { class: "stories__note" },
-        el("p", {}, el("strong", { text: "Tyhle příběhy jsme si vymysleli. " }),
-          "Jména i rodiny jsou smyšlené. Každý příběh ale stojí na skutečném pravidle z novely (tisk 354) nebo z její RIA a ukazuje, co to pravidlo udělá s konkrétním dítětem. Takových dětí jsou tisíce."),
-        el("p", { text: "Skutečné příběhy sem přidáme, až nám je pošle dostatečný počet rodin z důvodu 100% anonymity." })));
+        el("h2", { text: "Ilustrativní příběhy" }),
+        el("p", { text: "Příběhy jsou inspirované skutečnými zkušenostmi rodičů a pracovníků škol. Jsou převyprávěné v první osobě a upravené pro ochranu soukromí; nejde o doslovná svědectví konkrétních osob." }),
+        el("p", {}, "Máte vlastní zkušenost? ", el("a", { href: "#poslat", text: "Pošlete nám svůj příběh." }), " Před zveřejněním vám upravený text pošleme ke schválení.")));
     }
     box.append(el("ul", { class: "tiles" }, list.map(card)));
   }
