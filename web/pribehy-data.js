@@ -106,6 +106,24 @@ const PRIBEHY = [
       "Když se mluví o penězích na asistenty, přemýšlím proto i o vlastní práci. Abych do ní mohla chodit, potřebuju vědět, že můj syn má ve škole pomoc, kterou potřebuje.",
     ],
   },
+  {
+    id: "zmenit-poradnu", model: true,
+    nadpis: "Změnit poradnu nám pomohlo. Nechceme o tu možnost přijít.",
+    kdo: "Z pohledu maminky", skola: "menší základní škola",
+    podpora: "individuální vzdělávací plán a asistentka pedagoga",
+    stitek: "Možnost vybrat poradnu",
+    citat: "Potřebuju, aby při změnách někdo počítal i s tím, co už jsme pro dceru našli a co jí funguje.",
+    obrazek: "poradna",
+    obrazekPopis: "Rytinová ilustrace maminky s dcerou v čekárně poradenského centra, pohled zezadu. Maminka drží desky s dokumenty, vedle židlí leží dětský batoh.",
+    text: [
+      "V jednom poradenském centru jsme už byli. S dcerou tam spolupráce nefungovala a přístup pracovnice nám nevyhovoval. Tak jsme přešli jinam. Pro nás to byl důležitý krok — potřebovali jsme najít někoho, kdo s ní bude umět pracovat.",
+      "Nebylo to jediné hledání. Rozhodovali jsme se také o škole. Vybrali jsme menší, protože jsme věřili, že právě takové prostředí bude dceři vyhovovat. K tomu individuální vzdělávací plán a pravidelné návštěvy poradny. Po dvou letech znovu řešit doporučení a pokračování asistence.",
+      "Dnes má dcera asistentku, se kterou si rozumí. Víme, kolik práce stálo dostat se až sem. Proto mě rozčiluje představa, že se při změně pravidel zase všechno otevře.",
+      "Bude asistentka dál v její třídě? Bude na ni mít čas? A pokud nám někdo určí poradnu podle bydliště, budeme mít možnost odejít, když spolupráce nebude fungovat? Jednou už jsme takovou změnu potřebovali.",
+      "Přistihuju se, že místo plánování dalšího školního roku přemýšlím o domácím vzdělávání. Přitom doma učit nechci. Školu jsme hledali právě proto, aby dcera mohla chodit mezi děti a dostávala pomoc tam.",
+      "Nečekám, že se celý systém přizpůsobí naší rodině. Potřebuju ale, aby při jeho změnách někdo počítal i s tím, co už jsme pro dceru našli a co jí funguje.",
+    ],
+  },
 ];
 
 if (typeof module !== "undefined") module.exports = PRIBEHY;
