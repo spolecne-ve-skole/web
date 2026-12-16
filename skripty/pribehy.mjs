@@ -89,7 +89,7 @@ function page(p, i) {
     <article class="tale wrap">
       <p class="tale__back"><a href="../pribehy.html#pribeh-${p.id}">Všechny příběhy</a></p>
       <header class="tale__head">
-${p.model ? `        <p class="story__badge">Ilustrativní příběh</p>\n` : ""}        <h1 class="tale__title">${esc(p.nadpis)}</h1>
+        <h1 class="tale__title">${esc(p.nadpis)}</h1>
         <p class="tale__meta"><span>${esc(p.kdo)}</span>${meta ? `<span>${esc(meta)}</span>` : ""}</p>
         ${p.model ? `<p class="tale__model">Příběh inspirovaný skutečnými zkušenostmi, převyprávěný v první osobě a upravený pro ochranu soukromí. Nejde o doslovné svědectví konkrétní osoby.</p>` : ""}
       </header>${img}

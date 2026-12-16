@@ -26,20 +26,19 @@ const PRIBEHY_KONTAKT = { typ: "formular", url: "https://tally.so/r/2jeGZb" };
     "Souhlasím se zveřejněním upraveného a anonymizovaného příběhu po mém schválení: ano / ne",
   ].join("\n");
 
-  // Karta v rozcestníku: obrázek, nadpis, kdo to je a pravidlo novely. Celý příběh je na vlastní stránce.
+  // Náhled vyprávění. Ilustrativní povahu vysvětluje společný úvod sekce.
   function card(p) {
     const img = p.obrazek ? el("img", {
       class: "tile__img", src: `images/pribehy/${p.obrazek}-800.webp`, alt: "",
       width: "800", height: "533", loading: "lazy", decoding: "async",
     }) : null;
-    return el("li", { class: "tile" + (p.model ? " tile--model" : ""), id: `pribeh-${p.id}` },
+    return el("li", { class: "tile", id: `pribeh-${p.id}` },
       el("a", { class: "tile__link", href: `pribehy/${p.id}.html` },
         img,
         el("span", { class: "tile__body" },
-          p.model ? el("span", { class: "story__badge", text: "Ilustrativní příběh" }) : null,
           el("h3", { class: "tile__title", text: p.nadpis }),
-          el("span", { class: "tile__who", text: p.kdo }),
-          p.stitek ? el("span", { class: "tile__rule" }, "Téma: ", el("strong", { text: p.stitek })) : null)));
+          p.citat ? el("span", { class: "tile__excerpt", text: p.citat }) : null,
+          el("span", { class: "tile__who", text: p.kdo }))));
   }
 
   function render(list) {

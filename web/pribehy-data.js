@@ -13,8 +13,8 @@ const PRIBEHY = [
     podpora: "doporučená asistentka pedagoga",
     stitek: "Hledání vhodné školy",
     citat: "Jak mu vysvětlíme, že ze školy, na kterou si konečně zvykl, bude muset zase odejít?",
-    obrazek: "ondra",
-    obrazekPopis: "Rytinová ilustrace malé vesnické třídy. Chlapec zezadu nad sešitem, vedle něj prázdná židle se svetrem asistentky, učitelka u jiné skupiny dětí.",
+    obrazek: "mala-skola-v2",
+    obrazekPopis: "Rytinová ilustrace dítěte s batohem, které drží rodiče za ruku a vstupuje po schodech do malé školy.",
     text: [
       "Od začátku jsme se snažili dělat všechno správně. Zvláštností jsme si u syna všimli kolem druhých narozenin. Ve dvou a půl letech jsme je řešili s pediatričkou a po třetích narozeninách jsme měli za sebou psychologické vyšetření a předběžnou diagnózu autismu. Nejdřív jsme se s tím museli srovnat. Pak jsme kontaktovali ranou péči, četli knihy a se synem pracovali, nakolik nám síly stačily.",
       "Je to chytrý kluk. Jen mluví svým osobitým způsobem a k činnostem, které sám nechce dělat, se jen tak přemluvit nenechá. Do školky nastoupil po čtvrtých narozeninách. Už k zápisu jsme šli se všemi vyšetřeními a doporučeními. Nebylo to jednoduché, ale díky spolupráci nás, školky a speciálně pedagogického centra ty dva roky zvládl a posunul se o pořádný kus dopředu.",
@@ -47,8 +47,8 @@ const PRIBEHY = [
     podpora: "10 dětí s podpůrnými opatřeními, z toho 2 se 3. stupněm",
     stitek: "Spojování tříd",
     citat: "Menší počet dětí v celé škole mi neřekne, jak zvládneme konkrétní hodinu.",
-    obrazek: "reditelka",
-    obrazekPopis: "Rytinová ilustrace ředitelky ve dveřích zaplněné výtvarné učebny. Děti u společných stolů kreslí.",
+    obrazek: "reditelka-v2",
+    obrazekPopis: "Rytinová ilustrace početné skupiny dětí při tělocviku v malé školní tělocvičně, pohled shora.",
     text: [
       "Naše škola má jen první stupeň a osmašedesát žáků. Jsme malá škola ve výjimce. Jenže malá škola neznamená, že máme v každé hodině malou skupinku dětí.",
       "Na výuku máme financovaných 110 hodin týdně, osm hodin tak musíme spojovat. Na tělocvik, výtvarnou, pracovní a hudební výchovu máme pohromadě jednatřicet žáků.",
@@ -64,8 +64,8 @@ const PRIBEHY = [
     podpora: "4 asistenti, děti nejčastěji se 3. stupněm podpory",
     stitek: "Nejistota při výběru školy",
     citat: "Rodiče se mají rozhodovat o škole, ale nevědí, jestli v ní potřebná pomoc zůstane.",
-    obrazek: "malotridka",
-    obrazekPopis: "Rytinová ilustrace dne otevřených dveří v malé škole. Rodiče hledí do třídy, kde učitelka a asistentka pomáhají skupinám dětí.",
+    obrazek: "malotridka-v2",
+    obrazekPopis: "Rytinová ilustrace rozhovoru rodičů s pracovnicí školy v šatně. Detail rukou, desek a dětských přezůvek.",
     text: [
       "Pracuju jako asistentka v malotřídní škole. Máme poměrně hodně dětí s podpůrnými opatřeními, nejčastěji třetího stupně. Asistenti jsme tu čtyři.",
       "V okolí jsme známí tím, že s těmito dětmi umíme pracovat. Když od nás odcházejí na druhý stupeň, bývají dobře připravené. I ty, které potřebovaly podporu. Za tím je každodenní práce učitelů i asistentů.",
@@ -80,8 +80,8 @@ const PRIBEHY = [
     kdo: "Z pohledu učitelky v malé škole", skola: "malá škola",
     podpora: "děti s různými vzdělávacími potřebami", stitek: "Podpora celé třídy",
     citat: "Ve dvou se můžeme rozdělit. Jedna řeší naléhavou situaci, druhá se věnuje zbytku třídy.",
-    obrazek: "ostatni",
-    obrazekPopis: "Rytinová ilustrace asistentky pomáhající dětem u lavic, zatímco učitelka u dveří klidně podporuje jedno dítě.",
+    obrazek: "ostatni-v2",
+    obrazekPopis: "Rytinová ilustrace pomoci nad sešitem zblízka: ruce asistentky a dětí, tužka a počítací pomůcky. V pozadí učitelka s jedním dítětem u dveří.",
     text: [
       "Do naší malé školy přicházejí i děti, kterým ve velké škole nebylo dobře. U nás jsou spokojenější. To ale neznamená, že jejich potíže zmizely.",
       "Máme děti s dysfázií, silným ADHD, autismem, děti s odlišným mateřským jazykem i děti mimořádně nadané. Téměř v každé třídě někdo potřebuje něco navíc.",
