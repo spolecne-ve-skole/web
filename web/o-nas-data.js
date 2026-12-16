@@ -11,7 +11,8 @@
 
    Organizace a školy:
      nazev, typ („Rodičovský spolek“, „Základní škola“…), misto (obec nebo kraj),
-     logo (volitelné, cesta k obrázku), odkaz (volitelné), citat (volitelné)
+     logo (volitelné, cesta k obrázku), odkaz (volitelné), citat (volitelné),
+     popis (volitelné: věcný popis spolupráce, nikoli citace)
 
    ukazka: true = vymyšlená ukázková položka. Na webu má razítko a stránka upozorní, že jde o ukázku.
    Před spuštěním webu ukázky smazat. Každé jméno zveřejnit jen s výslovným souhlasem. */
@@ -25,8 +26,9 @@ const KDO = [
   },
   {
     id: "organizace", nadpis: "Organizace", druh: "organizace",
-    uvod: "Rodičovské spolky, svépomocné skupiny a neziskové organizace. Každá si nechává svou identitu i svá témata, spojují nás společné požadavky.",
+    uvod: "Organizace, se kterými spolupracujeme na ochraně podpory dětí ve školách. Každá si nechává svou identitu i svá témata.",
     polozky: [
+      { nazev: "Asociace malých inovativních škol (Asociace MIŠ)", typ: "Asociace škol", logo: "images/organizace/asociace-mis.jpg", odkaz: "https://www.asociacemis.cz/", popis: "Spolupracujeme při přípravě rodičovské petice. Vycházíme také z jejích tezí k odkladu změny financování asistentů pedagoga a k přechodovému období." },
       { nazev: "Spolek Vzorové děti, z. s.", typ: "Rodičovský spolek", misto: "Brno", citat: "Naše děti potřebují asistenta kvůli tomu, co potřebují, ne kvůli tomu, kolik mají spolužáků.", ukazka: true },
       { nazev: "Asociace rodičů Příkladov", typ: "Zastřešující organizace", misto: "Praha", ukazka: true },
       { nazev: "Klub rodičů dětí s ADHD Ukázkov", typ: "Svépomocná skupina", misto: "Olomouc", ukazka: true },

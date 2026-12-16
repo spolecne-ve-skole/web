@@ -51,6 +51,7 @@
         badge(o),
         el("p", { class: "who__name" }, name),
         el("p", { class: "who__role", text: [o.typ, o.misto].filter(Boolean).join(", ") }),
+        o.popis ? el("p", { text: o.popis }) : null,
         o.citat ? el("blockquote", { class: "who__quote" }, el("p", { text: o.citat })) : null));
   }
 
@@ -74,8 +75,8 @@
   const groups = KDO.filter((g) => g.polozky.length);
   if (groups.some((g) => g.polozky.some((p) => p.ukazka))) {
     box.append(el("div", { class: "stories__note" },
-      el("p", {}, el("strong", { text: "Tohle je ukázka. " }),
-        "Kromě zakladatele jsou všechna jména na této stránce vymyšlená. Ukazují, jak bude stránka vypadat, až se k iniciativě přidají organizace, školy a další lidé.")));
+      el("p", {}, el("strong", { text: "Část stránky je ukázková. " }),
+        "Položky označené „Ukázka“ jsou vymyšlené. Ukazují, jak bude stránka vypadat, až se k iniciativě přidají další organizace, školy a lidé.")));
   }
   box.append(...groups.map(group));
 })();
