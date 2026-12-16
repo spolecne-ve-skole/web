@@ -39,9 +39,12 @@
     let left = x + 14, top = y + 14;
     if (left + r.width > innerWidth - 8) left = x - r.width - 14;
     if (top + r.height > innerHeight - 8) top = y - r.height - 14;
+    left = Math.max(8, Math.min(left, innerWidth - r.width - 8));
+    top = Math.max(8, Math.min(top, innerHeight - r.height - 8));
     tip.style.left = left + "px"; tip.style.top = top + "px";
   }
   const hideTip = () => { tip.hidden = true; };
+  window.addEventListener("scroll", hideTip, { passive: true });
   function hover(node, html) {
     node.setAttribute("tabindex", "0");
     node.addEventListener("mousemove", (e) => showTip(html, e.clientX, e.clientY));
@@ -191,7 +194,7 @@
 
     const plot = $("#plot-cap");
     const narrow = plot.clientWidth < 640;
-    const W = narrow ? 420 : 900, left0 = narrow ? 2 : 270, right = narrow ? 10 : 30, rowH = narrow ? 64 : 48, top = 4;
+    const W = narrow ? plot.clientWidth : 900, left0 = narrow ? 2 : 270, right = narrow ? 10 : 30, rowH = narrow ? 64 : 48, top = 4;
     const max = Math.max(P.spec_kapacita, A.deti);
     const bw = W - left0 - right, x = (v) => (v / max) * bw;
     const H = top + 2 * rowH + 4;
@@ -208,8 +211,8 @@
     g1.append(label("Speciální školy podle rejstříku", yy));
     g1.append(svg("rect", { x: left0, y: yy + off + 6, width: x(P.spec_zaci), height: 26, rx: 3, fill: C.spec }));
     g1.append(svg("rect", { x: left0 + x(P.spec_zaci) + 2, y: yy + off + 7, width: Math.max(0, x(P.spec_volno) - 3), height: 24, rx: 3, fill: "url(#hatch)", stroke: C.spec, "stroke-width": 1.5 }));
-    g1.append(svg("text", { x: left0 + 8, y: yy + off + 24, class: "bar-in" }, `${fmt(P.spec_zaci)} žáků`));
-    g1.append(svg("text", { x: left0 + x(P.spec_zaci) + 10, y: yy + off + 24, class: "bar-in bar-in--dark" }, `${fmt(P.spec_volno)} volných míst`));
+    g1.append(svg("text", { x: left0 + 8, y: yy + off + 24, class: "bar-in" }, narrow ? fmt(P.spec_zaci) : `${fmt(P.spec_zaci)} žáků`));
+    g1.append(svg("text", { x: left0 + x(P.spec_zaci) + 10, y: yy + off + 24, class: "bar-in bar-in--dark" }, narrow ? fmt(P.spec_volno) : `${fmt(P.spec_volno)} volných míst`));
     g1.append(svg("rect", { x: 0, y: yy, width: W, height: rowH, fill: "transparent" }));
     hover(g1, `<strong>Speciální školy (${fmt(S.skoly)})</strong><br>Kapacita v rejstříku ${fmt(P.spec_kapacita)}<br>Žáci ${fmt(P.spec_zaci)}<br>Volno ${fmt(P.spec_volno)}`);
     s.append(g1);
@@ -218,7 +221,7 @@
     const g2 = svg("g", { class: "bar-row" });
     g2.append(label("Děti s asistentem v běžných třídách", yy));
     g2.append(svg("rect", { x: left0, y: yy + off + 6, width: x(A.deti), height: 26, rx: 3, fill: C.ap }));
-    g2.append(svg("text", { x: left0 + 8, y: yy + off + 24, class: "bar-in" }, `${fmt(A.deti)} dětí`));
+    g2.append(svg("text", { x: left0 + 8, y: yy + off + 24, class: "bar-in" }, narrow ? fmt(A.deti) : `${fmt(A.deti)} dětí`));
     g2.append(svg("rect", { x: 0, y: yy, width: W, height: rowH, fill: "transparent" }));
     hover(g2, `<strong>Děti s asistentem v běžných třídách</strong><br>${fmt(A.deti)}<br>Do volných míst by se vešlo ${pct(P.spec_volno, A.deti)}`);
     s.append(g2);
@@ -245,7 +248,7 @@
 
     const plot = $("#plot-kraje");
     const narrow = plot.clientWidth < 640;
-    const W = narrow ? 420 : 900, rowH = 32, top = 4, left = narrow ? 132 : 150, right = narrow ? 44 : 80;
+    const W = narrow ? plot.clientWidth : 900, rowH = 32, top = 4, left = narrow ? 132 : 150, right = narrow ? 44 : 80;
     const H = top + K.length * rowH + 22;
     const max = Math.max(...K.map((k) => k.total));
     const bw = W - left - right, x = (v) => (v / max) * bw;
@@ -253,7 +256,7 @@
     // mřížka
     for (let v = 0; v <= max; v += narrow ? 4000 : 2000) {
       s.append(svg("line", { x1: left + x(v), x2: left + x(v), y1: top, y2: H - 18, class: "grid" }));
-      s.append(svg("text", { x: left + x(v), y: H - 4, "text-anchor": "middle", class: "axis" }, fmt(v)));
+      s.append(svg("text", { x: left + x(v), y: H - 4, "text-anchor": v === 0 && left < 10 ? "start" : "middle", class: "axis" }, fmt(v)));
     }
     K.forEach((k, i) => {
       const y = top + i * rowH;
@@ -297,14 +300,14 @@
     const plot = $("#plot-druh");
     const narrow = plot.clientWidth < 640;
     // na úzkém displeji popisek nad pruhy, aby se dlouhé názvy neořízly
-    const W = narrow ? 420 : 900, rowH = narrow ? 62 : 46, top = 4, left = narrow ? 2 : 200, right = narrow ? 56 : 80, off = narrow ? 18 : 0;
+    const W = narrow ? plot.clientWidth : 900, rowH = narrow ? 62 : 46, top = 4, left = narrow ? 2 : 200, right = narrow ? 56 : 80, off = narrow ? 18 : 0;
     const H = top + rows.length * rowH + 22;
     const max = Math.max(...rows.map((r) => Math.max(r.specialni, r.bezne)));
     const bw = W - left - right, x = (v) => (v / max) * bw;
     const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Děti se zdravotním postižením ve speciálních a v běžných třídách podle druhu postižení" });
     for (let v = 0; v <= max; v += narrow ? 20000 : 10000) {
       s.append(svg("line", { x1: left + x(v), x2: left + x(v), y1: top, y2: H - 18, class: "grid" }));
-      s.append(svg("text", { x: left + x(v), y: H - 4, "text-anchor": "middle", class: "axis" }, fmt(v)));
+      s.append(svg("text", { x: left + x(v), y: H - 4, "text-anchor": v === 0 && left < 10 ? "start" : "middle", class: "axis" }, fmt(v)));
     }
     rows.forEach((r, i) => {
       const y = top + i * rowH;
@@ -350,9 +353,19 @@
   initHero();
   initLevels();
   initUnits();
-  initCap();
   initReasons();
-  initKraje();
-  initDruh();
   initMethod();
+  let chartWidth = 0;
+  function renderCharts() {
+    const width = $("#plot-cap").clientWidth;
+    if (!width || width === chartWidth) return;
+    chartWidth = width;
+    hideTip();
+    for (const id of ["#plot-cap", "#plot-kraje", "#plot-druh", "#legend-kraje", "#legend-druh", "#table-kraje", "#table-druh"]) $(id).replaceChildren();
+    initCap();
+    initKraje();
+    initDruh();
+  }
+  renderCharts();
+  new ResizeObserver(renderCharts).observe($("#plot-cap"));
 })();
