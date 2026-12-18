@@ -11,13 +11,13 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:site_name" content="Společně ve škole">
-  <meta property="og:title" content="Změny v podpoře ano. Omezení podpory ne.">
-  <meta property="og:description" content="Data, příběhy a kalkulačka dopadu novely o asistentech pedagoga na konkrétní školy.">
+  <meta property="og:title" content="Zjistěte dopad změn na vaši školu">
+  <meta property="og:description" content="Kalkulačka dopadů změn financování asistentů pedagoga. A společný hlas rodičů.">
   <meta property="og:url" content="https://spolecneveskole.cz/">
-  <meta property="og:image" content="https://spolecneveskole.cz/images/sdileni/index.jpg">
+  <meta property="og:image" content="https://spolecneveskole.cz/images/sdileni/index-kalkulacka-v2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Změny v podpoře ano. Omezení podpory ne. Portrét Jana Amose Komenského.">
+  <meta property="og:image:alt" content="Kolik podpory zůstane ve vaší škole? Kalkulačka dopadů změn financování asistentů pedagoga na spolecneveskole.cz.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css?v=20261216revize14">
 </head>
@@ -215,16 +215,16 @@
                 <div class="compare__head">
                   <label class="compare__label" for="now">Výchozí hodiny</label>
                 </div>
-                <p class="compare__src" id="now-src"></p>
                 <p class="compare__big"><input class="blank blank--big" id="now" type="number" min="0" inputmode="numeric" placeholder="?"> <small>hodin týdně</small></p>
+                <p class="compare__src" id="now-src"></p>
                 <p class="compare__scope" id="scope-now"></p>
                 <div id="grid-now"></div>
                 <button type="button" class="help-btn" id="use-type-baseline" hidden>Použít typickou školu pro srovnání</button>
               </div>
               <div class="compare__col">
                 <p class="compare__label">Podle návrhu</p>
-                <p class="compare__src" id="model-source">Orientační výpočet</p>
                 <p class="compare__big" id="new-big"><span id="out-hours">0</span> <small>hodin týdně</small></p>
+                <p class="compare__src" id="model-source">Orientační výpočet</p>
                 <p class="compare__scope" id="scope-new"></p>
                 <div id="grid-new"></div>
               </div>
@@ -305,7 +305,7 @@
                   <li>Třídy a žáci: výkaz M 3, list <code>v0325t</code>. Stupně podpory: jeho oddíl IV, list <code>v0325a_2</code>. Stav k 30. 9. 2025.</li>
                   <li>Výchozí hodiny konkrétní školy: příloha R 43, požadované financování asistentů v běžných třídách pro školu. Úvazek odpovídá 40hodinové pracovní době; na přímou práci jej převádíme násobením 36. Model podle návrhu používá 32 hodin přímé práce na úvazek.</li>
                   <li>Rozdíl porovnáváme jen za školu. Přidané hodiny družiny uvádíme zvlášť. Procento rozdílu hodin se může lišit od procenta změny úvazků.</li>
-                  <li>Veřejné počty podpory a výchozí hodiny skrýváme pod prahem 5 (včetně nuly); u hodin jde o počet podpůrných opatření s asistentem. Skryté počty dětí ve formuláři nahrazujeme výchozí nulou jako předpokladem odhadu, nikoli ověřeným údajem. Tento předpoklad označujeme u zadání i výsledku; při ruční změně jej nahradí uživatelův vstup. Ručně vyprázdněné pole nadále blokuje výpočet, pokud je jeho hodnota potřebná.</li>
+                  <li>Počty dětí s podporou a výchozí hodiny asistentů u jednotlivých škol přebíráme z veřejných výkazů MŠMT, kde jsou bez prahu. Výjimkou je počet dětí se 4. a 5. stupněm podpory, který kvůli ochraně dětí uvádíme jen při aspoň 3 dětech (jinak výsledek uvádíme jako rozmezí). Chybí-li údaj, ve formuláři ho nahrazujeme výchozí nulou jako předpokladem odhadu, nikoli ověřeným údajem. Tento předpoklad označujeme u zadání i výsledku; při ruční změně jej nahradí uživatelův vstup. Ručně vyprázdněné pole nadále blokuje výpočet, pokud je jeho hodnota potřebná.</li>
                 </ul>
                 <h4>Co znamenají domečky</h4>
                 <p>Typická škola je ukázka sestavená z údajů celé skupiny: třídy, žáci a výchozí hodiny jsou mediány (prostřední hodnoty), počty dětí s podporou zaokrouhlené průměry. Nemusí odpovídat žádné skutečné škole. Po úpravě počtů dětí zůstává výchozí hodnota pevná.</p>
@@ -337,12 +337,13 @@
           </div>
           <div class="chart__plot" id="plot-size"></div>
           <details class="chart__table"><summary>Zobrazit jako tabulku</summary><div id="table-size"></div></details>
-          <p class="chart__detail-note"><strong>Proč se náš odhad liší od ministerského?</strong> Po započtení družin na obou stranách vychází za celou ČR <span id="size-total-now">17 943</span> → <span id="size-total-nov">14 430</span> úvazků, tedy pokles asi o <span id="size-fte-loss">19,6</span> %. Ministerstvo v <a href="https://www.psp.cz/sqw/text/orig2.sqw?idd=281918">RIA, tabulce 4, variantě 3</a> uvádí 18 582 → 15 490 (−17 %). Výpočty mají jiný výchozí součet. Náš model stále nezahrnuje hmotnou nouzi ani jazykovou podporu: u jazyka veřejný výkaz uvádí zvlášť nárok na podporu a nedostatečnou znalost češtiny, ale ne počet dětí splňujících obě podmínky současně. Celý rozdíl proto nelze připsat jedné příčině.</p>
+          <p class="chart__detail-note"><strong>Proč se náš odhad liší od ministerského?</strong> Po započtení družin na obou stranách vychází za celou ČR <span id="size-total-now">17 943</span> → <span id="size-total-nov">14 430</span> úvazků, tedy pokles asi o <span id="size-fte-loss">19,6</span> %. Ministerstvo v <a href="https://www.psp.cz/sqw/text/orig2.sqw?idd=281918">RIA, tabulce 4, variantě 3</a> uvádí 18 582 → 15 490 (−16,6 %); v textu RIA je celkový úbytek přibližně 3 000 úvazků oproti květnu 2026, což při výchozích 18 514,66 úvazku dává asi 16 % (náš přepočet). Výpočty mají jiný výchozí součet. Náš model stále nezahrnuje hmotnou nouzi ani jazykovou podporu, které podle RIA (tabulka 4, varianta 3) tvoří v průměru asi 9 % maximálního počtu hodin. Náš celostátní pokles je proto pravděpodobně nadsazený. U jazyka veřejný výkaz uvádí zvlášť nárok na podporu a nedostatečnou znalost češtiny, ale ne počet dětí splňujících obě podmínky současně. Celý rozdíl proto nelze připsat jedné příčině.</p>
           <p class="chart__detail-note"><strong>Úvazky a hodiny podpory nejsou totéž.</strong> Graf porovnává úvazky. Návrh zároveň snižuje přímou práci asistenta z 36 na 32 hodin týdně na plný úvazek. Náš celostátní model proto znamená pokles přímých hodin podpory přibližně o <span id="size-hours-loss">28,5</span> %. Jde o modelový přepočet, ne o evidenci skutečně odpracovaných hodin.</p>
           <section class="chart__under15" aria-labelledby="under15-title">
             <h3 id="under15-title">Školy pod hranicí 15 žáků na třídu</h3>
             <p class="chart__detail-note">Samostatný souhrn pouze školní složky, bez přidané složky družiny, za školy s průměrem pod 15 žáků na třídu ve vybrané oblasti. Nulový příspěvek pro školu nevylučuje hodiny pro družinu.</p>
             <div class="stats" id="stats-under15"></div>
+            <p class="chart__detail-note"><a href="fakta/male-skoly.html?scenario=assistants&amp;scope=all&amp;region=CZ">Zobrazit tyto školy v mapě a odhadnout dopad na svou školu</a>.</p>
           </section>
           <details class="chart__extra">
             <summary>Zdroje a meze výpočtu</summary>
@@ -435,9 +436,9 @@
   <div class="tip" id="tip" role="tooltip" hidden></div>
 
   <script src="data.js?v=20261216kraje2"></script>
-  <script src="skoly.js?v=20261210a"></script>
+  <script src="skoly.js?v=20261218druzina2"></script>
   <script src="kraje-data.js?v=20261218druziny1"></script>
-  <script src="app.js?v=20261218druziny1"></script>
+  <script src="app.js?v=20261218vse2"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ccf4f5d51e64c489ed46b9188bf3817"}'></script>
 <!-- End Cloudflare Web Analytics -->

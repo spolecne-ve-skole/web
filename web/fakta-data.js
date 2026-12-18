@@ -36,6 +36,17 @@ const FACTA = {
     csiVZ25: ["ČŠI: Výroční zpráva za školní rok 2024/2025, tabulka rizikového chování", "https://www.csicr.cz/CSICR/media/Prilohy/2024_p%C5%99%C3%ADlohy/Dokumenty/VZ_2025_everze.pdf#page=84"],
     apiv: ["NPI ČR: Vnímání a hodnocení proměn pedagogických procesů společného vzdělávání", "https://npi.cz/images/APIV/KA2/Prubezna_zprava_2_ZS_-kvantitativni_setreni.pdf"],
     skolskyZakon: ["Školský zákon, § 16", "https://www.zakonyprolidi.cz/cs/2004-561#p16"],
+    zakonSkoly: ["Školský zákon: § 23 (výjimky), § 144 (kapacita), § 178 (dostupnost a doprava)", "https://www.zakonyprolidi.cz/cs/2004-561#p178"],
+    vyhlaska48: ["Vyhláška č. 48/2005 Sb., § 4: počty žáků ve školách a třídách", "https://www.zakonyprolidi.cz/cs/2005-48#p4"],
+    msmtIntegrace: ["MŠMT: Integrace škol na úrovni jednoho zřizovatele", "https://edu.gov.cz/wp-content/uploads/2024/10/Rozdrobene-ceske-skolstvi.pdf#page=13"],
+    msmtSpo: ["MŠMT: Školská právnická osoba — průvodce právní úpravou (2025), s. 6–7", "https://edu.gov.cz/wp-content/uploads/2025/12/skolska-pravnicka-osoba-2026.pdf#page=6"],
+    msmtSlouceni: ["MŠMT: Sloučené školy jako příležitost a cesta ke kvalitnímu vzdělávání (2026)", "https://edu.gov.cz/wp-content/uploads/2026/01/Sloucene-skoly_prilezitost_cesta-ke-kvalitnimu-vzdelavani.pdf"],
+    msmtApFaq: ["MŠMT: FAQ k návrhu změny systému podpory asistentů pedagoga", "https://profesnirozvoj.msmt.gov.cz/aktuality/faq-k-navrhu-zmeny-systemu-podpory-asistentu-pedagoga"],
+    maleSkolyTridy: ["Vlastní výpočet: žáci na zachované třídy, předpoklady a součty", "../male-skoly-tridy.json"],
+    maleSkolyVypocet: ["Vlastní výpočet: rozsah přesunu, obce a kapacity — souhrn a metodika (JSON)", "../male-skoly-souhrn.json"],
+    mapaSkolModel: ["Vlastní mapový model přesunů: školy, ročníky, společná kapacita a vzdušné vzdálenosti", "male-skoly.html#metodika"],
+    msmtM03: ["MŠMT: výkonové výkazy 2025, M 3 (žáci a třídy k 30. 9. 2025)", "https://dsia.msmt.cz/vystupy/region/vu_region2025.html"],
+    msmtRssz: ["MŠMT: Rejstřík škol a školských zařízení — otevřená data, kapacity k 17. 12. 2026", "https://lkod-ftp.msmt.gov.cz/00022985/88a7c12b-6084-4e47-8b50-46097c6e683f/RSSZ-cela-CR.jsonld"],
     vyhlaska27: ["Vyhláška č. 27/2016 Sb.", "https://www.zakonyprolidi.cz/cs/2016-27"],
     nautisTn: ["TN Live: Do hloubky — rozhovor s Lenkou Bittmannovou o autismu a vzdělávání (12. 12. 2026)", "https://tn.nova.cz/video/11081-tn-live-do-hloubky/585081-autismus-spokojenemu-zivotu-branit-nemusi-muze-i-pomoci-v-originalite-rika-odbornice"]
   },
@@ -129,6 +140,15 @@ const FACTA = {
       amendment: claim("Novela nevytváří nová místa ani alternativu pro děti, které v běžné škole přijdou o asistenta. Tyto děti ve škole zůstanou, případně budou nucené hledat jinou běžnou školu.", "t354"),
       related: { href: "../deti.html#specialni", text: "Kolik dětí a míst je ve speciálních školách" },
       sources: ["paq25", "stech", "msmt16", "skolskyZakon", "vyhlaska27", "t354", "nautisTn"]
+    },
+    {
+      id: "male-skoly",
+      tag: "Budoucnost malých škol",
+      title: "Budoucnost malých škol",
+      overview: "Dětí ubývá, místní školy mají význam pro obce a rodiny. Jak hledat dostupné a kvalitní vzdělávání za udržitelné náklady? Výzkum, souvislosti a mapa možných přesunů dětí.",
+      answer: claim("Při přesunu všech dětí a zachování počtu tříd ve zbývajících školách lze spočítat celostátní průměr. Dostupnost míst v okolí ověřuje samostatný místní model na téže stránce.", "maleSkolyTridy"),
+      sections: [],
+      sources: ["maleSkolyTridy", "msmtM03", "msmtIntegrace"]
     },
     {
       id: "asistenti",

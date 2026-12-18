@@ -31,7 +31,7 @@ Pak otevřete http://127.0.0.1:8766. Web funguje i otevřený přímo ze souboru
 
 ## Data a soukromí
 
-Všechna čísla jsou z veřejných dat: výkonové výkazy MŠMT (M 3, R 13), rejstřík škol, sněmovní tisk 354. Za jednotlivé školy web ukazuje počty dětí s podporou a hodiny asistentů jen tehdy, když jde aspoň o 5 dětí. U menších počtů by šlo poznat konkrétní dítě. Pod tímto prahem není uvedeno nic, ani nula.
+Všechna čísla jsou z veřejných dat: výkonové výkazy MŠMT (M 3, R 13), rejstřík škol, sněmovní tisk 354. Za jednotlivé školy web ukazuje počty dětí s podporou a hodiny asistentů tak, jak je zveřejňuje MŠMT, bez prahu (od 18. 12. 2026). Výjimka: děti se 4./5. stupněm jen při aspoň 3 dětech. Práh je ve `skripty/skoly_js.py` jako `MIN` (0 = vypnuto, 5 = zapnuto) a `MIN_S45`. Mapa malých škol má vlastní práh 5, viz `metodika/mapa-skol.md`.
 
 Jak čísla zopakovat: [`data/README.md`](data/README.md).
 

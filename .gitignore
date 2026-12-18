@@ -1,5 +1,6 @@
 .DS_Store
 __pycache__/
+.venv-mapa/
 # stažená a mezivýsledková data (viz data/README.md)
 data/*
 !data/README.md

@@ -1,0 +1,272 @@
+.map-page { --map-blue: #1f2d7a; --map-red: #b8102b; }
+.map-heading { padding: 2rem 0 1.4rem; }
+.map-heading h1 { font-size: clamp(2rem, 3.2vw, 3rem); max-width: 24ch; margin-top: .5rem; }
+.map-heading p { max-width: 78ch; }
+.map-heading .map-kicker { color: var(--red); font-weight: 650; }
+.map-controls { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: .75rem; background: white; border-block: 1px solid var(--rule); padding: 1rem 0; }
+.map-controls label, .map-search label { display: flex; flex-direction: column; font-size: .85rem; font-weight: 650; gap: .35rem; }
+.map-controls select, .map-search input { font: inherit; color: var(--text); background: white; border: 1px solid #939db7; border-radius: 3px; padding: .6rem .45rem; width: 100%; min-width: 0; }
+.map-state { margin: .9rem 0; color: var(--muted); font-size: .87rem; }
+.map-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin: 1.5rem 0 1.25rem; border-bottom: 1px solid var(--rule); padding-bottom: 1.25rem; gap: 1rem 1.5rem; }
+.map-stat { margin: 0; }
+.map-stat strong { display: block; font-family: var(--serif); color: var(--ink); font-size: clamp(2rem, 3.2vw, 2.9rem); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.map-stat .map-stat__label { display: block; font-size: .95rem; line-height: 1.35; font-weight: 600; margin-top: .4rem; }
+.map-stat__note { display: block; font-size: .78rem; line-height: 1.4; color: var(--muted); margin-top: .35rem; }
+.map-stat--red strong { color: var(--red); }
+.map-workspace { display: grid; grid-template-columns: minmax(0, 3fr) minmax(245px, 1fr); border: 1px solid var(--rule); background: white; }
+.map-sheet { min-width: 0; position: relative; overflow: hidden; }
+.map-canvas { display: block; width: 100%; height: 535px; background: #f5f7fb; touch-action: none; cursor: grab; }
+.map-canvas:active { cursor: grabbing; }
+.map-toolbar { display: flex; gap: .3rem; padding: .65rem; position: absolute; top: 0; left: 0; z-index: 1; }
+.map-toolbar button { min-width: 2.4rem; min-height: 2.4rem; background: white; border: 1px solid #b2b9cb; color: var(--ink); font-size: 1.1rem; border-radius: 3px; cursor: pointer; }
+.map-legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .75rem 1rem; border-top: 1px solid var(--rule); font-size: .78rem; }
+.map-dot { display: inline-block; vertical-align: middle; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); margin-right: .25rem; }
+.map-dot--red { background: var(--red); }.map-dot--green { background: var(--green); }.map-dot--gray { background: #9299a9; }
+.map-attribution { font-size: .72rem; color: var(--muted); padding: 0 1rem .75rem; margin: 0; }
+.map-detail { border-left: 1px solid var(--rule); padding: 1.2rem; min-width: 0; }
+.map-detail h2 { font-size: 1.4rem; }
+.map-detail h3 { font-size: 1.2rem; margin-top: 1.2rem; overflow-wrap: anywhere; }
+.map-detail p, .map-detail li { font-size: .88rem; }
+.map-detail ul { padding-left: 1.2rem; }
+.map-detail .detail-status { color: var(--red); font-weight: 650; }
+.map-detail .detail-note { border-left: 3px solid var(--red); padding-left: .65rem; }
+.map-detail button { padding: .45rem .6rem; font: inherit; background: white; border: 1px solid #b2b9cb; color: var(--ink); cursor: pointer; }
+.map-search { margin: 1.2rem 0; max-width: 660px; }
+.map-search ul { padding: 0; margin: .3rem 0; list-style: none; background: white; border: 1px solid var(--rule); }
+.map-search li button { text-align: left; width: 100%; font: inherit; border: 0; padding: .7rem; background: transparent; color: var(--ink); cursor: pointer; }
+.map-search li button:hover { background: var(--paper); }
+.map-exports { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.map-exports button { font: inherit; border: 1px solid var(--ink); background: white; color: var(--ink); padding: .6rem .8rem; cursor: pointer; border-radius: 3px; }
+.map-chart { margin: 2.2rem 0; max-width: 850px; }
+.map-chart h2 { font-size: 1.7rem; }
+.map-bars { display: grid; gap: .7rem; }
+.map-bar { display: grid; grid-template-columns: 7rem 1fr 5.5rem; gap: .7rem; font-size: .9rem; align-items: center; }
+.map-bar__track { background: #e5e9f2; height: 1.4rem; }
+.map-bar__fill { display: block; background: var(--ink); height: 100%; min-width: 0; }
+.map-bar:last-child .map-bar__fill { background: var(--red); }
+.map-bar__number { text-align: right; font-variant-numeric: tabular-nums; }
+.map-notes { max-width: 82ch; margin: 2rem 0 3rem; }
+.map-notes h2 { font-size: 1.7rem; margin-top: 2rem; }
+.map-notes table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+.map-notes td, .map-notes th { text-align: left; border-bottom: 1px solid var(--rule); padding: .65rem .5rem; }
+.map-notes summary { cursor: pointer; font-weight: 650; color: var(--ink); padding: .7rem 0; }
+.map-notes li { margin-bottom: .5rem; }
+.map-data-table { max-height: 420px; overflow: auto; font-size: .8rem; }
+.map-data-table table { width: 100%; border-collapse: collapse; }
+.map-data-table td,.map-data-table th { padding: .5rem; text-align: left; border-bottom: 1px solid var(--rule); }
+.map-data-table button { font: inherit; color: var(--ink); border: 0; background: transparent; text-align: left; cursor: pointer; text-decoration: underline; }
+.map-error { border: 2px solid var(--red); padding: 1rem; margin: 1rem 0; }
+@media (max-width: 900px) { .map-controls { grid-template-columns: repeat(3,minmax(0,1fr)); } .map-controls label:first-child { grid-column: span 2; } .map-workspace { grid-template-columns: minmax(0,1fr); } .map-detail { border-left: 0; border-top: 1px solid var(--rule); } .map-canvas { height: 480px; } }
+@media (max-width: 550px) { .map-controls { grid-template-columns: repeat(2,minmax(0,1fr)); } .map-stats { grid-template-columns: repeat(2,1fr); } .map-canvas { height: 370px; } .map-heading { padding-top: 1.3rem; } .map-bar { grid-template-columns: 5.6rem 1fr 4rem; gap: .4rem; font-size: .8rem; } .map-notes table { font-size: .8rem; } }
+@media print { .top,.foot,.map-controls,.map-search,.map-toolbar,.map-exports,.map-data-table { display: none; } body { background: white; } .wrap { max-width: none; } .map-heading { padding-top: 0; } .map-workspace { grid-template-columns: 1fr; } .map-detail { display: none; } .map-chart,.map-workspace,.map-stats { break-inside: avoid; } .map-canvas { height: 400px; } }
+
+/* Místní podklad, načítá se pouze právě viditelný výřez. */
+.map-stage { position: relative; }
+.map-toolbar { flex-wrap: wrap; align-items: center; max-width: 100%; }
+.map-basemap-toggle { display: flex; align-items: center; gap: .35rem; padding: .5rem .65rem; background: rgba(255,255,255,.96); border: 1px solid #b2b9cb; border-radius: 3px; font-size: .85rem; cursor: pointer; min-height: 2.4rem; }
+.map-basemap-toggle input { width: 1rem; height: 1rem; accent-color: var(--ink); }
+.map-basemap-credit { position: absolute; bottom: 0; right: 0; padding: .15rem .4rem; font-size: .67rem; background: rgba(255,255,255,.94); color: var(--muted); }
+.map-basemap-status { position: absolute; bottom: 1.7rem; left: .5rem; right: .5rem; font-size: .8rem; background: white; border-left: 3px solid var(--red); padding: .5rem; }
+.map-basemap-credit[hidden],.map-basemap-status[hidden] { display: none; }
+@media (max-width: 550px) { .map-canvas { height: 420px; } .map-basemap-toggle { font-size: .78rem; padding-inline: .4rem; } .map-toolbar { gap: .2rem; padding: .4rem; } .map-toolbar button { font-size: .9rem; min-width: 2rem; } }
+
+.capacity-track { display: flex; height: .65rem; background: #e5e9f2; overflow: hidden; }
+.capacity-current { background: var(--ink); }.capacity-added { background: var(--red); }
+
+/* Stejné záhlaví jako ostatní obsahové stránky; vztahy soustředěné na společný cíl. */
+.map-hero h1 { max-width: 24ch; }
+.map-back { margin-bottom: 1.4rem; font-size: .95rem; }
+.map-back a { color: white; }
+.map-page > .map-controls { margin-top: 1.5rem; }
+.map-dot--peer { background: #9a5700; }
+.map-selection-note { border-left: 3px solid var(--ink); padding: .6rem .8rem; background: white; font-size: .9rem; }
+.map-selection-note[hidden] { display: none; }
+@media (max-width: 550px) { .map-toolbar { max-width: 100%; } .map-basemap-toggle { min-height: 2rem; padding-block: .35rem; } }
+
+.school-facts { margin: 1.1rem 0; border-top: 1px solid var(--rule); padding-top: .5rem; }
+.school-facts summary { cursor: pointer; font-size: .88rem; font-weight: 650; color: var(--ink); margin-bottom: .6rem; }
+
+@media print { .map-hero { background: white; color: var(--ink); padding: 1rem 0; } .map-hero h1,.map-hero .lede,.map-hero .page-hero__note { color: var(--ink); } .map-back { display: none; } }
+
+/* Stručný strom: kapacita cíle nahoře, příchozí školy jako větve. */
+.map-detail .school-choice { margin-bottom: 1rem; color: var(--red); }
+.school-tree { margin: 1rem 0 1.4rem; }
+.school-tree__root { border-bottom: 2px solid var(--ink); padding-bottom: .65rem; }
+.map-detail .school-tree h3 { margin: 0 0 .65rem; font-size: 1.15rem; }
+.map-detail .school-tree h3 button { border: 0; padding: 0; text-align: left; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+.school-tree dl { margin: 0; font-size: .85rem; }
+.school-tree dl > div { display: flex; justify-content: space-between; gap: .65rem; padding: .18rem 0; }
+.school-tree dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.map-detail .school-tree__total { margin: .55rem 0 .4rem; line-height: 1.4; }
+.school-tree__total strong { color: var(--ink); font-size: 1rem; white-space: nowrap; }
+.school-tree__total span { display: block; color: var(--muted); font-size: .85rem; }
+.school-tree .capacity-track { height: .4rem; }
+.school-tree small { display: block; margin-top: .45rem; color: var(--muted); font-size: .75rem; }
+.map-detail .school-tree__branches { list-style: none; margin: 0 0 0 .35rem; padding: .35rem 0 0 1rem; }
+.school-tree__branches li { position: relative; padding: .5rem 0 .5rem .3rem; line-height: 1.5; font-size: .88rem; }
+.school-tree__branches li::before { content: ''; position: absolute; left: -1rem; top: 0; height: 100%; border-left: 1.5px solid #aeb8cc; }
+.school-tree__branches li::after { content: ''; position: absolute; left: -1rem; top: 1.15rem; width: 1rem; border-top: 1.5px solid #aeb8cc; }
+.school-tree__branches li:last-child::before { height: 1.15rem; }
+.map-detail .school-tree__branches button { padding: 0; border: 0; text-align: left; font: inherit; color: #9a5700; text-decoration: underline; }
+.school-tree__selected, .map-detail .school-tree__selected button { color: var(--red); }
+.capacity-help { margin: .9rem 0; font-size: .85rem; }
+.capacity-help summary { color: var(--ink); cursor: pointer; font-weight: 600; }
+.capacity-help p { margin: .65rem 0; }
+.school-tree + .school-tree { padding-top: 1rem; border-top: 1px solid var(--rule); }
+
+/* Hledání je hlavní vstup; sdílení a exporty zůstávají v klidné nabídce. */
+.map-primary-tools { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 1rem; margin: 1.5rem 0 1rem; }
+.map-primary-tools .map-search { position: relative; margin: 0; max-width: none; min-width: 0; }
+.map-search input { font-size: 1.05rem; padding: .8rem .85rem; border-color: var(--ink); }
+.map-search ul { position: absolute; top: 100%; left: 0; right: 0; max-height: min(22rem,55vh); overflow-y: auto; z-index: 6; box-shadow: 0 4px 14px rgba(31,45,122,.12); }
+.map-search ul[hidden] { display: none; }
+.map-actions { position: relative; }
+.map-actions > summary { display: flex; align-items: center; gap: .45rem; color: var(--ink); font-size: .88rem; padding: .75rem .7rem; cursor: pointer; list-style: none; border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap; }
+.map-actions > summary::-webkit-details-marker { display: none; }
+.map-actions[open] > summary,.map-actions > summary:hover { background: white; border-color: #939db7; }
+.map-actions .map-exports { position: absolute; right: 0; top: calc(100% + .4rem); display: flex; flex-direction: column; gap: 0; width: 260px; margin: 0; padding: .35rem; background: white; border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 4px 14px rgba(31,45,122,.12); z-index: 7; }
+.map-actions .map-exports button,.map-actions .map-exports a { display: block; width: 100%; padding: .65rem .7rem; text-align: left; font: inherit; font-size: .88rem; color: var(--ink); background: transparent; border: 0; text-decoration: none; border-radius: 2px; }
+.map-actions .map-exports button:hover,.map-actions .map-exports a:hover { background: var(--paper); }
+.map-actions .map-exports p { margin: .4rem .7rem; font-size: .75rem; color: var(--muted); }
+.map-page > .map-controls { margin-top: 0; }
+.map-distance-details { margin-top: 1rem; color: var(--muted); font-size: .85rem; }
+.map-distance-details summary { color: var(--ink); cursor: pointer; }
+.map-distance-details p { max-width: 75ch; margin-top: .6rem; }
+@media (max-width: 550px) { .map-primary-tools { grid-template-columns: minmax(0,1fr); gap: .55rem; } .map-actions { justify-self: end; } .map-actions > summary { border: 0; padding: .45rem 0; } .map-actions .map-exports { max-width: calc(100vw - 2.5rem); } }
+@media print { .map-primary-tools { display: none; } }
+
+/* Stejné sekce, plochy a odsazení jako na úvodní stránce. */
+.map-hero h1 { max-width: 24ch; }
+.map-back a { color: var(--ink); }
+.map-hero .lede { max-width: 60ch; }
+.map-hero .page-hero__note { color: var(--muted); margin-bottom: 0; }
+.map-section { padding-top: 2.5rem; }
+.map-setup { margin: 0; padding: 1.75rem 2rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius-m); }
+.map-setup .map-primary-tools { margin: 0 0 1.5rem; }
+.map-setup .map-search { max-width: 42rem; }
+.map-setup .map-search input { font-size: 1rem; border-color: #b2b9cb; }
+.map-setup .map-controls { max-width: 56rem; grid-template-columns: minmax(0,1.5fr) repeat(3,minmax(0,1fr)); gap: 1rem; padding: 1.25rem 0 0; border: 0; border-top: 1px solid var(--rule); background: transparent; }
+.map-setup .map-controls label { grid-column: auto; }
+.map-setup .map-controls select { border-color: #b2b9cb; }
+.map-setup .map-actions > summary { background: white; border-radius: var(--radius-s); }
+.map-stats { margin: 2rem 0; padding: 0; border: 0; gap: 1.5rem; }
+.map-stat + .map-stat { border-left: 1px solid var(--rule); padding-left: 1.5rem; }
+.map-workspace { border-radius: var(--radius-m); overflow: hidden; }
+.map-chart { max-width: none; margin: 0; padding: 2rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-m); }
+.map-chart h2 { font-size: var(--step-3); }
+.map-chart > p { max-width: 68ch; color: var(--muted); }
+.map-bars { max-width: 54rem; margin-top: 1.5rem; }
+.map-resources { padding-block: 2.5rem; }
+.map-notes { max-width: none; margin: 0; }
+.map-resources > .wrap > .map-notes + .map-notes { border-top: 1px solid var(--rule); margin-top: .75rem; padding-top: .75rem; }
+.map-method > summary { font-size: 1.05rem; }
+.map-method__content { max-width: 82ch; padding: .5rem 0 1rem; }
+.map-method__content h2 { font-size: 1.5rem; }
+.map-method__content p,.map-method__content li { font-size: .95rem; }
+@media (max-width: 850px) {
+  .map-setup .map-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 550px) {
+  .map-hero { padding: 2rem 0; }
+  .map-hero h1 { font-size: 2rem; }
+  .map-hero .lede { font-size: 1.1rem; }
+  .map-section,.map-distance-section { padding-block: 2rem; }
+  .map-setup { padding: 1.25rem 1rem; }
+  .map-setup .map-primary-tools { gap: .55rem; margin-bottom: 1rem; }
+  .map-setup .map-controls { gap: 1rem .75rem; padding-top: 1rem; }
+  .map-setup .map-controls label:first-child { grid-column: 1 / -1; }
+  .map-setup .map-controls select { font-size: .8rem; padding-inline: .35rem; }
+  .map-setup .map-actions > summary { padding: .5rem .65rem; }
+  .map-stats { gap: 1.25rem 1rem; margin: 1.5rem 0; }
+  .map-stat + .map-stat { padding-left: 0; border-left: 0; }
+  .map-stat:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--rule); }
+  .map-chart { padding: 1.25rem 1rem; }
+  .map-chart h2 { font-size: 1.65rem; }
+}
+@media print { .map-setup { display: none; } .map-section,.map-distance-section,.map-resources { padding-block: 1rem; } }
+
+/* Krátký datový úvod společné stránky o budoucnosti malých škol. */
+.map-hero h1 { max-width: none; }
+.map-hero .lede { max-width: 74ch; }
+.map-motivation { max-width: 82ch; color: var(--muted); }
+.map-source { font-size: .85rem; white-space: normal; }
+.class-model { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 1.5rem 2rem; margin-top: 2rem; padding: 1.75rem 2rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-m); }
+.class-model h2 { font-size: 1.55rem; margin-bottom: .75rem; }
+.class-model p { font-size: .95rem; margin-bottom: .75rem; }
+.class-model .class-model__note { font-size: .85rem; color: var(--muted); margin: 0; }
+.class-model__comparison { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: .75rem; text-align: center; }
+.class-model__comparison div { display: flex; flex-direction: column; }
+.class-model__comparison span { font-size: .85rem; color: var(--muted); }
+.class-model__comparison strong { font-family: var(--serif); font-size: 3.4rem; line-height: 1.25; color: var(--ink); font-variant-numeric: tabular-nums; }
+.class-model__comparison .class-model__arrow { font-size: 1.75rem; color: var(--ink); }
+.class-model .class-model__source { grid-column: 1 / -1; margin: 0; border-top: 1px solid var(--rule); padding-top: 1rem; color: var(--muted); font-size: .78rem; }
+.map-intro { max-width: 80ch; font-size: 1rem; margin-bottom: 1.5rem; }
+@media (max-width: 850px) { .class-model { grid-template-columns: minmax(0,1fr); } .class-model__comparison { max-width: 30rem; width: 100%; justify-self: center; } }
+@media (max-width: 550px) { .class-model { padding: 1.25rem 1rem; gap: 1.25rem; } .class-model h2 { font-size: 1.4rem; } .class-model__comparison strong { font-size: 2.8rem; } .map-motivation { font-size: .95rem; } }
+
+/* Místní omezení mají přednost před celostátním průměrem. */
+.class-model__capacity { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+.class-model__capacity strong { color: var(--red); }
+.class-model__capacity > div + div { border-left: 1px solid var(--rule); padding-left: 1.5rem; }
+.class-model .class-model__source > p { font-size: .85rem; margin-bottom: .6rem; }
+.class-model__average summary { cursor: pointer; color: var(--ink); font-size: .85rem; }
+.class-model__average p { max-width: 90ch; margin-top: .75rem; font-size: .85rem; }
+@media (max-width: 550px) { .class-model__capacity { gap: .75rem; } .class-model__capacity > div + div { padding-left: .75rem; } .class-model__capacity span { font-size: .8rem; } }
+
+/* Ověřené články a rozhovory pod datovým modelem. */
+.school-reading .fact-topics { gap: 1.25rem; margin-top: 0; }
+.school-reading .fact-topic { padding: 1.5rem; border: 1px solid var(--rule); border-radius: var(--radius-m); background: var(--surface); }
+.school-reading .fact-topic h3 { font-size: 1.35rem; }
+.school-reading .fact-topic > p:last-child { margin-bottom: 0; font-size: .95rem; }
+.school-reading__meta { color: var(--muted); font-size: .78rem; margin-bottom: .75rem; }
+@media (max-width: 550px) { .school-reading { padding-block: 2rem; } .school-reading .fact-topic { padding: 1.25rem; } }
+
+/* Krátké doložené výroky uvádějí debatu, na kterou model reaguje. */
+.school-debate { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; margin: 1.75rem 0; }
+.school-debate figure { margin: 0; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-m); }
+.school-debate blockquote { margin: 0 0 .85rem; padding: 0; border: 0; }
+.school-debate blockquote p { margin: 0; font-family: var(--serif); color: var(--ink); font-size: 1.15rem; line-height: 1.45; }
+.school-debate figcaption { font-size: .78rem; line-height: 1.55; color: var(--muted); }
+.school-debate figcaption strong { color: var(--text); }
+@media (max-width: 760px) { .school-debate { grid-template-columns: minmax(0,1fr); gap: .75rem; } .school-debate figure { padding: 1rem; } }
+
+.school-debate .school-debate__update { margin: .75rem 0 0; font-size: .78rem; line-height: 1.55; color: var(--muted); }
+
+/* Dvě rovnocenná hlediska; podrobné doklady zůstávají rozbalovací. */
+.school-context { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; margin: 1.75rem 0 1rem; }
+.school-context > section { padding: 1.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-m); }
+.school-context h2 { font-size: 1.5rem; }
+.school-context p { font-size: .95rem; }
+.school-context p:last-child { margin-bottom: 0; }
+.school-context a { font-size: .85rem; }
+.school-evidence { margin: 0; border-bottom: 1px solid var(--rule); padding: .8rem 0; }
+.school-evidence > summary { cursor: pointer; color: var(--ink); font-size: .9rem; font-weight: 600; }
+.school-evidence > p { max-width: 90ch; font-size: .9rem; margin: .9rem 0 0; }
+.school-debate-details .school-debate { margin-block: 1rem .25rem; }
+.school-evidence + .map-motivation { margin-top: 1.5rem; }
+@media (max-width: 760px) { .school-context { grid-template-columns: minmax(0,1fr); gap: 1rem; } .school-context > section { padding: 1.25rem; } }
+
+/* Zpětná vazba od škol přímo pod mapou. */
+.map-setup .map-controls { padding-top: 0; border-top: 0; }
+.map-feedback { margin: 1.25rem 0 0; font-size: .95rem; color: var(--muted); }
+
+
+/* Krátký úvod → společné ovládání a mapa → souvislosti. */
+.map-hero { padding: 2rem 0 1.5rem; }
+.map-hero .lede { margin-bottom: 0; }
+.map-section { padding-top: 1.5rem; }
+.school-background { margin-top: 3rem; }
+.school-background .school-context { margin-top: 0; }
+
+/* Dopad na asistenty: přímé hodiny, chráněné hodnoty a místní upřesnění. */
+.assistant-values { margin: 1rem 0; font-size: .88rem; }
+.assistant-values > div { display: flex; justify-content: space-between; gap: .75rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+.assistant-values dd { margin: 0; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.assistant-change strong { font-family: var(--serif); color: var(--ink); font-size: 1.25rem; }
+.assistant-change--loss strong { color: var(--red); }
+.map-detail .assistant-note,.assistant-inputs p { color: var(--muted); font-size: .78rem; }
+.assistant-inputs { margin-block: 1.25rem; }
+.assistant-inputs summary { cursor: pointer; color: var(--ink); font-size: .88rem; font-weight: 650; }
+.assistant-inputs label { display: block; margin-top: 1rem; font-size: .85rem; }
+.assistant-inputs input { display: block; width: 100%; margin-top: .35rem; padding: .6rem; font: inherit; color: var(--text); background: white; border: 1px solid #939db7; border-radius: var(--radius-s); }
+.map-controls label[hidden],.map-basemap-toggle[hidden],.map-chart[hidden],.class-model[hidden] { display: none; }

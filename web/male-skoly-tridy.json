@@ -1,0 +1,25 @@
+{
+  "pupils_date": "2025-09-30",
+  "source": "https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx",
+  "method": "Běžné třídy běžných ZŠ, nezrušené a s žáky. Třídu rozlišuje IZO, P_IZO, R1; spojené ročníky se počítají jednou. Uzavíráme celé RED_IZO s poměrem součtu žáků a tříd pod 15. Všichni jejich žáci přejdou do zachovaných tříd, žádné nové třídy nevzniknou. Vážený průměr je součet žáků / součet tříd. Nezohledňuje kapacity, vzdálenosti ani rozdělení ročníků; nejde o výsledek místního mapového přiřazení ani předpověď velikosti jednotlivých tříd.",
+  "all": {
+    "pupils_total": 972517,
+    "classes_total": 48463,
+    "closed_schools": 1174,
+    "transferred_pupils": 62696,
+    "remaining_classes": 43097,
+    "remaining_pupils_before": 909821,
+    "average_before": 21.1110054064088,
+    "average_after": 22.56577023922779
+  },
+  "public": {
+    "pupils_total": 934874,
+    "classes_total": 45820,
+    "closed_schools": 953,
+    "transferred_pupils": 47319,
+    "remaining_classes": 41926,
+    "remaining_pupils_before": 887555,
+    "average_before": 21.169560654486475,
+    "average_after": 22.298192052664216
+  }
+}

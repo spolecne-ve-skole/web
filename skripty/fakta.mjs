@@ -60,7 +60,33 @@ function chartSection() {
       </section>`;
 }
 
+function smallSchoolsPage() {
+  const model = JSON.parse(readFileSync(join(WEB, "male-skoly-tridy.json"), "utf8")).all;
+  // Úvod je pevně označený příklad pro celou ČR / všichni / 10 km / 100 %.
+  // Sčítáme přesuny všech pracovišť a ročníků za IZO: společný kapacitní limit.
+  const map = JSON.parse(readFileSync(join(WEB, "mapa-skol-data.json"), "utf8"));
+  const scenario = map.scenarios["under15-all-10-100"];
+  const incoming = new Map();
+  for (const [, target, , pupils] of scenario.flows) {
+    const school = map.sites[target];
+    const entry = incoming.get(school.izo) || { school, pupils: 0 };
+    entry.pupils += pupils;
+    incoming.set(school.izo, entry);
+  }
+  const fullReceivers = [...incoming.values()].filter(({ school, pupils }) =>
+    school.capacity != null && school.enrolled + pupils === school.capacity).length;
+  const values = { ...model, increase: model.average_after - model.average_before,
+    full_receivers: fullReceivers, receiving_schools: incoming.size,
+    unplaced: scenario.stats.unplaced, missing_gps: scenario.stats.missingGpsPupils };
+  return readFileSync(join(WEB, "..", "skripty", "sablony", "male-skoly.html"), "utf8")
+    .replace(/{{(\w+)}}/g, (_, key) => {
+      if (!(key in values)) throw new Error(`Neznámý údaj modelu tříd: ${key}`);
+      return new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: key.startsWith("average") || key === "increase" ? 1 : 0 }).format(values[key]);
+    });
+}
+
 function page(topic, index) {
+  if (topic.id === "male-skoly") return smallSchoolsPage();
   const prev = topics[(index - 1 + topics.length) % topics.length];
   const next = topics[(index + 1) % topics.length];
   const url = `${SITE}/fakta/${topic.id}.html`;

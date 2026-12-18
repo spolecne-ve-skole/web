@@ -39,3 +39,69 @@ python3 skripty/deti.py data/csv data/raw/RSSZ-cela-CR.jsonld > web/deti-data.js
 Se stejnými vstupními soubory vyjdou `web/skoly.js` i `web/deti-data.js` bajt po bajtu stejně. Rejstřík se ale mění denně, takže kapacity speciálních škol se mohou s novější verzí mírně lišit.
 
 Co který list výkazu obsahuje a jak se počítá, popisuje [`metodika/reserse-data-o-skolach.md`](../metodika/reserse-data-o-skolach.md).
+
+## 3. Scénář přesunu málo naplněných škol
+
+```sh
+python3 skripty/male-skoly.py data/csv/v0325t.csv data/raw/RSSZ-cela-CR.jsonld web/male-skoly-souhrn.json
+```
+
+Výstup obsahuje jen celostátní a krajské součty, zdroje, data obou vstupů a popis metodiky. Text článku je ve `web/fakta-data.js`; po novém výpočtu je potřeba jeho čísla aktualizovat a spustit `node skripty/fakta.mjs`. Změňte také verzi dat v `web/fakta.html`.
+
+Jde o hypotetický přesun všech běžných tříd škol pod průměrem 15 žáků, ne o seznam zákonně podlimitních nebo rušených škol. Rejstříková rezerva neznamená skutečně volná a dopravně dostupná místa. Podrobnosti a ověření: [`metodika/presun-malych-skol.md`](../metodika/presun-malych-skol.md).
+
+## 4. Interaktivní mapa a model přesunů
+
+Model používá Python s `numpy`, `scipy` a pro statický obrázek také `matplotlib`. Web zůstává bez knihoven a buildu.
+
+```sh
+python3 -m venv .venv-mapa
+.venv-mapa/bin/pip install numpy scipy matplotlib
+python3 skripty/mapa-geokodovani.py data/csv/v0325t.csv data/raw/ruian-gps.json data/raw/kraje.geojson
+.venv-mapa/bin/python skripty/mapa-skol.py data/csv/v0325t.csv data/raw/RSSZ-cela-CR.jsonld data/raw/ruian-gps.json data/raw/kraje.geojson web/mapa-skol-data.json
+.venv-mapa/bin/python skripty/mapa-obrazek.py web/mapa-skol-data.json web/images/mapa/presuny-skol.png
+node skripty/test-mapy.mjs
+node skripty/test-mapove-site.mjs
+.venv-mapa/bin/python skripty/test-minima.py
+```
+
+`mapa-geokodovani.py` stahuje jen polohy konkrétních veřejných adres škol a zjednodušené hranice krajů z ČÚZK / RÚIAN. Souřadnice ukládá do cache; zaniklé a neznámé kódy nedoplňuje odhadem. Pro stejný výsledek uchovejte stejné vstupy, protože rejstřík i adresní místa se mění. JSON modelu i obrázek jsou verzované výstupy; při nasazení se nepřepočítávají.
+
+Podrobnosti: [`metodika/mapa-skol.md`](../metodika/mapa-skol.md). Při změně mapového CSS, JS nebo JSON zvyšte značku `?v=` v `skripty/sablony/male-skoly.html`, případně v URL dat v `web/mapa-skol.js`, a spusťte `node skripty/fakta.mjs`. Výsledná společná stránka je `web/fakta/male-skoly.html`; staré mapové URL přesměrovává včetně parametrů.
+
+`web/mapa-sit.js` skládá z existujících přesunů přímé okolí společných cílových škol. Neprovádí novou optimalizaci. Zajišťuje zobrazení dalších příchozích i při výběru školy původu; do stránky se načítá před `mapa-skol.js` a při změně je také potřeba zvýšit jeho verzi.
+
+### Průměrná velikost zbývajících tříd
+
+```sh
+python3 skripty/male-skoly-tridy.py data/csv/v0325t.csv web/male-skoly-tridy.json
+node skripty/fakta.mjs
+```
+
+Šablona společné stránky `skripty/sablony/male-skoly.html` se zpracovává generátorem faktů. Výpočet velikosti tříd je samostatný celostátní přepočet všech přesouvaných žáků do zachovaných běžných tříd, bez nových tříd. Nevyužívá místní přiřazení mapy. Při aktualizaci JSON je třeba znovu vygenerovat stránku.
+
+### Přesuny jen 6.–9. ročníku
+
+`skripty/mapa-skol.py` generuje i scénáře `under15Upper`: stejný výběr poskytovatelů pod průměrem 15, pouze druhý stupeň k přesunu, první stupeň na místě. Kompletní přepočet probíhá standardním příkazem výše. Rozšíření archivovaného modelu beze změny původních přiřazení je možné také takto:
+
+```sh
+.venv-mapa/bin/python skripty/mapa-skol.py --extend-upper web/mapa-skol-data.json /tmp/mapa-skol-rozsirena.json
+node skripty/test-mapy.mjs
+```
+
+Nový soubor je před případnou výměnou výstupu třeba zkontrolovat; uvedený test čte výchozí `web/mapa-skol-data.json`. Po výměně výstupu zvyšte verzi dat v `web/mapa-skol.js` a verzi JS v šabloně stránky a spusťte generátor faktů. Výsledky nelze porovnávat jako účinek téže skupiny: varianta druhých stupňů přesouvá jiný počet a věk žáků než varianta celých škol.
+
+### Mapa dopadů na asistenty
+
+```sh
+python3 skripty/mapa-asistenti.py data/csv web/mapa-skol-data.json web/mapa-asistenti-data.json
+python3 skripty/test-mapa-asistenti.py
+node skripty/test-mapy-asistenti.mjs
+node skripty/fakta.mjs
+```
+
+Pohled `scenario=assistants` je nezávislý na přesunech a zahrnuje všechna běžná pracoviště škol pod průměrem 15. Výběr navazuje na přesnou skupinu RED_IZO z mapových dat. Souhrny a jednotlivé záznamy mají samostatné rozlišení: dnešní hodiny AP jsou bez prahu, nová hodnota (děti se 4./5. stupněm) prochází prahem 3, oblastní souhrny se vypočítají z úplných vstupů. Žádné skutečné počty pod prahem se do veřejného JSON nezapisují. Neobnovujte je z interních CSV v HTML nebo klientském kódu. Syntetický test ověřuje, že všechny skutečné počty 0–2 vedou ke stejnému záznamu nové hodnoty.
+
+`mapa-asistenti.js` obsahuje lokální výpočet a detail. Skrytou budoucí hodnotu představuje společné rozmezí 0–48 přímých hodin; pokud není známý výchozí stav, není možné vyčíslit pokles bez ručního doplnění. Údaje z formuláře zůstávají jen v paměti stránky a nepatří do sdíleného URL ani veřejného souhrnu. Export CSV používá zveřejnitelné záznamy; obrázek vybrané školy může obsahovat uživatelem upřesněný odhad s označením vlastních údajů.
+
+Při změně JSON zvýšit jeho verzi v `mapa-skol.js`; při změně JS nebo CSS zvýšit verzi příslušného souboru v `skripty/sablony/male-skoly.html` a stránku znovu vygenerovat. Úvodní stránka odkazuje na tentýž pohled ze souhrnu pod hranicí 15.

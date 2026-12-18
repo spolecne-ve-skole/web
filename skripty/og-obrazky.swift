@@ -6,7 +6,7 @@ struct Page {
 }
 
 let pages = [
-    Page(file: "index", title: "Změny v podpoře ano.\nOmezení podpory ne."),
+    Page(file: "index", title: "Kolik podpory zůstane ve vaší škole?"),
     Page(file: "proc-novela", title: "Proč novela?\nA proč takhle ne."),
     Page(file: "fakta", title: "Fakta a mýty"),
     Page(file: "deti", title: "My, děti."),
@@ -46,7 +46,72 @@ func draw(_ value: String, in rect: NSRect, font: NSFont, color: NSColor, lineHe
     ])
 }
 
-for page in pages {
+func homepagePreview() throws {
+    let size = NSSize(width: 1200, height: 630)
+    let image = NSImage(size: size)
+    image.lockFocus()
+    paper.setFill()
+    NSBezierPath(rect: NSRect(origin: .zero, size: size)).fill()
+
+    // Notebook lines remain quiet behind the headline, including at feed size.
+    rule.withAlphaComponent(0.55).setStroke()
+    for y in stride(from: 76, through: 556, by: 40) {
+        let line = NSBezierPath()
+        line.move(to: NSPoint(x: 0, y: y))
+        line.line(to: NSPoint(x: 1200, y: y))
+        line.lineWidth = 1
+        line.stroke()
+    }
+    red.withAlphaComponent(0.65).setStroke()
+    let margin = NSBezierPath()
+    margin.move(to: NSPoint(x: 36, y: 0))
+    margin.line(to: NSPoint(x: 36, y: 630))
+    margin.lineWidth = 2
+    margin.stroke()
+
+    draw("Společně ve škole", in: NSRect(x: 76, y: 527, width: 610, height: 45), font: NSFont(name: "Georgia-Bold", size: 29)!, color: ink)
+    draw("Kolik podpory\nzůstane ve\nvaší škole?", in: NSRect(x: 72, y: 251, width: 685, height: 240), font: NSFont(name: "Georgia-Bold", size: 69)!, color: ink, lineHeight: 1.08)
+    draw("Kalkulačka dopadů změn\nfinancování asistentů pedagoga", in: NSRect(x: 77, y: 139, width: 660, height: 77), font: NSFont(name: "Avenir-Medium", size: 25)!, color: text, lineHeight: 1.23)
+    draw("spolecneveskole.cz", in: NSRect(x: 77, y: 61, width: 570, height: 36), font: NSFont(name: "Avenir-Heavy", size: 24)!, color: ink)
+
+    // A symbolic search card: no invented school, values or calculated result.
+    let cardRect = NSRect(x: 775, y: 109, width: 354, height: 383)
+    let card = NSBezierPath(roundedRect: cardRect, xRadius: 16, yRadius: 16)
+    surface.setFill()
+    card.fill()
+    rule.setStroke()
+    card.lineWidth = 2
+    card.stroke()
+    draw("VAŠE ŠKOLA", in: NSRect(x: 803, y: 425, width: 300, height: 30), font: NSFont(name: "Avenir-Heavy", size: 19)!, color: muted)
+    draw("?", in: NSRect(x: 805, y: 266, width: 210, height: 154), font: NSFont(name: "Georgia-Bold", size: 132)!, color: ink)
+    draw("Kolik podpory jí zůstane?", in: NSRect(x: 804, y: 266, width: 303, height: 35), font: NSFont(name: "Avenir-Medium", size: 19)!, color: muted)
+    let search = NSBezierPath(roundedRect: NSRect(x: 802, y: 203, width: 300, height: 48), xRadius: 7, yRadius: 7)
+    paper.setFill()
+    search.fill()
+    rule.setStroke()
+    search.lineWidth = 1
+    search.stroke()
+    draw("Obec nebo název školy", in: NSRect(x: 817, y: 211, width: 276, height: 29), font: NSFont(name: "Avenir-Medium", size: 19)!, color: muted)
+    let button = NSBezierPath(roundedRect: NSRect(x: 802, y: 137, width: 300, height: 50), xRadius: 7, yRadius: 7)
+    ink.setFill()
+    button.fill()
+    draw("Spočítat dopad  →", in: NSRect(x: 823, y: 146, width: 273, height: 32), font: NSFont(name: "Avenir-Heavy", size: 24)!, color: .white)
+
+    image.unlockFocus()
+    guard let tiff = image.tiffRepresentation,
+          let bitmap = NSBitmapImageRep(data: tiff),
+          let jpeg = bitmap.representation(using: .jpeg, properties: [.compressionFactor: 0.92]) else {
+        throw NSError(domain: "OGPreview", code: 1)
+    }
+    try jpeg.write(to: URL(fileURLWithPath: outputDir + "/index-kalkulacka-v2.jpg"))
+}
+
+let selectedPages = CommandLine.arguments.contains("--only-index") ? pages.filter { $0.file == "index" } : pages
+for page in selectedPages {
+    if page.file == "index" {
+        try homepagePreview()
+        continue
+    }
     let size = NSSize(width: 1200, height: 630)
     let image = NSImage(size: size)
     image.lockFocus()
@@ -109,4 +174,4 @@ for page in pages {
     try jpeg.write(to: URL(fileURLWithPath: outputDir + "/" + page.file + ".jpg"))
 }
 
-print("Vytvořeno \(pages.count) náhledových obrázků v web/images/sdileni.")
+print("Vytvořeno \(selectedPages.count) náhledových obrázků v web/images/sdileni.")

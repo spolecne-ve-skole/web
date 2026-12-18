@@ -135,7 +135,7 @@
     const ids = ["c1", "p1", "c25", "p25", "c69", "p69", "s3", "s45", "sd45", "hn", "jaz", "now", "c1big"];
     const inp = Object.fromEntries(ids.map((id) => [id, $("#" + id)]));
     // nowMode: type (medián typu), data (R43), reference (jiná typická škola), unknown, user
-    const state = { c1big: null, source: null, estimate: "", typeNow: null, schoolNow: null, nowMode: "type", typeAdjusted: false, assumedCounts: new Set() };
+    const state = { c1big: null, source: null, estimate: "", typeNow: null, schoolNow: null, nowMode: "type", typeAdjusted: false, assumedCounts: new Set(), touched: new Set(), clubHidden: false, nowIncludesClub: false, hasClub: false };
     const read = () => {
       const i = Object.fromEntries(ids.map((id) => [id, Math.max(0, parseFloat(inp[id].value) || 0)]));
       for (const id of ["s3", "s45"]) if (inp[id].value === "") i[id] = null;
@@ -185,7 +185,7 @@
       state.typeNow = t.ap_now_med_h;
       state.nowMode = "type";
       state.typeAdjusted = false;
-      state.assumedCounts.clear();
+      state.assumedCounts.clear(); state.touched.clear(); state.clubHidden = false; state.nowIncludesClub = false; state.hasClub = false;
       set({ c1: t.c1, p1: t.p1, c25: t.c25, p25: t.p25, c69: t.c69, p69: t.p69,
             s3: t.po3, s45: Math.round(t.po45), sd45: 0, hn: 0, jaz: 0, now: state.typeNow });
       state.c1big = t.c1 && t.p1 / t.c1 >= 15 ? t.c1 : 0;
@@ -252,11 +252,19 @@
 
     function pickSchool(k) {
       const s = SKOLY[k];
-      const [s3, s45, nowH] = [s[10], s[11], s[12]];        // null = pod prahem 5 dětí, nezveřejňujeme
+      const [s3, s45, clubPupils, clubH] = [s[10], s[11], s[15], s[16] || 0];
+      // null = pod prahem (jen počet dětí se 4./5. stupněm, MIN_S45 ve skripty/skoly_js.py), nezveřejňujeme
+      const nowH = s[12] === null ? null : s[12] + clubH;     // dnes: AP školy + samostatně vykázaná AP v družině
       state.schoolNow = nowH;
+      state.touched.clear();
       state.assumedCounts = new Set([...(s3 === null ? ["s3"] : []), ...(s45 === null ? ["s45"] : [])]);
       state.nowMode = nowH === null ? "unknown" : "data";
-      set({ c1: s[3], p1: s[4], c25: s[5], p25: s[6], c69: s[7], p69: s[8], s3: s3 ?? 0, s45: s45 ?? 0, sd45: 0, hn: 0, jaz: 0, now: nowH });
+      set({ c1: s[3], p1: s[4], c25: s[5], p25: s[6], c69: s[7], p69: s[8], s3: s3 ?? 0, s45: s45 ?? 0, sd45: clubPupils ?? 0, hn: 0, jaz: 0, now: nowH });
+      // Družinu máme z výkazu Z 2-01: je to údaj školy (nebo skrytý pod prahem, pak počítáme rozmezí), ne chybějící vstup.
+      state.touched.add("sd45");
+      state.clubHidden = clubPupils === null;
+      state.nowIncludesClub = true;
+      state.hasClub = clubPupils !== 0 || clubH > 0;
       state.c1big = s[9];
       inp.c1big.value = state.c1big;
       state.source = { kind: "school", name: schoolLabel(s) };
@@ -314,6 +322,9 @@
           state.estimate = "";
         }
       }
+      if (["hn", "jaz", "sd45"].includes(id)) state.touched.add(id);
+      if (id === "sd45") state.clubHidden = false;
+      if (id === "now") state.nowIncludesClub = false;
       if (id === "now") state.nowMode = inp.now.value === "" ? "unknown" : "user";
       render();
     });
@@ -348,12 +359,16 @@
     }
 
     function nowSource() {
-      if (inp.now.value === "") return "Údaj chybí — můžete ho doplnit.";
+      if (inp.now.value === "") return state.source?.kind === "school" && state.schoolNow === null
+        ? "Hodiny této školy neuvádíme: málo dětí s asistentem (ochrana osobních údajů)."
+        : "Údaj chybí — můžete ho doplnit.";
+      if (state.nowMode === "reference" && state.source?.kind === "school" && state.schoolNow === null)
+        return `Typická ${state.referenceType.toLowerCase()} (2025). Hodiny této školy neuvádíme: málo dětí s asistentem (ochrana osobních údajů).`;
       if (state.nowMode === "reference") return `Typická ${state.referenceType.toLowerCase()} (2025), nikoli údaj této školy`;
       if (state.nowMode === "type") return state.typeAdjusted
         ? "Hodiny typové školy; vámi upravené počty dětí je nemění"
         : "Typická škola této skupiny (2025)";
-      if (state.nowMode === "data") return "Podle požadovaného financování školy (2025)";
+      if (state.nowMode === "data") return state.nowIncludesClub && state.hasClub ? "Podle požadovaného financování školy a její družiny (2025)" : "Podle požadovaného financování školy (2025)";
       return "Vámi zadaný počet hodin";
     }
 
@@ -377,24 +392,39 @@
       }
     }
 
+    const S45_HIDDEN_MAX = 2;   // MIN_S45 = 3 ve skripty/skoly_js.py: pod 3 dětmi se počet neuvádí (0 až 2)
     function render() {
       const i = read(), r = phamax(i);
       const classes = i.c1 + i.c25 + i.c69;
       summary(i, r);
       const complete = r.total !== null;
       const assumedLabels = [...state.assumedCounts].map(id => id === "s3" ? "3. stupněm" : "4. a 5. stupněm");
+      // Skrytý počet dětí se 4./5. stupněm (pod prahem MIN_S45 ve skripty/skoly_js.py) je 0 až S45_HIDDEN_MAX: výsledek je rozmezí.
+      const s45Hidden = state.assumedCounts.has("s45");
+      const rHigh = complete && (s45Hidden || state.clubHidden) && !state.assumedCounts.has("s3")
+        ? phamax({ ...i, s45: s45Hidden ? S45_HIDDEN_MAX : i.s45, sd45: state.clubHidden ? S45_HIDDEN_MAX : i.sd45 }) : null;
+      const rangeMode = !!rHigh && rHigh.total !== null && rHigh.total > r.total;
       const assumptionAffectsResult = state.assumedCounts.has("s45") || state.assumedCounts.has("s3") && !r.zeroed;
       $("#estimate-note").textContent = complete && assumedLabels.length
-        ? `${assumedLabels.length > 1 ? "Počty v obou skupinách jsou skryté" : `Počet dětí se ${assumedLabels[0]} je skrytý`} kvůli ochraně dětí. Pro orientační výpočet používáme 0. Pro ředitele: znáte-li skutečné počty, upravte je výše.`
+        ? (rangeMode
+          ? `Počet dětí se 4. a 5. stupněm ${s45Hidden && state.clubHidden ? "ve škole i v družině je skrytý" : s45Hidden ? "je skrytý" : "v družině je skrytý"} kvůli ochraně dětí (0 až ${S45_HIDDEN_MAX} děti), proto uvádíme rozmezí. Pro ředitele: znáte-li skutečný počet, zadejte ho výše.`
+          : `${assumedLabels.length > 1 ? "Počty v obou skupinách jsou skryté" : `Počet dětí se ${assumedLabels[0]} je skrytý`} kvůli ochraně dětí. Pro orientační výpočet používáme 0. Pro ředitele: znáte-li skutečné počty, upravte je výše.`)
         : complete ? state.estimate : "";
-      $("#model-source").textContent = assumptionAffectsResult ? "Odhad: u skrytých počtů předpokládáme 0" : "Orientační výpočet";
+      // hmotná nouze, čeština a družina začínají na nule: výsledek je bez nich a to musí být vidět hned u čísla
+      // Chybějící části = pole, která uživatel nechal na výchozí nule; vědomě zadaná nula (nebo číslo) je údaj.
+      const missingList = [["hn", "hmotné nouze"], ["jaz", "češtiny"], ["sd45", "družiny"]]
+        .filter(([id]) => !state.touched.has(id) && (!r.zeroed || id === "sd45")).map(([, label]) => label);   // pod 15 se hmotná nouze a čeština nulují
+      const defaultsOnly = missingList.length > 0;
+      const missingParts = missingList.length > 1 ? `${missingList.slice(0, -1).join(", ")} a ${missingList[missingList.length - 1]}` : missingList[0];
+      $("#model-source").textContent = (rangeMode ? "Rozmezí podle skrytého počtu dětí se 4./5. stupněm" : assumptionAffectsResult ? "Odhad: u skrytých počtů předpokládáme 0" : "Orientační výpočet")
+        + (defaultsOnly ? (assumptionAffectsResult ? `; bez ${missingParts}` : ` bez ${missingParts}`) : "");
       $("#s3-word").textContent = plural(i.s3, "dítě", "děti", "dětí");
       $("#s45-word").textContent = plural(i.s45, "dítě", "děti", "dětí");
 
       // políčka k doplnění rostou s číslem
       for (const b of document.querySelectorAll("#calc .blank")) b.style.width = `${Math.max(1.6, (b.value || b.placeholder).length + 0.7)}ch`;
       // podle novely
-      $("#out-hours").textContent = complete ? fmt(r.total, 0) : "—";
+      $("#out-hours").textContent = complete ? (rangeMode ? `${fmt(r.total, 0)}–${fmt(rHigh.total, 0)}` : fmt(r.total, 0)) : "—";
       const guidance = $("#out-incomplete");
       guidance.hidden = complete;
       guidance.replaceChildren();
@@ -419,27 +449,30 @@
       $("#new-big").classList.toggle("is-zero", r.total === 0 && classes > 0);
       // dnes
       $("#now-src").textContent = nowSource();
+      inp.now.placeholder = state.source?.kind === "school" && state.schoolNow === null ? "—" : "?";
       const known = inp.now.value !== "";
       const canReference = !!(state.source?.group && TYPY[state.source.group]);
       $("#use-type-baseline").hidden = known || !canReference;
 
       const scope = classes ? `za celou školu (${classes} ${plural(classes, "třída", "třídy", "tříd")})` : "";
-      $("#scope-now").textContent = scope;
-      $("#scope-new").textContent = scope + (i.sd45 > 0 ? " a družinu" : "");
+      const withClub = state.nowIncludesClub && state.hasClub;
+      $("#scope-now").textContent = scope + (withClub ? " a družinu" : "");
+      $("#scope-new").textContent = scope + (i.sd45 > 0 || withClub ? " a družinu" : "");
       $("#grid-new").textContent = complete && r.sdHours > 0 ? `Z toho ${fmt(r.sdHours, 0)} hodin pro družinu.` : "";
-      $("#grid-now").textContent = known ? "" : state.source?.kind === "school" && state.schoolNow === null
-        ? `Při malém počtu podpůrných opatření hodiny nezveřejňujeme. Doplňte údaj od školy${canReference ? ", nebo použijte srovnání níže" : ""}.`
+      $("#grid-now").textContent = known ? (state.nowMode === "reference" && state.source?.kind === "school" && state.schoolNow === null
+          ? "Pokud znáte hodiny asistentů vaší školy, přepište je výše." : "") : state.source?.kind === "school" && state.schoolNow === null
+        ? `Doplňte hodiny asistentů pedagoga od školy${canReference ? ". Srovnání s typickou školou níže počty dětí ve vaší škole nezohledňuje" : ""}.`
         : "Zadejte hodiny přímé práce asistentů za týden.";
 
       // rozdíl
       const diffEl = $("#out-diff");
-      diffEl.hidden = !(known && complete && classes);
+      diffEl.hidden = !(known && complete && classes) || rangeMode;
       if (!diffEl.hidden) {
-        const d = r.total - r.sdHours - i.now;
+        const d = r.total - (state.nowIncludesClub ? 0 : r.sdHours) - i.now;
         diffEl.classList.toggle("is-loss", d < 0);
         const comparison = state.nowMode === "reference" ? "Oproti typické škole" : "Oproti výchozím hodinám";
-        const estimateWord = assumptionAffectsResult ? "odhadem " : "";
-        const scopeNote = r.sdHours > 0 ? " (bez družiny)" : "";
+        const estimateWord = assumptionAffectsResult || defaultsOnly && !r.zeroed ? "odhadem " : "";
+        const scopeNote = r.sdHours > 0 && !state.nowIncludesClub ? " (bez družiny)" : "";
         diffEl.textContent = Math.round(d) === 0 ? `${comparison} vychází ${estimateWord}přibližně stejně hodin týdně${scopeNote}.`
           : d < 0 ? `${comparison} vychází ${estimateWord}o ${hoursAcc(Math.round(-d))} týdně méně${scopeNote}${i.now ? ` (−${fmt((-d / i.now) * 100, 0)} %)` : ""}.`
           : `${comparison} vychází ${estimateWord}o ${hoursAcc(Math.round(d))} týdně více${scopeNote}.`;
@@ -449,7 +482,7 @@
       $("#out-class").hidden = !classes;
 
       // rozpis pro ředitele
-      $("#out-fte").textContent = complete ? fmt(r.total / PPC, 2) : "—";
+      $("#out-fte").textContent = complete ? (rangeMode ? `${fmt(r.total / PPC, 2)}–${fmt(rHigh.total / PPC, 2)}` : fmt(r.total / PPC, 2)) : "—";
       $("#out-avg").textContent = r.avgAll ? `Průměr celé školy: ${avgPupils(r.avgAll)} na třídu.` : "";
       const rowsEl = $("#out-rows"), table = rowsEl.closest("table");
       rowsEl.innerHTML = "";

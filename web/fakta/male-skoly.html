@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<!-- Vygenerováno skriptem skripty/fakta.mjs ze šablony skripty/sablony/male-skoly.html. Ručně neupravujte. -->
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Do spuštění webu: vyhledávače stránku neindexují. Před zveřejněním odstranit. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Budoucnost malých škol – Společně ve škole</title>
+  <meta name="description" content="Demografické změny, význam místních škol a model možných přesunů dětí. Data o okolních kapacitách jako podklad pro rozhodování obcí.">
+  <link rel="canonical" href="https://spolecneveskole.cz/fakta/male-skoly.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Společně ve škole">
+  <meta property="og:title" content="Budoucnost malých škol">
+  <meta property="og:description" content="Demografické změny, význam místních škol a model možných přesunů dětí. Data o okolních kapacitách jako podklad pro rozhodování obcí.">
+  <meta property="og:url" content="https://spolecneveskole.cz/fakta/male-skoly.html">
+  <meta property="og:image" content="https://spolecneveskole.cz/images/mapa/presuny-skol.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mapa škol a model možných přesunů dětí.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css?v=20261216revize14">
+  <link rel="stylesheet" href="../mapa-skol.css?v=20261218g">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přejít na obsah</a>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="../index.html">Společně ve škole</a>
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav">
+          <li><a href="../proc-novela.html">Novela</a></li>
+          <li><a href="../fakta.html" aria-current="page">Fakta</a></li>
+          <li><a href="../deti.html">Děti</a></li>
+          <li><a href="../pribehy.html">Příběhy</a></li>
+          <li><a class="nav__cta" href="../petice.html">Petice</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <section class="hero map-hero" aria-labelledby="map-page-title">
+      <div class="wrap">
+        <p class="map-back"><a href="../fakta.html">‹ Všechna fakta</a></p>
+        <h1 id="map-page-title">Budoucnost malých škol</h1>
+        <p class="lede">Pokles počtu dětí bude v části obcí vyžadovat změny školské sítě. Slučování může pomoci s náklady i zajištěním výuky. Místní škola ale zároveň spoluvytváří život obce. Rozhodnutí potřebuje obě hlediska.</p>
+
+      </div>
+    </section>
+    <section class="section section--tint map-section" aria-label="Mapa a výsledky modelu">
+    <div class="wrap map-page">
+      <h2 id="map-section-title">Kam by děti mohly přejít?</h2>
+      <p class="intro map-intro" id="map-section-intro">Hypotetický scénář, ne plán rušení škol. Vzdálenosti jsou vzdušné, mezi školami.</p>
+      <section class="map-setup" aria-label="Vyhledávání a nastavení modelu">
+      <div class="map-primary-tools">
+      <div class="map-search"><label for="school-search">Najít školu nebo obec<input id="school-search" type="search" placeholder="Například Dobšice, Šatov, Jihlava…" autocomplete="off" aria-controls="search-results"></label><ul id="search-results" hidden></ul></div>
+        <details class="map-actions" id="map-actions">
+          <summary><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Sdílet a stáhnout</summary>
+          <div class="map-exports">
+            <button type="button" id="copy-link">Kopírovat odkaz na výběr</button>
+            <button type="button" id="export-png">Obrázek PNG</button>
+            <button type="button" id="export-svg">Vektorové SVG</button>
+            <button type="button" id="export-csv">Tabulka přesunů CSV</button>
+            <button type="button" id="print-map">Vytisknout / uložit PDF</button>
+            <a href="../images/mapa/presuny-skol.png" download>Celostátní přehled</a>
+            <p>Export obsahuje nastavení a označení modelu.</p>
+          </div>
+        </details>
+      </div>
+      <div id="map-error" class="map-error" hidden></div>
+      <form class="map-controls" id="map-controls" aria-label="Nastavení modelu">
+        <label>Který scénář porovnat?
+          <select id="scenario"><option value="assistants">Novela – asistenti pod 15</option><option value="under15" selected>Průměr pod 15 žáků</option><option value="under15Upper">Pod 15 – jen 2. stupně</option><option value="underLegal">Pod početním minimem vyhlášky</option></select>
+        </label>
+        <label>Zřizovatelé<select id="scope"><option value="public">Veřejné školy</option><option value="all" selected>Všichni zřizovatelé</option></select></label>
+        <label>Výsledky pro kraj<select id="region"><option value="CZ">Celá ČR</option></select></label>
+        <label>Hledat místo do<select id="radius"><option value="5">5 km vzdušně</option><option value="10" selected>10 km vzdušně</option><option value="20">20 km vzdušně</option></select></label>
+      </form>
+      <p class="map-state" id="scenario-explanation" aria-live="polite"></p>
+      </section>
+      <p class="map-state" id="model-state" aria-live="polite">Načítáme mapu a vypočtené scénáře…</p>
+      <p class="map-selection-note" id="map-selection-note" role="status" hidden></p>
+      <div class="map-workspace">
+        <div class="map-sheet">
+          <div class="map-stage">
+          <div class="map-toolbar" aria-label="Ovládání mapy">
+            <button type="button" id="zoom-in" aria-label="Přiblížit mapu">+</button><button type="button" id="zoom-out" aria-label="Oddálit mapu">−</button><button type="button" id="zoom-reset">Celý výběr</button><label class="map-basemap-toggle"><input id="basemap" type="checkbox" checked> Silnice a obce</label><label class="map-basemap-toggle"><input id="map-motion" type="checkbox" checked> Pohyb šipek</label>
+          </div>
+          <svg class="map-canvas" id="school-map" data-tile-url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" viewBox="0 0 1000 650" role="img" aria-labelledby="map-title map-desc">
+            <title id="map-title">Síť základních škol a modelované přesuny</title><desc id="map-desc">Červené body jsou pracoviště zavíraných škol ve zvoleném modelu. Pro vyhledání školy klávesnicí použijte vyhledávání nebo tabulku pod mapou.</desc>
+          </svg>
+          <span id="basemap-status" class="map-basemap-status" role="status" hidden></span>
+          <span id="basemap-credit" class="map-basemap-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
+          </div>
+          <div class="map-legend" id="map-legend"><span><i class="map-dot map-dot--red"></i>Vybrané k přesunu</span><span><i class="map-dot map-dot--peer"></i>Další děti do stejné školy</span><span><i class="map-dot"></i>Ostatní běžné ZŠ</span><span><i class="map-dot map-dot--green"></i>Přijímající školy</span><span><i class="map-dot map-dot--gray"></i>Speciální ZŠ</span></div>
+          <p class="map-attribution" id="map-attribution">Žáci: MŠMT, 30. 9. 2025. Kapacity: rejstřík, 17. 12. 2026. Polohy a hranice: ČÚZK / RÚIAN. Podklad: OpenStreetMap. Červené spojnice jsou vzdušné, ne silniční trasy.</p>
+        </div>
+        <aside class="map-detail" id="school-detail" aria-live="polite"><h2>Vyberte školu</h2><p>Najděte ji podle názvu nebo klepněte na bod v mapě. Zobrazí se podrobnosti pro zvolený scénář.</p></aside>
+      </div>
+      <div class="map-stats" id="map-stats" aria-live="polite" aria-label="Výsledky zvoleného modelu"></div>
+      <p class="map-state" id="capacity-result" aria-live="polite"></p>
+      <p class="map-feedback">Učíte nebo vedete školu? <a href="mailto:info@spolecneveskole.cz?subject=Zp%C4%9Btn%C3%A1%20vazba%20k%20modelu%20mal%C3%BDch%20%C5%A1kol">Napište nám</a>, kde model neodpovídá situaci ve vaší škole.</p>
+    </div>
+    </section>
+    <section class="section map-distance-section">
+    <div class="wrap">
+      <section class="map-chart" aria-labelledby="distance-title"><h2 id="distance-title">Jak daleko by děti dojížděly?</h2><p id="distance-note"></p><div class="map-bars" id="distance-bars"></div><details class="map-distance-details"><summary>Podrobnosti výpočtu</summary><p id="distance-extra"></p></details></section>
+      <div class="school-background">
+        <div class="school-context">
+          <section aria-labelledby="school-context-change">
+            <h2 id="school-context-change">Proč se síť škol bude měnit</h2>
+            <p>V roce 2025 se v Česku narodilo 77,6 tisíce dětí, o 31 % méně než v roce 2021. Slabší ročníky postupně přijdou i do základních škol; situaci jednotlivých obcí ovlivňuje také stěhování rodin. <a href="https://csu.gov.cz/produkty/pocet-narozenych-byl-loni-nejnizsi-za-poslednich-240-let">ČSÚ</a></p>
+            <p>Společná správa může školám umožnit sdílet administrativu a odborníky. Výuka přitom může zůstat v původních budovách. U druhých stupňů je podstatné také zajištění odborných učitelů. <a href="https://edu.gov.cz/infoservis-prosinec-2026/">MŠMT</a>, <a href="https://www.csicr.cz/cz/Dokumenty/Publikace-a-ostatni-vystupy/Sekundarni-analyza-Vztah-velikosti-skoly-a-kvality">ČŠI</a></p>
+          </section>
+          <section aria-labelledby="school-context-community">
+            <h2 id="school-context-community">Co místní škola přináší</h2>
+            <p>Zvlášť na prvním stupni může blízká škola nabídnout menší kolektiv a prostor pro osobní přístup. Školní akce, kroužky či sportoviště propojují rodiny a další obyvatele. Škola tak může být jedním z pilířů místní komunity. <a href="https://www.eduin.cz/clanky/venkovska-skola-byva-vnimana-jako-horsi-nez-mestska-ale-to-je-prezity-stereotyp-rika-socialni-geografka/">Výzkumnice Silvie R. Kučerová</a></p>
+            <p>Při rozhodování potřebujeme vedle provozních nákladů zohlednit dostupnost pro rodiny, společenský život a dlouhodobý rozvoj obce. Dopad uzavření školy na život obce závisí na místních podmínkách. <a href="https://esreview.soc.cas.cz/pdfs/csr/2015/04/02.pdf">Výzkum venkovských škol</a></p>
+          </section>
+        </div>
+        <details class="school-evidence school-debate-details">
+          <summary>Výroky a konkrétní příklady z debaty</summary>
+        <div class="school-debate" aria-label="Výroky a stanoviska k budoucnosti škol">
+          <figure>
+            <blockquote><p>„vedení města navrhuje ukončit základní vzdělávání v hlavním areálu Vojanova […]“</p></blockquote>
+            <figcaption><strong>Martin Pošta a Narcis Tomášek</strong>, primátor a náměstek Děčína, v dopise rodičům<br><a href="https://www.mmdecin.cz/images/Dopis_rodicum_Vojanovka.pdf">Původní návrh vedení města, prosinec 2026 (PDF)</a></figcaption>
+            <p class="school-debate__update">Děti mají přejít do jiných škol. <a href="https://www.metro.cz/kraje/ustecky-kraj/decin-ma-pristi-rok-hospodarit-s-prebytkem-4-2-milionu-korun-opozice-ale-rozpocet-kritizovala-kvuli.A261217_200032_metro-usti-zpravy_air">Aktualizace 17. 12. 2026:</a> město plánovaný konec výuky posunulo na září 2028; o ukončení výuky se má rozhodovat samostatně.</p>
+          </figure>
+          <figure>
+            <blockquote><p>„Podle mě by byla dobrá reforma, aby malé školy, které mají špatné výsledky, zanikly a aby školy na vesnicích měly jen první stupeň.“</p></blockquote>
+            <figcaption><strong>Daniel Prokop</strong>, sociolog, o zániku škol se špatnými výsledky a soustředění druhých stupňů do větších škol<br><a href="https://budejovice.rozhlas.cz/ceske-skolstvi-je-zrale-na-reformu-mysli-si-sociolog-navrhuje-zrusit-male-skoly-9235009">Český rozhlas, <time datetime="2024-05-15">15. 5. 2024</time></a></figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Záměrem ministerstva není rušení míst výuky, ale jejich zachování […]“</p></blockquote>
+            <figcaption><strong>MŠMT</strong>, aktuální stanovisko ke společné správě škol<br><a href="https://edu.gov.cz/infoservis-prosinec-2026/">Infoservis, prosinec 2026</a></figcaption>
+          </figure>
+        </div>
+        </details>
+        <p class="map-motivation">Mapa výše zkoumá <strong>hypotetický přesun dětí ze škol s průměrem pod 15 žáků na třídu</strong>: kolika dětí by se dotkl, kam by mohly přejít a jaké jsou okolní kapacity. Neměří kvalitu výuky ani celkovou úsporu a náklady pro rodiny a obce. Slouží jako podklad pro místní rozhodování.</p>
+        <section class="class-model" aria-labelledby="class-model-title">
+          <div>
+            <h2 id="class-model-title">Co kdyby zavřely školy s průměrem pod 15 žáků na třídu?</h2>
+            <p><strong>1 174 škol a 62 696 dětí k přesunu.</strong> Celostátní průměr neukáže, zda je místo právě tam, kde ho děti potřebují. V tomto scénáři model zaplní část okolních škol až na povolené maximum a pro některé děti místo nenajde.</p>
+            <p class="class-model__note">Příklad: celá ČR, všichni zřizovatelé, hledání místa do 10 km vzdušně. Nastavení mapy můžete změnit.</p>
+          </div>
+          <div class="class-model__comparison class-model__capacity" aria-label="Místní kapacity v modelu do 10 kilometrů">
+            <div><strong>564</strong><span>z 1 281 přijímajících škol<br>na povolené kapacitě</span></div>
+            <div><strong>1 094</strong><span>dětí bez nalezeného místa<br>do 10 km vzdušně</span></div>
+          </div>
+          <div class="class-model__source">
+            <p>Povolená kapacita je rejstříkové maximum žáků školy. Ani místo pod tímto limitem nezaručuje volnou učebnu nebo učitele. <a href="#metodika">Zdroje a metodika modelu</a>.</p>
+            <details class="class-model__average"><summary>A co průměrná velikost tříd?</summary>
+              <p>Při přesunu všech dětí a bez otevření nových tříd by průměr ve zbývajících školách vzrostl z 21,1 na 22,6 žáka na třídu. Tento přepočet neověřuje místní kapacity, vzdálenosti ani ročníky. Sám o sobě proto neříká, zda je přesun proveditelný.</p>
+              <p><a href="../male-skoly-tridy.json">Výpočet celostátního průměru</a>. Počty naplněných škol sčítáme za celou ZŠ (IZO), včetně všech jejích pracovišť. Mezi 1 094 neumístěnými je i 196 dětí, u jejichž školy neznáme polohu.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+    </section>
+    <section class="section section--tint map-resources">
+    <div class="wrap">
+      <details class="map-notes"><summary>Tabulka škol místo mapy</summary><p id="table-note">Tabulka ukazuje pracoviště vybraná k přesunu v aktuálním kraji. Pracoviště se společným IZO sdílejí kapacitu.</p><div class="map-data-table" id="school-table"></div></details>
+      <section class="map-notes" id="metodika">
+        <details class="map-method" id="method-details"><summary>Metodika, omezení a zdroje</summary><div class="map-method__content">
+        <h2>Co je zákonná podlimitnost?</h2>
+        <p>Škola nedosahuje nejnižšího počtu žáků podle § 4 vyhlášky č. 48/2005 Sb. Průměr pod 15 a podlimitnost se překrývají jen zčásti. <strong>Výjimka zřizovatele umožňuje škole fungovat dál</strong>, pokud uhradí zvýšené výdaje podle § 23 odst. 4 školského zákona. Z mapy nevíme, která škola výjimku má.</p>
+        <table><thead><tr><th>Uspořádání běžné ZŠ</th><th>Nejnižší počet / průměr</th></tr></thead><tbody><tr><td>Jen 1. stupeň, jedna třída</td><td>10 žáků</td></tr><tr><td>Jen 1. stupeň, dvě třídy</td><td>12 na třídu</td></tr><tr><td>Jen 1. stupeň, tři třídy</td><td>14 na třídu</td></tr><tr><td>Jen 1. stupeň, čtyři a více tříd</td><td>15 na třídu</td></tr><tr><td>1. i 2. stupeň, nejvýše dvě třídy v každém ročníku</td><td>15 na třídu</td></tr><tr><td>Ostatní školy s 1. i 2. stupněm</td><td>17 na třídu</td></tr></tbody></table>
+        <p>Školy s vyučovacím jazykem národnostní menšiny mají nižší minima (8 nebo 10); model je zohledňuje. Speciální třídy se do průměru nepočítají. Školy pouze s 2. stupněm model jako podlimitní neklasifikuje.</p>
+        <h2>Dopad novely na asistenty</h2>
+        <p>Samostatný pohled zahrnuje všechna ředitelství běžných škol pod celkovým průměrem 15 žáků na třídu, včetně malotřídek. Děti nepřesouvá. Školní podporu porovnává v přímých hodinách týdně: požadované financování z R 43 k září 2025 přepočtené na 36 přímých hodin na úvazek a návrh podle RIA, který pod hranicí 15 ponechává 24 přímých hodin za žáka se 4./5. stupněm. Samostatnou složku družiny nezahrnuje. Hodiny nejsou počet pracovníků ani úvazků; návrh používá 32 přímých hodin na úvazek.</p>
+        <p>Hodnoty platí za celou školu (RED_IZO), včetně všech jejích pracovišť. Na mapě může být více bodů téže školy; v souhrnech je započtena jednou. Zdroj: <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkaz M 3 včetně R 43</a>, <a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">návrh a RIA k tisku 354</a>. <a href="../mapa-asistenti-data.json">Bezpečně publikovatelná data a metodika pohledu</a>.</p>
+        <p>Původní hodiny asistentů ukazujeme tak, jak je zveřejňuje MŠMT, bez prahu. Nová hodnota se zveřejňuje jen při aspoň třech žácích se 4./5. stupněm. Pod prahem nezveřejňujeme ani skutečnou nulu. U skryté nové hodnoty ukazujeme stejné obecné rozmezí 0–48 hodin (0–2 × 24), které nepoužívá skutečný chráněný počet. Z původních hodin lze odvodit rozmezí změny. Ručně doplněné hodnoty se zpracují jen v paměti prohlížeče a neodesílají se, neukládají ani nevkládají do URL. Souhrny oblastí vznikají samostatně z celých dat.</p>
+        <h2>Jak model přesunů počítá</h2>
+        <p>Scénář „Pod 15 – jen 2. stupně“ vybírá stejné poskytovatele pod průměrem 15, ale přesouvá jen jejich běžné žáky 6.–9. ročníku. První stupně a speciální třídy zůstávají. Škola bez druhého stupně nepřesouvá nikoho. Příjemci jsou školy mimo přesouvané druhé stupně, které daný ročník už vyučují. Jde o výběr podle dnešní velikosti školy, nikoli všech venkovských druhých stupňů.</p>
+        <ol><li>Vybere veřejné školy nebo všechny zřizovatele a uzavře jejich běžné třídy ve zvoleném scénáři. Pod 15 se hodnotí celé RED_IZO jako v kalkulačce; minimum vyhlášky jednotlivá škola IZO. Mapa zobrazuje jejich pracoviště.</li><li>Pro každé pracoviště a ročník hledá ostatní školy, které už daný ročník vyučují. Speciální školy nepovažuje za univerzální náhradu běžné ZŠ. Ve veřejném scénáři přijímají jen veřejné školy.</li><li>Rejstříková rezerva je kladný rozdíl kapacity IZO a všech jeho vykázaných žáků. Každé místo lze obsadit jen jednou, i při více pracovištích. Model předpokládá využití celého rozdílu mezi rejstříkovým maximem a počtem žáků.</li><li>Optimalizace nejprve maximalizuje počet umístěných dětí v nastaveném okruhu a pak minimalizuje součet jejich vzdušných vzdáleností. Děti jedné školy může rozdělit mezi více příjemců. Nepředpokládá zachování třídních kolektivů.</li></ol>
+        <details><summary>Co tento model ještě neví</summary><ul><li>Bydliště dětí, dnešní dojíždění, nové časy odchodů ani autobusové spoje. Počet přesouvaných žáků není počet nově dojíždějících dětí. Silniční cesta může být výrazně delší než přímá spojnice.</li><li>Skutečnou volnou kapacitu ročníků, učitele, družinu ani individuální podporu. Výsledek je optimistický model při daných předpokladech; nalezené místo není příslib přijetí.</li><li>Žáci jsou ze září 2025, kapacity z prosince 2026. Nejde o aktuální obsazenost a nové školy po září 2025 chybějí. Při chybějící poloze nebo kapacitě se údaj nevymýšlí.</li><li>Rozhodnutí o výjimkách ani další právní okolnosti konkrétní školy. Červená barva neznamená porušení zákona nebo doporučení školu zavřít.</li></ul></details>
+        <p id="coverage-note"></p>
+        <p>Zdroje: <a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkazy M 3</a>; <a href="https://lkod-ftp.msmt.gov.cz/00022985/88a7c12b-6084-4e47-8b50-46097c6e683f/RSSZ-cela-CR.jsonld">rejstřík škol</a>; <a href="https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/MapServer">ČÚZK / RÚIAN</a>; <a href="https://www.zakonyprolidi.cz/cs/2005-48#p4">vyhláška § 4</a>; <a href="https://www.zakonyprolidi.cz/cs/2004-561#p23-4">školský zákon § 23 odst. 4</a>.</p>
+        <p><a href="../mapa-skol-data.json">Stáhnout kompletní modelová data (JSON)</a>. Vlastní výpočet iniciativy Společně ve škole; nevychází z rozhodnutí o rušení škol.</p>
+        </div></details>
+      </section>
+    </div>
+    </section>
+
+    <section class="section school-reading" aria-labelledby="school-reading-title">
+      <div class="wrap">
+        <h2 id="school-reading-title">K přečtení a poslechu</h2>
+        <p class="intro">Debata o slučování škol i zkušenosti obcí, rodičů a ředitelů.</p>
+        <ul class="fact-topics">
+          <li class="fact-topic">
+            <p class="school-reading__meta">ČTK / Metro · <time datetime="2026-12-17">17. 12. 2026</time> · Aktuální vývoj</p>
+            <h3><a href="https://www.metro.cz/kraje/ustecky-kraj/decin-ma-pristi-rok-hospodarit-s-prebytkem-4-2-milionu-korun-opozice-ale-rozpocet-kritizovala-kvuli.A261217_200032_metro-usti-zpravy_air">Děčín schválil nové obvody škol, výuka na ZŠ Vojanova má skončit v září 2028</a></h3>
+            <p>Konkrétní návrh ukončení výuky a přechodu dětí do jiných škol. Město posunulo plánovaný termín o rok; o samotném ukončení výuky má rozhodnout samostatně. Nové obvody už schválilo.</p>
+          </li>
+          <li class="fact-topic">
+            <p class="school-reading__meta">Český rozhlas České Budějovice · <time datetime="2024-05-15">15. 5. 2024</time> · Rozhlasový pořad</p>
+            <h3><a href="https://budejovice.rozhlas.cz/ceske-skolstvi-je-zrale-na-reformu-mysli-si-sociolog-navrhuje-zrusit-male-skoly-9235009">České školství je zralé na reformu, myslí si sociolog. Navrhuje zrušit malé školy, což ušetří peníze</a></h3>
+            <p>Daniel Prokop navrhuje zánik malých škol se špatnými výsledky a ponechání prvních stupňů na vesnicích. Druhé stupně by soustředil do větších škol kvůli odborným učitelům a nákladům.</p>
+          </li>
+          <li class="fact-topic">
+            <p class="school-reading__meta">Seznam Zprávy · <time datetime="2026-10-26">26. 10. 2026</time> · Článek</p>
+            <h3><a href="https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-ceske-skoly-se-budou-slucovat-ale-nejspis-jinak-nez-se-doted-pocitalo-318628">České školy se budou slučovat. Ale nejspíš jinak, než se doteď počítalo</a></h3>
+            <p>Josef Mačí popisuje finanční tlak na spojování škol, včetně návrhu změn podpory asistentů. Přináší také zkušenost sloučených školek v Trutnově a výhrady jejich ředitelů.</p>
+          </li>
+          <li class="fact-topic">
+            <p class="school-reading__meta">iROZHLAS / Český rozhlas · <time datetime="2026-06-11">11. 6. 2026</time> · Reportáž s audiem</p>
+            <h3><a href="https://www.irozhlas.cz/zpravy-domov/vesnicke-skoly-brani-svou-jedinecnost-ministerstvo-chce-podporit-jejich_2606111022_vsn">Vesnické školy brání svou jedinečnost, ministerstvo chce podpořit jejich spojování do celků</a></h3>
+            <p>V Cejli a Dolní Cerekvi zaznívají argumenty pro společnou správu i obavy o osobní přístup a vztah školy k obci. Mluví ředitelka, učitel i starostové.</p>
+          </li>
+          <li class="fact-topic">
+            <p class="school-reading__meta">ČT24 · <time datetime="2025-12-01">1. 12. 2025</time> · Televizní reportáž</p>
+            <h3><a href="https://ct24.ceskatelevize.cz/clanek/regiony/novela-dopada-na-male-skoly-ta-v-novem-boru-skonci-rodice-protestuji-367706">Novela dopadá na malé školy. Ta v Novém Boru skončí, rodiče protestují</a></h3>
+            <p>Reportáž o rozhodnutí uzavřít školu v Arnultovicích. Rodiče řeší dostupnost a změnu prostředí, město vysvětluje své rozhodnutí. Konkrétní případ přesunu dětí, který vyvolal petici.</p>
+          </li>
+          <li class="fact-topic">
+            <p class="school-reading__meta">Televize Beskyd · <time datetime="2026-04-14">14. 4. 2026</time> · Televizní reportáž</p>
+            <h3><a href="https://www.tvbeskyd.cz/mesto-chce-zabranit-ruseni-mensich-skol-pomoci-slucovani-s-temi-vetsimi/">Město chce zabránit rušení menších škol pomocí slučování s těmi většími</a></h3>
+            <p>Rožnov pod Radhoštěm představuje plán společného vedení se zachováním výuky ve všech budovách. Příklad, kdy administrativní sloučení podle záměru města nemá znamenat stěhování dětí.</p>
+          </li>
+          <li class="fact-topic">
+            <p class="school-reading__meta">Eduzměna · <time datetime="2025-11-19">19. 11. 2025</time> · Rozhovor</p>
+            <h3><a href="https://www.eduzmena.cz/cs/aktualne/detail/mam-rada-nevyslapane-cesty-a-nove-vyzvy">Mám ráda nevyšlapané cesty a nové výzvy</a></h3>
+            <p>Bývalá ředitelka malotřídky v Bohdíkově Alena Vokurková mluví o přínosech malých škol, jejich propojení s obcí i vlastní zkušenosti se slučováním a odporem místních.</p>
+          </li>
+          <li class="fact-topic">
+            <p class="school-reading__meta">Seznam Zprávy · <time datetime="2026-05-03">3. 5. 2026</time> · Článek</p>
+            <h3><a href="https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-ministerstvo-chce-vetsi-skoly-penize-maji-presvedcit-ke-spojovani-305345">Ministerstvo chce spojovat školy. Přesvědčit je mají peníze</a></h3>
+            <p>Ministr Robert Plaga a analytik Karel Gargulák vysvětlují ekonomické důvody společné správy. Zástupce obcí upozorňuje na investice do místních škol a požaduje dobrovolnost.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__main">
+        <div class="foot__identity">
+          <a class="foot__brand" href="../index.html">Společně ve škole</a>
+          <p class="foot__about">Rodičovská iniciativa za změny, které nenechají děti bez podpory.</p>
+          <p class="foot__contact">Napište nám: <a href="mailto:info@spolecneveskole.cz">info@spolecneveskole.cz</a></p>
+          <p class="foot__status">Pracovní prototyp, neveřejné.</p>
+        </div>
+        <nav class="foot__nav" aria-label="Informace o webu">
+          <a href="../o-nas.html">Kdo jsme</a>
+          <a href="../zasady.html">Ochrana osobních údajů</a>
+          <a href="https://www.facebook.com/spolecneveskole">Facebook</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../mapa-sit.js?v=20261217g"></script>
+  <script src="../mapa-asistenti.js?v=20261218d"></script>
+  <script src="../mapa-skol.js?v=20261218vse1"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ccf4f5d51e64c489ed46b9188bf3817"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

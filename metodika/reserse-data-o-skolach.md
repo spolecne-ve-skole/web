@@ -119,14 +119,14 @@ Data: `M03_2025.xlsx` (listy `v0325t` = oddíl X, třídy po ročnících; `v032
 | školy s nulovým PHAmax | 907 | 741 |
 | … z nich dnes s asistentem | **686** | 572 |
 
-**Podle velikosti školy** (úvazky AP dnes → novela):
+**Podle velikosti školy** (úvazky AP dnes → novela, jen školní složka, bez družiny):
 - 0–50 žáků: 912 škol (713 pod 15), 797 → 226 (−72 %)
 - 51–100: 571 škol (286 pod 15), 1 112 → 535 (−52 %)
 - 101–200: 674 škol (169 pod 15), 2 325 → 1 521 (−35 %)
 - 201–350: 660 škol, 3 600 → 3 008 (−16 %)
 - 351–500: 543 škol, 4 124 → 3 514 (−15 %)
 - nad 500: 606 škol, 5 966 → 5 322 (−11 %)
-- RIA uvádí pro školy do 200 žáků −36 až −37 %, nad 200 žáků −11 až −12 %. Náš výpočet tomu odpovídá.
+- RIA (část Dopady podle velikosti školy) uvádí pro školy do 200 žáků pokles −36 až −37 %, nad 200 žáků −11 až −12 %. Náš výpočet se shoduje jen u větších škol. Přepočet z `kraje-data.js`: do 200 žáků −46,1 % (jen škola) a −43,4 % (s družinou), nad 200 žáků −13,5 % a −12,2 %. U malých škol je náš pokles o 6 až 10 procentních bodů vyšší než v RIA. Rozdíl nebyl rozložen na jednotlivé příčiny. Model nezahrnuje hmotnou nouzi a jazyk, které podle RIA (tabulka 4, varianta 3) tvoří v průměru asi 9 % maximálního počtu hodin, a výchozí stav bere z požadovaného financování R 43 k 30. 9. 2025, ne z ministerského základu.
 
 **Typové školy** (počty škol, medián žáků a tříd, průměrné PO na školu, úvazky AP dnes → novela v průměru na školu):
 - **Malotřídka** (jen 1. stupeň, aspoň jedna spojená třída): 980 škol, 33 žáků, 3 třídy, 668 pod 15. PO3 2,0, PO4/5 0,21. AP 0,98 → 0,38.
@@ -136,7 +136,7 @@ Data: `M03_2025.xlsx` (listy `v0325t` = oddíl X, třídy po ročnících; `v032
 - **Velká** (nad 500): 606 škol, 616 žáků, 27 tříd. AP 9,85 → 8,78.
 - Aktuální celostátní srovnání grafu včetně družin (18. 12. 2026): **17 943 → 14 430 úvazků, pokles o 19,6 % úvazků a 28,5 % přímých hodin podpory**. Bez hmotné nouze a jazykové složky. Typové profily výše zachycují původní školní složku bez přidané družiny; podrobnosti aktuálního grafu jsou v oddílu „Družiny v krajském grafu“ níže.
 
-**GDPR (rozhodnutí iniciativy 8. 12. 2026):** za jednotlivé školy zobrazujeme třídy a žáky vždy. Počty žáků se 3. a se 4./5. stupněm PO a dnešní hodiny AP jen při aspoň 5 dětech (u AP jde o 5 PO s asistentem). Pod prahem nic, ani nulu, aby prázdné pole neprozradilo „1 až 4“. MŠMT stejná data zveřejňuje bez prahu. Pokrytí: 3. stupeň 2 476 škol, 4./5. stupeň 59, AP 2 071 z 3 966.
+**GDPR (rozhodnutí iniciativy 8. 12. 2026, změněno 18. 12. 2026):** původně se počty žáků se 3. a 4./5. stupněm PO a dnešní hodiny AP zobrazovaly jen při aspoň 5 dětech (u AP 5 PO s asistentem). Dne 18. 12. 2026 iniciativa práh vypnula, protože MŠMT stejná data zveřejňuje bez prahu, kromě počtu žáků se 4./5. stupněm PO (při prahu 3 u 265 škol, `MIN_S45 = 3`): v malé škole jedno číslo prozradí konkrétní dítě. Ve `skripty/skoly_js.py` je plný práh `MIN` (0 = vypnuto, 5 = původní chování). Texty v kalkulačce o skrytých údajích zůstávají jen pro školy, které ve výkazech vůbec nejsou. Pokrytí při prahu 5 bylo: 3. stupeň 2 476 škol, 4./5. stupeň 59, AP 2 071 z 3 966; nyní 3. stupeň a AP u všech 3 966, 4./5. stupeň u 265 (práh 3).
 
 ## 6. Speciální školy a třídy, asistenti celkem (stránka „My, děti“, 8. 12. 2026)
 
