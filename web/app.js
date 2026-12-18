@@ -476,6 +476,11 @@
   /* ---------- Graf: úbytek podle velikosti školy ---------- */
   function initSize() {
     const select = $("#size-region");
+    const national = SIZE_REGIONS.CZ.bands.reduce((sum, b) => ({ now: sum.now + b.now, nov: sum.nov + b.nov }), { now: 0, nov: 0 });
+    $("#size-total-now").textContent = fmt(national.now, 0);
+    $("#size-total-nov").textContent = fmt(national.nov, 0);
+    $("#size-fte-loss").textContent = fmt((1 - national.nov / national.now) * 100, 1);
+    $("#size-hours-loss").textContent = fmt((1 - national.nov * 32 / (national.now * 36)) * 100, 1);
     const regionKey = () => Object.hasOwn(SIZE_REGIONS, select.value) ? select.value : "CZ";
     select.replaceChildren(...Object.entries(SIZE_REGIONS).map(([key, region]) => el("option", { value: key, text: region.name })));
     function readRegion() {
@@ -491,7 +496,7 @@
       hideTip();
       const region = SIZE_REGIONS[regionKey()], bands = region.bands, u = region.under15;
       const total = bands.reduce((sum, b) => ({ n: sum.n + b.n, now: sum.now + b.now, nov: sum.nov + b.nov }), { n: 0, now: 0, nov: 0 });
-      $("#size-region-summary").textContent = `Celkem ${fmt(total.now, 0)} → ${fmt(total.nov, 0)} úvazků (${changeText(total)}) · ${fmt(total.n, 0)} škol`;
+      $("#size-region-summary").textContent = `Škola a družina: ${fmt(total.now, 0)} → ${fmt(total.nov, 0)} úvazků (${changeText(total)}) · ${fmt(total.n, 0)} ředitelství`;
 
       const stats = $("#stats-under15");
       const tiles = [
@@ -522,7 +527,7 @@
         g.append(svg("text", { x: left + bw + 12, y: y + 17, class: "size__pct" + (b.nov > b.now ? " size__pct--gain" : "") }, changeText(b)));
         g.append(svg("text", { x: left + bw + 12, y: y + 33, class: "size__n" }, `${fmt(b.now, 0)} → ${fmt(b.nov, 0)} úvazků`));
         g.append(svg("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }));
-        const tipText = `${region.name}, ${b.label}: ${fmt(b.n, 0)} škol, z toho ${fmt(b.under15, 0)} s průměrem pod 15. Úvazky AP: ${fmt(b.now, 0)} požadováno v roce 2025, ${fmt(b.nov, 0)} model RIA.`;
+        const tipText = `${region.name}, ${b.label}: ${fmt(b.n, 0)} ředitelství, z toho ${fmt(b.under15, 0)} s průměrem pod 15. Úvazky AP včetně družiny: ${fmt(b.now, 0)} požadováno v roce 2025, ${fmt(b.nov, 0)} model RIA.`;
         g.addEventListener("mousemove", (e) => showTip(tipText, e.clientX, e.clientY));
         g.addEventListener("mouseleave", hideTip);
         g.addEventListener("focus", () => { const r = g.getBoundingClientRect(); showTip(tipText, r.left + r.width / 2, r.top); });

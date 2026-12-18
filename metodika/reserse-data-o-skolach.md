@@ -155,9 +155,21 @@ Skript `skripty/deti.py`, výstup `web/deti-data.js`. Stav k 30. 9. 2025, jen z�
 
 Výběr kraje na úvodní stránce mění graf, souhrn, statistiky škol pod hranicí 15 a tabulku. Úvazky se porovnávají ve stejných jednotkách jako dříve: požadované financování R 43 (úvazek / 40) proti modelovým přímým hodinám / 32. Při srovnání přímých hodin je výchozí převod 36 h/úvazek, takže procentní změna hodin se liší od procentní změny úvazků. Model nezahrnuje HN, češtinu, družinu ani pravidlo koncentrace. Součet krajů je ověřen proti ČR; Jihomoravský kraj také proti nezávisle zkontrolovanému krajskému pilotu (473 škol, 77 142,4992 výchozích a 57 108,2 modelových přímých hodin týdně). Reprodukce a kontrola: `python3 skripty/kraje.py data/csv web/kraje-data.js`, `node skripty/test-kraju.mjs`.
 
+## Družiny v krajském grafu (18. 12. 2026)
+
+Graf nyní porovnává ředitelství běžných ZŠ včetně jejich družin. Zůstává stejných 3 966 ředitelství a stejné velikostní skupiny podle počtu žáků běžných tříd ZŠ. Z02 je k 31. 10. 2025, M03 k 30. 9. 2025. Popis výše zachycuje původní verzi bez přidané družiny.
+
+- **Výchozí financování:** dosavadní PO ze školního R43 se ponechávají celá. Mohou již zahrnovat práci ve školském zařízení stejné právnické osoby (vyhláška 27/2016, příloha 1, personální podpora); nedopočítáváme je znovu odhadem. Přidáváme jen samostatně vykázaná PO AP v `Z02_2025.xlsx`, list `v0225_43`: `TYP = G21`, 7. znak NFN `B`, `FN = 1`, `TT = B`, shodné RED_IZO s výběrem ZŠ. Hodiny úvazku z názvu / 40 × POCET. Celkem přidaných **19 úvazků**. Kluby G22 a speciální oddělení se nepřičítají.
+- **Návrh:** list `_v0225`, aktivní družiny G21, součet `R04044 + R04054` po pracovištích a RED_IZO. Podle [formuláře Z02, oddíl IV](https://dsia.msmt.cz/vystupy/region/formulare/For0225.pdf) a [pokynů](https://dsia.msmt.cz/vystupy/region/pokyny/mv0225.pdf) jde o účastníky běžných oddělení podle převažujícího stupně podpory. **1 211 účastníků × 8 h / 32 = 302,75 úvazku**. Tato složka se nenuluje při průměru ZŠ pod 15.
+- **Součty:** 17 942,9922 → 14 429,503125 úvazku; pokles 3 513,489075, tedy **19,5814 %**. Převod výchozího financování × 36 a návrhu × 32 znamená pokles přímých hodin **28,5168 %**. Nejde o zjištěné odpracované hodiny.
+- **Rozsah:** propojujeme právnické osoby, nikoli konkrétní děti. Nezahrnujeme 16 účastníků PO4/5 u ředitelství družin mimo výběr ZŠ. Více pracovišť se sčítá, duplicitní dvojice IZO/P_IZO nebo prázdné PO4/5 přepočet zastaví. Chybějící aktivní družinu v úplném Z02 nepřičítáme. Samostatné souhrny `under15` se nadále vztahují k původní složce ze školních výkazů a text to výslovně odlišuje od grafu včetně družin.
+- **Jazyk:** ověřeno, že `v0325o.R8` je nedostatečná znalost, R9 nárok a R10 účast na přípravě ([pokyny M3, oddíl XXI](https://dsia.msmt.cz/vystupy/region/pokyny/mv0325.pdf)). R8 a R9 jsou samostatné součty, nikoli průnik požadovaný RIA. Proto jazyk zůstává vynechaný. Hmotná nouze a koncentrace také nejsou zahrnuty.
+
+Reprodukce: převést M03 a Z02 podle `data/README.md`, spustit `python3 skripty/kraje.py data/csv web/kraje-data.js`. Kontroly: `python3 skripty/test-kraju-druziny.py`, `node skripty/test-kraju.mjs`. Kontrola jihomoravského pilotu nyní používá samostatné `schoolNow`/`schoolNov`, které zachovávají původní srovnání; `clubNow`/`clubNov` zachycují přidané složky družin. Součet obou složek musí odpovídat grafu v každém pásmu a krajské součty ČR.
+
 ## Co nenalezeno / k ověření
 - Hmotná nouze za jednotlivé školy (neveřejné; k dispozici bude jen agregace pro MŠMT).
 - Data k 30. 9. 2026 na DSIA (zatím 404).
-- Význam sloupce `FPP` v R43 a `R8–R10` v listu `v0325o`. Personální výkaz R13 je jen za ředitelství, proto se AP „dnes“ po školách bere z R43. Oddíl XIV (asistenti) je rozluštěný podle formuláře, viz kap. 6.
+- Význam sloupce `FPP` v R43. Význam R8–R10 již ověřen výše; jejich průnik ve veřejném výkazu chybí. Personální výkaz R13 je jen za ředitelství, proto se AP „dnes“ po školách bere z R43. Oddíl XIV (asistenti) je rozluštěný podle formuláře, viz kap. 6.
 - Obsah stránky MŠMT „Finanční prostředky … 2026“ a příklad krajské tabulky za jednotlivé školy.
-- Žáci ve školní družině se 4. a 5. stupněm PO (zákon je potřebuje) budou zřejmě ve výkazu Z 2-01 (`Z02_2025.xlsx`), neověřeno.
+- Účastníci družiny PO4/5 již ověřeni a zahrnuti do grafu, viz oddíl výše.

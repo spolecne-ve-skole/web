@@ -1,4 +1,4 @@
-"""Krajské agregace grafu z úplných M 3 + R 43; žádné školní řádky ve výstupu.
+"""Krajské agregace grafu z M 3 + Z 2 + R 43; žádné školní řádky ve výstupu.
 
 Použití: python3 skripty/kraje.py data/csv web/kraje-data.js
 Model coef/phamax přebíráme ze skoly.py, stejně jako kontrola kalkulačky.
@@ -67,8 +67,32 @@ def build(directory):
         h = float(re.search(r'úvazek ([\d,]+)', r['NAZEV_PO']).group(1).replace(',', '.'))
         schools[r['RED_IZO']]['ap_now'] += integer(r['pocet']) * h / 40
 
+    # PO vykázaná školou již mohou zahrnovat služby družiny stejné právnické osoby.
+    # Přidáváme pouze samostatná PO družiny (kód B), nikoli další odhad téže práce.
+    club_now = defaultdict(float)
+    for r in rd('v0225_43'):
+        if (r['RED_IZO'] not in schools or r['TYP'] != 'G21'
+                or 'sistent' not in r['NAZEV_PO'] or r['KOD_NFN'][6] != 'B'
+                or r['FN'] != '1' or r['TT'] != 'B'):
+            continue
+        h = float(re.search(r'(?:úvazek|úv\.) ([\d,]+)', r['NAZEV_PO']).group(1).replace(',', '.'))
+        club_now[r['RED_IZO']] += integer(r['POCET']) * h / 40
+
+    club_pupils = defaultdict(int)
+    seen = set()
+    for r in rd('_v0225'):
+        if r['TYP'] != 'G21' or r['ZRUS'] != 'N':
+            continue
+        key = (r['IZO'], r['P_IZO'])
+        assert key not in seen, ('Duplicitní pracoviště družiny', key)
+        seen.add(key)
+        assert r['R04044'] != '' and r['R04054'] != '', ('Chybí PO družiny', key)
+        if r['RED_IZO'] in schools:
+            club_pupils[r['RED_IZO']] += integer(r['R04044']) + integer(r['R04054'])
+
     def blank(name):
-        return {'name': name, 'bands': [dict(label=label, n=0, under15=0, now=0, nov=0) for label in LABELS],
+        return {'name': name, 'bands': [dict(label=label, n=0, under15=0, now=0, nov=0,
+                                           schoolNow=0, schoolNov=0, clubNow=0, clubNov=0) for label in LABELS],
                 'under15': dict(schools=0, publicSchools=0, pupils=0, s3=0, s45=0, apNow=0, apNov=0, zeroSchools=0, zeroWithApNow=0)}
     result = {'CZ': blank('Celá ČR'), **{k: blank(name) for k, name in KRAJE.items()}}
     for red, s in schools.items():
@@ -79,8 +103,12 @@ def build(directory):
             b = result[key]['bands'][index]
             b['n'] += 1
             b['under15'] += int(zero)
-            b['now'] += s['ap_now']
-            b['nov'] += hours / 32
+            b['schoolNow'] += s['ap_now']
+            b['schoolNov'] += hours / 32
+            b['clubNow'] += club_now[red]
+            b['clubNov'] += club_pupils[red] * 8 / 32
+            b['now'] += s['ap_now'] + club_now[red]
+            b['nov'] += hours / 32 + club_pupils[red] * 8 / 32
             if zero:
                 u = result[key]['under15']
                 u['schools'] += 1
@@ -95,7 +123,8 @@ def build(directory):
     # Zachováme přesnost agregací; nezaokrouhlujeme každou školu zvlášť.
     for region in result.values():
         for b in region['bands']:
-            b['now'], b['nov'] = round(b['now'], 8), round(b['nov'], 8)
+            for key in ['now', 'nov', 'schoolNow', 'schoolNov', 'clubNow', 'clubNov']:
+                b[key] = round(b[key], 8)
         for key in ['apNow', 'apNov']:
             region['under15'][key] = round(region['under15'][key], 8)
     return result
@@ -103,8 +132,8 @@ def build(directory):
 
 if __name__ == '__main__':
     data = build(Path(sys.argv[1]))
-    Path(sys.argv[2]).write_text('/* Generováno skripty/kraje.py z M 3 + R 43 k 30. 9. 2025.\n'
-                               '   Jen součty ČR a 14 krajů; úvazky požadované 2025 vs. model RIA bez HN, češtiny a družiny.\n'
+    Path(sys.argv[2]).write_text('/* Generováno skripty/kraje.py z M 3 (30. 9.) + Z 2 (31. 10.) + R 43, rok 2025.\n'
+                               '   Graf včetně družin; souhrn under15 pouze školní složka. Bez HN a češtiny.\n'
                                '   Žádné údaje za jednotlivé školy. Ručně neupravovat. */\n'
                                'const SIZE_REGIONS = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n')
     print('Vytvořeno:', len(data)-1, 'krajů,', sum(b['n'] for b in data['CZ']['bands']), 'škol.')

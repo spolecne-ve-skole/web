@@ -327,7 +327,7 @@
         <h2 id="data-title">Dopady podle velikosti školy</h2>
 
         <figure class="chart" id="chart-size" aria-labelledby="data-title">
-          <p class="chart__sub">Srovnání úvazků asistentů požadovaných v roce 2025 s návrhem financování podle RIA.</p>
+          <p class="chart__sub">Srovnání úvazků asistentů požadovaných v roce 2025 s návrhem financování podle RIA. Škola a družina společně, podle velikosti ZŠ.</p>
           <div class="chart__regionbar">
             <div class="chart__filter">
               <label class="sr-only" for="size-region">Zobrazit dopady pro kraj</label>
@@ -337,16 +337,19 @@
           </div>
           <div class="chart__plot" id="plot-size"></div>
           <details class="chart__table"><summary>Zobrazit jako tabulku</summary><div id="table-size"></div></details>
+          <p class="chart__detail-note"><strong>Proč se náš odhad liší od ministerského?</strong> Po započtení družin na obou stranách vychází za celou ČR <span id="size-total-now">17 943</span> → <span id="size-total-nov">14 430</span> úvazků, tedy pokles asi o <span id="size-fte-loss">19,6</span> %. Ministerstvo v <a href="https://www.psp.cz/sqw/text/orig2.sqw?idd=281918">RIA, tabulce 4, variantě 3</a> uvádí 18 582 → 15 490 (−17 %). Výpočty mají jiný výchozí součet. Náš model stále nezahrnuje hmotnou nouzi ani jazykovou podporu: u jazyka veřejný výkaz uvádí zvlášť nárok na podporu a nedostatečnou znalost češtiny, ale ne počet dětí splňujících obě podmínky současně. Celý rozdíl proto nelze připsat jedné příčině.</p>
+          <p class="chart__detail-note"><strong>Úvazky a hodiny podpory nejsou totéž.</strong> Graf porovnává úvazky. Návrh zároveň snižuje přímou práci asistenta z 36 na 32 hodin týdně na plný úvazek. Náš celostátní model proto znamená pokles přímých hodin podpory přibližně o <span id="size-hours-loss">28,5</span> %. Jde o modelový přepočet, ne o evidenci skutečně odpracovaných hodin.</p>
           <section class="chart__under15" aria-labelledby="under15-title">
             <h3 id="under15-title">Školy pod hranicí 15 žáků na třídu</h3>
-            <p class="chart__detail-note">Samostatný souhrn pouze za školy s průměrem pod 15 žáků na třídu ve vybrané oblasti.</p>
+            <p class="chart__detail-note">Samostatný souhrn pouze školní složky, bez přidané složky družiny, za školy s průměrem pod 15 žáků na třídu ve vybrané oblasti. Nulový příspěvek pro školu nevylučuje hodiny pro družinu.</p>
             <div class="stats" id="stats-under15"></div>
           </section>
           <details class="chart__extra">
             <summary>Zdroje a meze výpočtu</summary>
-            <p class="chart__detail-note">Zdroj: vlastní výpočet z <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkazu M 3</a> a přílohy R 43 (<a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, stav k 30. 9. 2025) podle modelu PHAmax z RIA (<a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">sněmovní tisk 354</a>). „Dnes“ jsou úvazky, na které školy žádaly peníze. Novela bez parametrů hmotné nouze a češtiny, protože data po školách nejsou veřejná. U škol s průměrem alespoň 15 není směr odchylky jistý; u škol pod hranicí 15 jsou tyto složky v modelu nulové. Družina v tomto srovnání zahrnuta není. RIA sama uvádí úbytek 36–37 % u škol do 200 žáků a 11–12 % u větších.</p>
+            <p class="chart__detail-note">Zdroj: vlastní výpočet z <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkazu M 3</a> k 30. 9. 2025, <a href="https://dsia.msmt.cz/vystupy/region/data/Z02_2025.xlsx">výkazu Z 2-01</a> k 31. 10. 2025 a jejich příloh R 43, podle modelu PHAmax z RIA (<a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">sněmovní tisk 354</a>). „Dnes“ je požadované financování, nikoli odpracované hodiny. Školní podpůrné opatření může již zahrnovat práci v družině stejné právnické osoby; navíc přičítáme jen samostatně vykázané financování asistentů v běžných odděleních družiny. V návrhu přidáváme 8 hodin za účastníka družiny se 4. nebo 5. stupněm podpory. Školu a družinu propojujeme podle ředitelství (RED_IZO), nikoli podle konkrétních dětí. Samostatná ředitelství družin bez ZŠ v našem výběru nejsou zahrnuta.</p>
+            <p class="chart__detail-note">Model nepočítá hmotnou nouzi, jazykovou podporu ani pravidlo koncentrace znevýhodnění vůči obci. Údaje o hmotné nouzi po školách nejsou veřejné. U jazykové podpory nelze dva samostatné součty zaměnit za jejich průnik; ani účast na jazykové přípravě jej nenahrazuje (<a href="https://dsia.msmt.cz/vystupy/region/pokyny/mv0325.pdf">pokyny M 3, oddíl XXI</a>). U škol s průměrem alespoň 15 není směr odchylky jistý, protože hmotná nouze vedle přidaných hodin také krátí jinou podporu. Pod hranicí 15 se tyto složky nulují, příspěvek za 4. a 5. stupeň včetně družiny zůstává.</p>
           </details>
-          <figcaption>Jde o součty za velikostní skupiny, nikoli o dopad na každou školu. Výchozí data k 30. 9. 2025.</figcaption>
+          <figcaption>Součty za ředitelství běžných ZŠ a jejich družiny, ve skupinách podle velikosti ZŠ. ZŠ: stav k 30. 9. 2025; družiny: k 31. 10. 2025.</figcaption>
         </figure>
       </div>
     </section>
@@ -433,8 +436,8 @@
 
   <script src="data.js?v=20261216kraje2"></script>
   <script src="skoly.js?v=20261210a"></script>
-  <script src="kraje-data.js?v=20261216kraje2"></script>
-  <script src="app.js?v=20261216revize13"></script>
+  <script src="kraje-data.js?v=20261218druziny1"></script>
+  <script src="app.js?v=20261218druziny1"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ccf4f5d51e64c489ed46b9188bf3817"}'></script>
 <!-- End Cloudflare Web Analytics -->
