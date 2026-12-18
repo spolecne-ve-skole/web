@@ -59,3 +59,7 @@ U vybrané školy se skrytými výchozími hodinami je nabídnuto výslovné tla
 Po celkovém průchodu texty má každá část jednu úlohu: karty ukazují hodiny a zdroj výchozí hodnoty; pod nimi je rozdíl a jedna související věta o podpoře dítěte. „Jak výsledek číst“ popisuje význam a omezení, „Jak počítáme“ postup a jeho vnořený detail obsahuje sazby, přepočty a zdroje. Samostatná nápověda u výchozích hodin a duplicitní seznam zdrojů byly odstraněny. Volba podpory dítěte při zadaném nulovém počtu vyzve k jeho zahrnutí do vstupů; hodnotu sama nemění.
 
 Skryté počty se nyní předvyplňují nulou s poznámkou pro ředitele u vstupů. Při ručním vyprázdnění potřebného pole je výzva přímo v kroku 2, včetně možnosti potvrdit nulu tlačítkem.
+
+## Měření návštěvnosti
+
+Cloudflare Web Analytics používá ručně vložený měřicí skript ve všech HTML stránkách a v generátorech `skripty/pribehy.mjs` a `skripty/fakta.mjs`. Nové stránky musí obsahovat stejný snippet před `</body>`. Token je veřejný identifikátor webu, nikoli přístupový klíč. V Cloudflare ponechte „Enable with JS Snippet installation“; doména používá DNS only a automatické vkládání proto nefunguje. Měření neposílá vstupy kalkulačky ani formulářů.

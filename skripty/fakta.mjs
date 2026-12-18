@@ -190,6 +190,9 @@ ${sourceList}
       </div>
     </div>
   </footer>${scripts}
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ccf4f5d51e64c489ed46b9188bf3817"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `;
