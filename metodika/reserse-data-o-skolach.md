@@ -134,7 +134,7 @@ Data: `M03_2025.xlsx` (listy `v0325t` = oddíl X, třídy po ročnících; `v032
 - **Malá úplná** (1.–9., do 250 žáků): 1 020 škol, 155 žáků, 9 tříd, 348 pod 15. AP 3,58 → 2,25.
 - **Středně velká** (251–500): 948 škol, 368 žáků, 18 tříd. AP 6,86 → 5,85.
 - **Velká** (nad 500): 606 škol, 616 žáků, 27 tříd. AP 9,85 → 8,78.
-- Celkem 3 966 škol: 17 924 → 14 127 úvazků (−21 %, bez hmotné nouze a češtiny).
+- Aktuální celostátní srovnání grafu včetně družin (18. 12. 2026): **17 943 → 14 430 úvazků, pokles o 19,6 % úvazků a 28,5 % přímých hodin podpory**. Bez hmotné nouze a jazykové složky. Typové profily výše zachycují původní školní složku bez přidané družiny; podrobnosti aktuálního grafu jsou v oddílu „Družiny v krajském grafu“ níže.
 
 **GDPR (rozhodnutí iniciativy 8. 12. 2026):** za jednotlivé školy zobrazujeme třídy a žáky vždy. Počty žáků se 3. a se 4./5. stupněm PO a dnešní hodiny AP jen při aspoň 5 dětech (u AP jde o 5 PO s asistentem). Pod prahem nic, ani nulu, aby prázdné pole neprozradilo „1 až 4“. MŠMT stejná data zveřejňuje bez prahu. Pokrytí: 3. stupeň 2 476 škol, 4./5. stupeň 59, AP 2 071 z 3 966.
 
