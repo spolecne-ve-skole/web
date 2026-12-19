@@ -255,6 +255,13 @@ a:hover { text-decoration-thickness: 2px; }
 .compare__col { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-m); padding: 1.2rem 1.25rem 1.3rem; min-width: 0; }
 .compare__label { display: block; margin: 0; font-weight: 700; font-size: var(--step-1); color: var(--text); }
 .compare__src { margin: .1rem 0 0; font-size: .8rem; color: var(--muted); }
+.compare__gaps { margin-top: 1rem; font-size: .85rem; line-height: 1.5; }
+.compare__gaps:empty { display: none; }
+.compare__gaps p { margin: 0 0 .4rem; }
+.compare__gaps ul { margin: .4rem 0 0; padding-left: 1.15rem; }
+.compare__gaps li + li { margin-top: .55rem; }
+.compare__gaps button { color: var(--ink); background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+.compare__limit { margin: .8rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.5; }
 .compare__big { margin: .35rem 0 0; font-family: var(--serif); font-size: var(--step-4); font-weight: 700; color: var(--ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .compare__big small { font-family: var(--sans); font-size: 1rem; font-weight: 400; color: var(--muted); }
 .compare__big.is-zero { color: var(--red); }

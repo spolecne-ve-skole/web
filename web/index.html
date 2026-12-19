@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Kolik podpory zůstane ve vaší škole? Kalkulačka dopadů změn financování asistentů pedagoga na spolecneveskole.cz.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=20261216revize14">
+  <link rel="stylesheet" href="styles.css?v=20261219jednoduse2">
 </head>
 <body>
   <a class="skip" href="#obsah">Přejít na obsah</a>
@@ -181,12 +181,6 @@
 
           <div class="calc__step">
             <h3 class="step"><span class="step__n" aria-hidden="true">2</span> Kdo v ní potřebuje podporu?</h3>
-            <div class="pills" role="radiogroup" aria-labelledby="child-label">
-              <span class="pills__label" id="child-label">Vaše dítě má</span>
-              <label class="pill"><input type="radio" name="child" value="3" checked><span>3. stupeň podpory</span></label>
-              <label class="pill"><input type="radio" name="child" value="45"><span>4. nebo 5. stupeň</span></label>
-              <label class="pill"><input type="radio" name="child" value="0"><span>nepotřebuje podporu</span></label>
-            </div>
             <p class="madlib">Ve škole je celkem
               <span class="count-control">
                 <input class="blank" id="s3" aria-describedby="estimate-note out-incomplete" type="number" min="0" inputmode="numeric" placeholder="?" aria-label="Počet dětí se 3. stupněm podpory v celé škole">
@@ -213,12 +207,13 @@
             <div class="compare">
               <div class="compare__col">
                 <div class="compare__head">
-                  <label class="compare__label" for="now">Výchozí hodiny</label>
+                  <label class="compare__label" id="baseline-title" for="now">Podpora v roce 2025</label>
                 </div>
                 <p class="compare__big"><input class="blank blank--big" id="now" type="number" min="0" inputmode="numeric" placeholder="?"> <small>hodin týdně</small></p>
                 <p class="compare__src" id="now-src"></p>
                 <p class="compare__scope" id="scope-now"></p>
                 <div id="grid-now"></div>
+                <div class="compare__gaps" id="baseline-gaps"></div>
                 <button type="button" class="help-btn" id="use-type-baseline" hidden>Použít typickou školu pro srovnání</button>
               </div>
               <div class="compare__col">
@@ -227,20 +222,23 @@
                 <p class="compare__src" id="model-source">Orientační výpočet</p>
                 <p class="compare__scope" id="scope-new"></p>
                 <div id="grid-new"></div>
+                <div class="compare__gaps" id="model-gaps"></div>
               </div>
             </div>
             <p class="calc__diff" id="out-diff" hidden></p>
-            <p class="calc-out__child" id="out-child" hidden></p>
+            <p class="calc__fine" id="school-link-wrap" hidden><a id="school-calc-link">Otevřít předvyplněnou kalkulačku této školy</a><br>Odkaz předvyplní historická data. Ručně doplněné údaje do něj neukládáme.</p>
 
           </div>
 
           <div class="calc__more">
             <details class="calc__disclosure" id="out-class" hidden>
               <summary>Jak výsledek číst</summary>
+              <p class="calc__fine" id="comparison-note"></p>
               <ul class="impact__list">
                 <li><strong>Hodiny jsou pro celou školu.</strong> Jde o přímou práci asistentů. O jejím rozdělení mezi třídy rozhoduje škola; výsledek neurčuje skutečný rozvrh.</li>
                 <li><strong>Výchozí údaj je z roku 2025.</strong> Vychází z požadovaného financování, ne z evidence odpracovaných hodin. Pozdější změny ve škole v něm nejsou.</li>
-                <li><strong>Některé údaje chybějí.</strong> Hmotná nouze, jazyková podpora a družina začínají v kalkulačce na nule; známé počty můžete doplnit. Bez hmotné nouze mohou chybět přidané hodiny i krácení jiné podpory. Pravidlo koncentrace znevýhodnění vůči obci nepočítáme. Výsledek se proto může lišit oběma směry.</li>
+                <li><strong>Některé údaje chybějí.</strong> Konkrétní neznámé vstupy jsou uvedeny přímo pod čísly. Hmotná nouze a jazyková podpora se bez doplnění nezapočítávají; družina je předvyplněná z dostupných dat, případně je její malý počet skrytý. Bez hmotné nouze mohou chybět přidané hodiny i krácení jiné podpory. Pravidlo koncentrace znevýhodnění vůči obci nepočítáme. Výsledek se proto může lišit oběma směry.</li>
+                <li><strong>Vlastní hodiny:</strong> zadejte celkovou přímou práci asistentů za ZŠ včetně prvních tříd a všech zdrojů financování. Stejné hodiny nepřičítejte dvakrát. Toto pole nezahrnuje družinu.</li>
               </ul>
             </details>
             <details class="calc__details calc__disclosure">
@@ -268,7 +266,7 @@
                     <div class="calc__grid calc__grid--3">
                       <div class="field"><label for="sd45">Dětí se 4./5. stupněm v družině</label><input id="sd45" type="number" min="0" value="0" inputmode="numeric"></div>
                       <div class="field"><label for="hn">Z rodin v hmotné nouzi</label><input id="hn" type="number" min="0" value="0" inputmode="numeric"></div>
-                      <div class="field"><label for="jaz">S nedostatečnou češtinou</label><input id="jaz" type="number" min="0" value="0" inputmode="numeric"></div>
+                      <div class="field"><label for="jaz">S nárokem na jazykovou podporu a nedostatečnou češtinou</label><input id="jaz" type="number" min="0" value="0" inputmode="numeric"></div>
                     </div>
                   </fieldset>
                 </div>
@@ -438,7 +436,7 @@
   <script src="data.js?v=20261216kraje2"></script>
   <script src="skoly.js?v=20261218druzina2"></script>
   <script src="kraje-data.js?v=20261218druziny1"></script>
-  <script src="app.js?v=20261218vse2"></script>
+  <script src="app.js?v=20261219jednoduse2"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ccf4f5d51e64c489ed46b9188bf3817"}'></script>
 <!-- End Cloudflare Web Analytics -->
