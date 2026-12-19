@@ -87,6 +87,10 @@ a:hover { text-decoration-thickness: 2px; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(19rem, .9fr); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
 .hero__text { min-width: 0; }
 .hero h1 { font-size: var(--step-4); letter-spacing: -.01em; }
+.hero__about { max-width: 48ch; }
+.hero__stance { margin-top: 1.5rem; }
+.hero__stance-label { margin: 0 0 .65rem; color: var(--muted); font-size: var(--step--1); font-weight: 700; }
+.hero__stance .motto { font-family: var(--serif); font-size: var(--step-2); }
 /* Dvě věty, dvě jasné odpovědi */
 .motto { display: grid; gap: .42em; margin: 0 0 1.5rem; }
 .motto__line { position: relative; display: block; width: fit-content; max-width: 100%; padding-bottom: .14em; color: var(--ink); font-weight: 500; line-height: 1.16; }
@@ -118,7 +122,7 @@ a:hover { text-decoration-thickness: 2px; }
   .comenius { width: min(100%, 30rem); margin-inline: auto; }
 }
 
-/* Proč iniciativa vzniká: společný hlas roztříštěných rodin */
+/* Proč iniciativa vzniká: společný zájem dětí, škol i veřejnosti */
 .voice { padding: clamp(3rem, 6vw, 4.5rem) 0; background: var(--ink); color: #fff; }
 .voice__grid { display: grid; grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .voice__label { margin: 0 0 .75rem; color: var(--hi); font-size: var(--step--1); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
