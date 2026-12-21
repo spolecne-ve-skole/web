@@ -77,6 +77,11 @@ Skryté počty se nyní předvyplňují nulou s poznámkou pro ředitele u vstup
 - „Vytisknout / uložit PDF“ používá tisk prohlížeče. Událost `beforeprint` sestaví samostatný přehled s datem, verzí modelu, vstupy, zdrojem výchozích hodin, srovnáním, rozpadem nového výsledku, rozsahem družiny, krácením a předpoklady. Ostatní části webu se netisknou. Skryté údaje zůstávají označené jako skryté, rozmezí zůstávají rozmezími. Vzhled je v samostatném `kalkulacka-export.css` načítaném jen úvodní stránkou.
 - Ověřeno: regrese výpočtu a hranic; validace formátu/modelu; skutečné uložení a načtení ručního scénáře i ZŠ Kuchařovice se skrytými počty (0–64 hodin se zachová); odmítnutí poškozeného souboru bez změny zadání; zkušební dvoustránkové PDF v Chrome s kontrolou textu a první strany; šířky 1280 a 390 px bez přetékání. Místní konzole obsahuje jen dříve známé chyby externí analytiky / faviconu.
 
+## Výchozí stav v hodinách nebo úvazcích, 21. 12. 2026
+
+- Volba u výchozího stavu přepíná hodiny a součet přepočtených úvazků. Nový vstup úvazků přijímá desetinnou čárku i tečku a nulu; prázdné pole znamená neznámou hodnotu. Neplatný součet se označí a nelze jej uložit. Jeden dnešní úvazek se převádí na 36 přímých hodin. Kanonická hodnota `now` zůstává v hodinách, přepnutí jednotky samo nemění její přesnost, zdroj ani rozsah družiny. Při ručním zadání platí stejně jako u hodin rozsah ZŠ bez družiny.
+- Soubor zachová volbu `state.nowUnit`; starší soubory bez ní se načtou v hodinách, verze modelu se nemění. Tisk uvádí přepočet i výchozí přímé hodiny. Ověřen převod 4,75 úvazku na 171 hodin, přepínání beze změny hodnoty, uložení/načtení jednotky, tisk, nula/prázdné/neplatné zadání a mobilní i desktopový náhled.
+
 ## Měření návštěvnosti
 
 Cloudflare Web Analytics používá ručně vložený měřicí skript ve všech HTML stránkách a v generátorech `skripty/pribehy.mjs` a `skripty/fakta.mjs`. Nové stránky musí obsahovat stejný snippet před `</body>`. Token je veřejný identifikátor webu, nikoli přístupový klíč. V Cloudflare ponechte „Enable with JS Snippet installation“; doména používá DNS only a automatické vkládání proto nefunguje. Měření neposílá vstupy kalkulačky ani formulářů.

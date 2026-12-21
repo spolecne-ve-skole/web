@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Kolik podpory zůstane ve vaší škole? Kalkulačka dopadů změn financování asistentů pedagoga na spolecneveskole.cz.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css?v=20261220hero">
-  <link rel="stylesheet" href="kalkulacka-export.css?v=20261221export1">
+  <link rel="stylesheet" href="kalkulacka-export.css?v=20261221fte1">
 </head>
 <body>
   <a class="skip" href="#obsah">Přejít na obsah</a>
@@ -211,7 +211,12 @@
                 <div class="compare__head">
                   <label class="compare__label" id="baseline-title" for="now">Podpora v roce 2025</label>
                 </div>
-                <p class="compare__big"><input class="blank blank--big" id="now" type="number" min="0" inputmode="numeric" placeholder="?"> <small>hodin týdně</small></p>
+                <label class="calc__fine" for="now-unit">Zadat výchozí stav v</label>
+                <select id="now-unit" aria-label="Jednotka výchozího stavu"><option value="hours">hodinách přímé práce</option><option value="fte">přepočtených úvazcích</option></select>
+                <p class="compare__big" id="now-hours-wrap"><input class="blank blank--big" id="now" type="number" min="0" step="any" inputmode="decimal" placeholder="?"> <small>hodin týdně</small></p>
+                <p class="compare__big" id="now-fte-wrap" hidden><input class="blank blank--big" id="now-fte" type="text" inputmode="decimal" placeholder="?" aria-label="Výchozí součet přepočtených úvazků" aria-describedby="now-conversion now-fte-error"> <small>úvazku</small></p>
+                <p class="calc__fine" id="now-conversion" hidden></p>
+                <p class="calc__fine" id="now-fte-error" role="status" hidden>Zadejte nezáporný součet úvazků, například 4,75. Pole můžete nechat prázdné, pokud údaj neznáte.</p>
                 <p class="compare__src" id="now-src"></p>
                 <p class="compare__scope" id="scope-now"></p>
                 <div id="grid-now"></div>
@@ -261,7 +266,7 @@
               </table>
               <p class="calc__fine" id="out-comparison-change"></p>
               <p class="calc__fine">Přepočet: výchozí přímé hodiny ÷ 36, nové přímé hodiny ÷ 32. Jde o ekvivalent úvazků, nikoli počet zaměstnanců. Procentní změna hodin se proto liší od změny úvazků.</p>
-              <p class="calc__fine">Aktuální souhrnný stav můžete zadat do pole hodin výše. Vložte přímou práci za ZŠ bez družiny, včetně prvních tříd a všech zdrojů financování. Z úvazků ji získáte násobením jejich součtu 36. Kódy podpůrných opatření ani finanční rozpočet zde nepočítáme.</p>
+              <p class="calc__fine">Aktuální souhrnný stav můžete zadat výše v hodinách nebo přepnout na úvazky. Vložte přímou práci za ZŠ bez družiny, včetně prvních tříd a všech zdrojů financování. Z úvazků ji získáte násobením jejich součtu 36. Kódy podpůrných opatření ani finanční rozpočet zde nepočítáme.</p>
             </details>
             <details class="calc__details calc__disclosure">
               <summary>Upravit všechna čísla (pro ředitele a učitele)</summary>
@@ -465,7 +470,7 @@
   <script src="data.js?v=20261216kraje2"></script>
   <script src="skoly.js?v=20261218druzina2"></script>
   <script src="kraje-data.js?v=20261218druziny1"></script>
-  <script src="app.js?v=20261221export1"></script>
+  <script src="app.js?v=20261221fte1"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ccf4f5d51e64c489ed46b9188bf3817"}'></script>
 <!-- End Cloudflare Web Analytics -->

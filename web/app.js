@@ -117,6 +117,13 @@
   }
   const CALC_FIELDS=["c1","p1","c25","p25","c69","p69","s3","s45","sd45","hn","jaz","obecPct","now","c1big"];
   const CALC_MODEL="RIA-354-20261221";
+  function fteToHours(value) {
+    const text=String(value).trim();
+    if(text==="") return null;
+    if(!/^\d+(?:[.,]\d+)?$/.test(text)) return NaN;
+    const hours=Number(text.replace(",","."))*36;
+    return Number.isFinite(hours)?hours:NaN;
+  }
   function parseSavedCalculation(text) {
     if(text.length>50000) throw new Error("Soubor je příliš velký.");
     const data=JSON.parse(text),st=data.state;
@@ -128,6 +135,7 @@
     for(const key of ["assumedCounts","touched"]) if(!Array.isArray(st[key])||st[key].some(id=>!CALC_FIELDS.includes(id))) throw new Error("Neplatné označení neznámých údajů.");
     if(st.assumedCounts.some(id=>!["s3","s45"].includes(id))) throw new Error("Neplatné skryté počty.");
     if(!["type","data","reference","unknown","user"].includes(st.nowMode)) throw new Error("Neplatný zdroj výchozího stavu.");
+    if(st.nowUnit!==undefined&&!["hours","fte"].includes(st.nowUnit)) throw new Error("Neplatná jednotka výchozího stavu.");
     for(const key of ["typeAdjusted","clubHidden","nowIncludesClub","hasClub"]) if(typeof st[key]!=="boolean") throw new Error("Neplatný stav výpočtu.");
     for(const key of ["typeNow","schoolNow","c1big"]) if(st[key]!==null&&(!Number.isFinite(st[key])||st[key]<0)) throw new Error("Neplatná hodnota.");
     if(st.c1big!==(data.inputs.c1big===""?null:Number(data.inputs.c1big))) throw new Error("Nesouhlasí počet prvních tříd.");
@@ -197,7 +205,9 @@
     const ids = CALC_FIELDS;
     const inp = Object.fromEntries(ids.map((id) => [id, $("#" + id)]));
     // nowMode: type (medián typu), data (R43), reference (jiná typická škola), unknown, user
-    const state = { c1big: null, source: null, schoolKey: null, estimate: "", typeNow: null, schoolNow: null, nowMode: "type", typeAdjusted: false, assumedCounts: new Set(), touched: new Set(), clubHidden: false, nowIncludesClub: false, hasClub: false };
+    const state = { c1big: null, source: null, schoolKey: null, estimate: "", typeNow: null, schoolNow: null, nowMode: "type", nowUnit: "hours", typeAdjusted: false, assumedCounts: new Set(), touched: new Set(), clubHidden: false, nowIncludesClub: false, hasClub: false };
+    const fteInput=$("#now-fte");
+    const syncFte=()=>{fteInput.value=inp.now.value===""?"":(Number(inp.now.value)/36).toLocaleString("cs-CZ",{useGrouping:false,maximumFractionDigits:8});};
     const read = () => {
       const i = Object.fromEntries(ids.map((id) => [id, Math.max(0, parseFloat(inp[id].value) || 0)]));
       for (const id of ["s3", "s45"]) if (inp[id].value === "") i[id] = null;
@@ -206,7 +216,13 @@
       i.c1big = state.c1big;
       return i;
     };
-    const set = (vals) => { for (const [k, v] of Object.entries(vals)) inp[k].value = v === null || v === undefined ? "" : String(v); };
+    const set = (vals) => { for (const [k, v] of Object.entries(vals)) inp[k].value = v === null || v === undefined ? "" : String(v); if("now" in vals) syncFte(); };
+    $("#now-unit").addEventListener("change",e=>{state.nowUnit=e.target.value;syncFte();render();});
+    fteInput.addEventListener("input",()=>{
+      const hours=fteToHours(fteInput.value);
+      inp.now.value=hours===null||Number.isNaN(hours)?"":String(hours);
+      inp.now.dispatchEvent(new Event("input",{bubbles:true}));
+    });
 
 
     /* --- ulice s domečky --- */
@@ -353,6 +369,7 @@
       const group = state.source && state.source.group;
       if (!group || !TYPY[group]) return;
       inp.now.value = TYPY[group].ap_now_med_h;
+      syncFte();
       state.referenceType = TYPE_INFO.find(t => t.id === group).name;
       state.nowMode = "reference";
       render();
@@ -393,6 +410,7 @@
       if (id === "sd45") state.clubHidden = inp.sd45.value === "";
       if (id === "now") state.nowIncludesClub = false;
       if (id === "now") state.nowMode = inp.now.value === "" ? "unknown" : "user";
+      if (id === "now" && document.activeElement !== fteInput && state.nowUnit === "hours") syncFte();
       render();
     });
 
@@ -476,7 +494,7 @@
     $("#calc").addEventListener("click", e => {
       const action = e.target.closest("[data-input-gap]");
       if (!action) return;
-      const field = inp[action.dataset.inputGap];
+      const field = action.dataset.inputGap === "now" && state.nowUnit === "fte" ? fteInput : inp[action.dataset.inputGap];
       for (let parent = field.parentElement; parent; parent = parent.parentElement) if (parent.tagName === "DETAILS") parent.open = true;
       field.focus();
       field.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -485,6 +503,16 @@
     const S45_HIDDEN_MAX = 2;   // MIN_S45 = 3 ve skripty/skoly_js.py: pod 3 dětmi se počet neuvádí (0 až 2)
     function render() {
       const i = read(), r = phamax(i);
+      const fteMode=state.nowUnit==="fte", invalidFte=fteMode&&Number.isNaN(fteToHours(fteInput.value));
+      $("#now-unit").value=state.nowUnit;
+      $("#now-hours-wrap").hidden=fteMode;
+      $("#now-fte-wrap").hidden=!fteMode;
+      $("#now-conversion").hidden=!fteMode;
+      $("#now-conversion").textContent=inp.now.value!==""?`Přepočet: ${fmt(i.now/36,8)} úvazku × 36 = ${fmt(i.now,2)} hodin přímé práce týdně. Jde o součet úvazků, ne počet osob.`:"Dnešní plný úvazek odpovídá 36 hodinám přímé práce týdně. Zadejte součet úvazků, ne počet osob.";
+      $("#now-fte-error").hidden=!invalidFte;
+      fteInput.setAttribute("aria-invalid",String(invalidFte));
+      fteInput.setAttribute("aria-describedby",invalidFte?"now-conversion now-fte-error":"now-conversion");
+      $("#baseline-title").htmlFor=fteMode?"now-fte":"now";
       inp.obecPct.setAttribute("aria-invalid", String(r.invalidObec));
       inp.obecPct.setAttribute("aria-describedby", r.invalidObec ? "obec-hint obec-error" : "obec-hint");
       $("#obec-error").hidden = !r.invalidObec;
@@ -570,7 +598,7 @@
       if (!diffEl.hidden) {
         const d = r.total - (state.nowIncludesClub ? 0 : r.sdHours) - i.now;
         diffEl.classList.toggle("is-loss", d < 0);
-        const comparison = state.nowMode === "reference" ? "Oproti typické škole" : state.nowMode === "data" ? "Oproti požadovanému financování z roku 2025" : state.nowMode === "user" ? "Oproti vámi zadaným hodinám" : "Oproti podobným školám v roce 2025";
+        const comparison = state.nowMode === "reference" ? "Oproti typické škole" : state.nowMode === "data" ? "Oproti požadovanému financování z roku 2025" : state.nowMode === "user" ? "Oproti vámi zadanému stavu" : "Oproti podobným školám v roce 2025";
         const estimateWord = assumptionAffectsResult || defaultsOnly && !r.zeroed ? "odhadem " : "";
         const scopeNote = r.sdHours > 0 && !state.nowIncludesClub ? " (bez družiny)" : "";
         diffEl.textContent = Math.round(d) === 0 ? `${comparison} vychází ${estimateWord}přibližně stejně hodin týdně${scopeNote}.`
@@ -630,6 +658,7 @@
     const snapshot=()=>({format:"spolecneveskole-kalkulacka",version:1,model:CALC_MODEL,savedAt:new Date().toISOString(),inputs:Object.fromEntries(ids.map(id=>[id,inp[id].value])),state:{...state,source:{kind:state.source.kind,name:state.source.name,id:state.source.id,group:state.source.group},assumedCounts:[...state.assumedCounts],touched:[...state.touched]}});
     $("#calc-save").addEventListener("click",()=>{
       try {
+        if(state.nowUnit==="fte"&&Number.isNaN(fteToHours(fteInput.value)))throw new Error("Neplatný počet úvazků.");
         const text=JSON.stringify(snapshot(),null,2);parseSavedCalculation(text);
         const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));
         const link=el("a",{href:url,download:"spolecne-ve-skole-vypocet.json"});
@@ -644,7 +673,7 @@
         if(file.size>50000)throw new Error("Soubor je příliš velký.");
         const saved=parseSavedCalculation(await file.text()),st=saved.state;
         set(saved.inputs);
-        Object.assign(state,{c1big:st.c1big,source:{kind:st.source.kind,name:st.source.name,id:st.source.id,group:st.source.group},schoolKey:st.schoolKey,estimate:st.estimate,typeNow:st.typeNow,schoolNow:st.schoolNow,nowMode:st.nowMode,typeAdjusted:st.typeAdjusted,clubHidden:st.clubHidden,nowIncludesClub:st.nowIncludesClub,hasClub:st.hasClub,assumedCounts:new Set(st.assumedCounts),touched:new Set(st.touched)});
+        Object.assign(state,{c1big:st.c1big,source:{kind:st.source.kind,name:st.source.name,id:st.source.id,group:st.source.group},schoolKey:st.schoolKey,estimate:st.estimate,typeNow:st.typeNow,schoolNow:st.schoolNow,nowMode:st.nowMode,nowUnit:st.nowUnit||"hours",typeAdjusted:st.typeAdjusted,clubHidden:st.clubHidden,nowIncludesClub:st.nowIncludesClub,hasClub:st.hasClub,assumedCounts:new Set(st.assumedCounts),touched:new Set(st.touched)});
         find.value=st.source.kind==="school"?st.source.name:"";
         setSchoolParam(st.schoolKey);closeList();markType(st.source.kind==="type"?st.source.id:null,st.source.group);render();
         fileStatus.textContent="Načten uložený výpočet včetně ručních údajů. Používá stejnou verzi modelu jako uložený soubor.";
@@ -655,9 +684,10 @@
       $("#calc-print")?.remove();
       const report=el("article",{id:"calc-print"});
       report.append(el("h1",{text:"Společně ve škole — vlastní výpočet podpory"}),el("p",{text:`${state.source?.name||"Vlastní zadání"} · ${new Date().toLocaleString("cs-CZ")} · model ${CALC_MODEL}`}),el("p",{text:"Orientační výpočet podle RIA k tisku 354. Konečné parametry mohou být změněny. https://spolecneveskole.cz/"}),el("p",{text:$("#model-source").textContent}),el("h2",{text:"Srovnání hodin a úvazků"}),el("p",{text:$("#out-comparison-scope").textContent}),$("#out-comparison").closest("table").cloneNode(true),el("p",{text:$("#out-comparison-change").textContent}),el("p",{text:"Výchozí úvazek: 36 přímých hodin; nový: 32. Nejde o počet zaměstnanců."}));
+      if(state.nowUnit==="fte")report.append(el("p",{text:$("#now-conversion").textContent}));
       const table=el("table"),tbody=el("tbody");
       for(const id of ids){
-        const field=inp[id],label=$("label[for='"+id+"']")?.textContent||field.getAttribute("aria-label")||id;
+        const field=inp[id],label=id==="now"?"Výchozí přímé hodiny týdně":$("label[for='"+id+"']")?.textContent||field.getAttribute("aria-label")||id;
         const assumed=state.assumedCounts.has(id)||id==="sd45"&&state.clubHidden;
         const absent=["hn","jaz","sd45"].includes(id)&&!state.touched.has(id);
         tbody.append(el("tr",{},el("th",{scope:"row",text:label}),el("td",{text:assumed?"Skrytý údaj — viz rozmezí výsledku":absent?"Neznámé; ve výpočtu předpoklad 0":field.value===""?"Nezadáno":field.value})));

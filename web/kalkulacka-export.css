@@ -16,3 +16,5 @@
   #calc-print tr { break-inside: avoid; }
   #calc-print thead { display: table-header-group; }
 }
+
+#now-unit { max-width: 100%; font: inherit; margin: .25rem 0; }
