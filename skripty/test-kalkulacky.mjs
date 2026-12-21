@@ -64,3 +64,16 @@ schools.forEach((s,n)=>{
  for(const [ix,liftTo15] of [false,true].entries()) assert.equal(ctx.phamax(i,{liftTo15}).total,expected[n][ix]);
 });
 console.log('OK: neznámé hodnoty, explicitní nula, hranice, HN včetně koncentrace obce a 54 shod scénářů JS/Python.');
+// Hranice: celé školy, neznámé PO a jednotlivé koeficienty.
+assert.match(ctx.thresholdNotices({...base,p25:14})[0],/chybí 1 žák/);
+assert.match(ctx.thresholdNotices({...base,p25:15})[0],/úbytku 1 žáka/);
+assert.match(ctx.thresholdNotices({...base,p25:15,s3:null})[0],/neznámý počet hodin/);
+assert.equal(ctx.thresholdNotices({...base,c25:0,p25:0}).length,0);
+assert.ok(ctx.thresholdNotices({...base,p25:18}).some(s=>s.includes('o +1')));
+assert.ok(ctx.thresholdNotices({...base,p25:25}).some(s=>s.includes('o −1')));
+// Soubor musí zachovat neznámé hodnoty i značky předpokladů, nepřijmout jinou verzi/model.
+const saved={format:'spolecneveskole-kalkulacka',version:1,model:'RIA-354-20261221',inputs:Object.fromEntries(['c1','p1','c25','p25','c69','p69','s3','s45','sd45','hn','jaz','obecPct','now','c1big'].map(id=>[id,''])),state:{source:{kind:'school',name:'Zkušební škola'},schoolKey:'škola|obec|ulice',estimate:'',c1big:null,typeNow:null,schoolNow:null,nowMode:'unknown',typeAdjusted:false,clubHidden:true,nowIncludesClub:true,hasClub:true,assumedCounts:['s45'],touched:['sd45']}};
+const roundtrip=ctx.parseSavedCalculation(JSON.stringify(saved));
+assert.equal(JSON.stringify(roundtrip),JSON.stringify(saved));
+for(const bad of [{...saved,version:2},{...saved,model:'jiný'},{...saved,inputs:{...saved.inputs,c1:'<script>'}},{...saved,state:{...saved.state,source:{kind:'type',name:'Chybná',id:'neexistuje'}}},{...saved,state:{...saved.state,touched:'bad'}}]) assert.throws(()=>ctx.parseSavedCalculation(JSON.stringify(bad)));
+console.log('OK: hranice naplněnosti a validace souboru včetně zachování neznámých údajů.');

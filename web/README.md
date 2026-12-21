@@ -70,6 +70,13 @@ Po celkovém průchodu texty má každá část jednu úlohu: karty ukazují hod
 
 Skryté počty se nyní předvyplňují nulou s poznámkou pro ředitele u vstupů. Při ručním vyprázdnění potřebného pole je výzva přímo v kroku 2, včetně možnosti potvrdit nulu tlačítkem.
 
+## Uložení, tisk a upozornění na hranice, 21. 12. 2026
+
+- Kalkulačka uvádí počet žáků chybějících do celoškolního průměru 15. Nad hranicí upozorní na pokles pod ni při úbytku nejvýše tří žáků; uvede současný součet příspěvků, které by hranice nulovala. Nejde o simulaci skutečného odchodu konkrétních dětí: ostatní parametry držíme beze změny. Pod hranicí neslibujeme přesný zisk při příchodu dětí bez znalosti jejich rozdělení do tříd a potřeb. U skupin 2.–5. a 6.–9. upozorňujeme na nejbližší skok koeficientu u průměrů 18/24/27, je-li nejvýše tři žáky daleko; změna hodin se týká pouze příspěvku za příslušné třídy.
+- „Uložit výpočet“ stáhne soubor JSON. „Načíst výpočet“ jej otevře místně, bez odesílání na server. Zachovávají se všechny ruční vstupy, prázdná pole, desetinný obecní podíl, zdroj výchozího stavu, rozsah družiny a značky předpokládaných/skrytých údajů. Soubor nese verzi formátu a modelu (`CALC_MODEL`); při budoucí změně výpočtových pravidel je nutné změnit i identifikátor modelu. Neznámá verze nebo neplatný soubor se odmítne před změnou zadání. Odkaz na školu nadále otevírá historická data, nikoli uložený vlastní výpočet.
+- „Vytisknout / uložit PDF“ používá tisk prohlížeče. Událost `beforeprint` sestaví samostatný přehled s datem, verzí modelu, vstupy, zdrojem výchozích hodin, srovnáním, rozpadem nového výsledku, rozsahem družiny, krácením a předpoklady. Ostatní části webu se netisknou. Skryté údaje zůstávají označené jako skryté, rozmezí zůstávají rozmezími. Vzhled je v samostatném `kalkulacka-export.css` načítaném jen úvodní stránkou.
+- Ověřeno: regrese výpočtu a hranic; validace formátu/modelu; skutečné uložení a načtení ručního scénáře i ZŠ Kuchařovice se skrytými počty (0–64 hodin se zachová); odmítnutí poškozeného souboru bez změny zadání; zkušební dvoustránkové PDF v Chrome s kontrolou textu a první strany; šířky 1280 a 390 px bez přetékání. Místní konzole obsahuje jen dříve známé chyby externí analytiky / faviconu.
+
 ## Měření návštěvnosti
 
 Cloudflare Web Analytics používá ručně vložený měřicí skript ve všech HTML stránkách a v generátorech `skripty/pribehy.mjs` a `skripty/fakta.mjs`. Nové stránky musí obsahovat stejný snippet před `</body>`. Token je veřejný identifikátor webu, nikoli přístupový klíč. V Cloudflare ponechte „Enable with JS Snippet installation“; doména používá DNS only a automatické vkládání proto nefunguje. Měření neposílá vstupy kalkulačky ani formulářů.

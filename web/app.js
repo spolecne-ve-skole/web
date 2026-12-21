@@ -86,6 +86,59 @@
     return { rows, total, missing, avgAll, zeroed, hnShare, sdHours: rows[5].h, reduction, nominal, concentration, invalidObec };
   }
 
+  function thresholdNotices(i) {
+    const classes=i.c1+i.c25+i.c69,pupils=i.p1+i.p25+i.p69;
+    if (!classes) return [];
+    const r=phamax(i), notices=[];
+    if (pupils<15*classes) {
+      notices.push(`Do celoškolního průměru 15 chybí ${15*classes-pupils} ${15*classes-pupils===1?"žák":15*classes-pupils<=4?"žáci":"žáků"}. Pod hranicí zůstávají jen příspěvky za PO4/5 ve škole a družině. Přesný zisk při dosažení hranice závisí také na rozdělení nových žáků do tříd a jejich potřebách.`);
+    } else {
+      const drop=Math.floor(pupils-15*classes)+1;
+      if(drop<=3) {
+        const relevant=r.rows.filter(row=>row.z);
+        const lost=relevant.some(row=>row.h===null)||r.invalidObec?null:relevant.reduce((sum,row)=>sum+row.h,0);
+        notices.push(`Při úbytku ${drop} ${drop===1?"žáka":"žáků"} klesne celoškolní průměr pod 15. Příspěvky, které se pod touto hranicí nulují, v nynějším zadání představují ${lost===null?"neznámý počet hodin; doplňte chybějící údaje":`${fmt(lost,1)} h týdně`}. PO4/5 ve škole a družině zůstává. Jde o dopad samotné hranice při ostatních parametrech beze změny; skutečný úbytek žáků může změnit i další části výpočtu.`);
+      }
+      for(const [label,c,p,rate] of [["2.–5. ročníku",i.c25,i.p25,4.5],["6.–9. ročníku",i.c69,i.p69,1.5]]) {
+        if(!c) continue;
+        const k=coef(p/c), candidates=[];
+        for(const boundary of [18,24,27]) {
+          const to=p/c<=boundary?Math.floor(boundary*c)+1:boundary*c,d=to-p,next=coef(to/c);
+          if(d&&Math.abs(d)<=3&&next!==k) candidates.push({d,next});
+        }
+        candidates.sort((a,b)=>Math.abs(a.d)-Math.abs(b.d));
+        if(candidates.length) {
+          const {d,next}=candidates[0];
+          notices.push(`Při změně počtu žáků ve ${label} o ${d>0?"+":"−"}${Math.abs(d)} se koeficient naplněnosti změní z ${fmt(k,1)} na ${fmt(next,1)}. Samotný příspěvek za tyto třídy se změní z ${fmt(c*rate*k,1)} na ${fmt(c*rate*next,1)} h týdně; ostatní složky zde neměníme.`);
+        }
+      }
+    }
+    return notices;
+  }
+  const CALC_FIELDS=["c1","p1","c25","p25","c69","p69","s3","s45","sd45","hn","jaz","obecPct","now","c1big"];
+  const CALC_MODEL="RIA-354-20261221";
+  function parseSavedCalculation(text) {
+    if(text.length>50000) throw new Error("Soubor je příliš velký.");
+    const data=JSON.parse(text),st=data.state;
+    if(data.format!=="spolecneveskole-kalkulacka"||data.version!==1||data.model!==CALC_MODEL||!st||!data.inputs) throw new Error("Neznámý formát nebo verze výpočtu.");
+    for(const id of CALC_FIELDS) {
+      const v=data.inputs[id];
+      if(typeof v!=="string"||v.length>32||v!==""&&!(id==="obecPct"?/^\d+(?:[.,]\d+)?$/:/^\d+(?:\.\d+)?$/).test(v)) throw new Error("Neplatný vstup.");
+    }
+    for(const key of ["assumedCounts","touched"]) if(!Array.isArray(st[key])||st[key].some(id=>!CALC_FIELDS.includes(id))) throw new Error("Neplatné označení neznámých údajů.");
+    if(st.assumedCounts.some(id=>!["s3","s45"].includes(id))) throw new Error("Neplatné skryté počty.");
+    if(!["type","data","reference","unknown","user"].includes(st.nowMode)) throw new Error("Neplatný zdroj výchozího stavu.");
+    for(const key of ["typeAdjusted","clubHidden","nowIncludesClub","hasClub"]) if(typeof st[key]!=="boolean") throw new Error("Neplatný stav výpočtu.");
+    for(const key of ["typeNow","schoolNow","c1big"]) if(st[key]!==null&&(!Number.isFinite(st[key])||st[key]<0)) throw new Error("Neplatná hodnota.");
+    if(st.c1big!==(data.inputs.c1big===""?null:Number(data.inputs.c1big))) throw new Error("Nesouhlasí počet prvních tříd.");
+    if(!st.source||!["type","school","own"].includes(st.source.kind)||typeof st.source.name!=="string"||st.source.name.length>500) throw new Error("Neplatný název výpočtu.");
+    for(const key of ["id","group"]) if(st.source[key]!=null&&(typeof st.source[key]!=="string"||st.source[key].length>100)) throw new Error("Neplatný typ školy.");
+    if(typeof st.estimate!=="string"||st.estimate.length>2000||st.schoolKey!==null&&(typeof st.schoolKey!=="string"||st.schoolKey.length>1000)) throw new Error("Neplatný popis výpočtu.");
+    const types=["A_malotridka","B_prvni_stupen","C_mala_uplna","D_stredni","E_velka"];
+    if(st.source.kind==="type"&&!types.includes(st.source.id)||st.source.group!=null&&!types.includes(st.source.group)) throw new Error("Neznámý typ školy.");
+    return data;
+  }
+
   /* ---------- Rozvrh: součty PPČ zůstávají za celou školu ---------- */
 
   /* ---------- Kalkulačka ---------- */
@@ -141,7 +194,7 @@
       b.addEventListener("click", () => d.showModal());
       d.addEventListener("click", (e) => { if (e.target === d) d.close(); });   // klik mimo okno zavře
     }
-    const ids = ["c1", "p1", "c25", "p25", "c69", "p69", "s3", "s45", "sd45", "hn", "jaz", "obecPct", "now", "c1big"];
+    const ids = CALC_FIELDS;
     const inp = Object.fromEntries(ids.map((id) => [id, $("#" + id)]));
     // nowMode: type (medián typu), data (R43), reference (jiná typická škola), unknown, user
     const state = { c1big: null, source: null, schoolKey: null, estimate: "", typeNow: null, schoolNow: null, nowMode: "type", typeAdjusted: false, assumedCounts: new Set(), touched: new Set(), clubHidden: false, nowIncludesClub: false, hasClub: false };
@@ -437,6 +490,9 @@
       $("#obec-error").hidden = !r.invalidObec;
       const classes = i.c1 + i.c25 + i.c69;
       summary(i, r);
+      const warnings = $("#calc-thresholds"), notices = thresholdNotices(i);
+      warnings.hidden = !notices.length;
+      warnings.replaceChildren(el("h4", {text:"Pozor na hranice výpočtu"}), ...notices.map(text=>el("p",{class:"calc__fine",text})));
       renderInputGaps(i, r);
       const complete = r.total !== null;
       const assumedLabels = [...state.assumedCounts].map(id => id === "s3" ? "3. stupněm" : "4. a 5. stupněm");
@@ -569,6 +625,53 @@
       if (!tf) { tf = el("tfoot"); table.append(tf); }
       tf.replaceChildren(el("tr", {}, el("td", { text: "Celkem" }), el("td", { class: "num", text: complete ? range(r.total, rangeMode ? rHigh.total : r.total, 1) : "neúplné" })));
     }
+
+    const fileStatus=$("#calc-file-status");
+    const snapshot=()=>({format:"spolecneveskole-kalkulacka",version:1,model:CALC_MODEL,savedAt:new Date().toISOString(),inputs:Object.fromEntries(ids.map(id=>[id,inp[id].value])),state:{...state,source:{kind:state.source.kind,name:state.source.name,id:state.source.id,group:state.source.group},assumedCounts:[...state.assumedCounts],touched:[...state.touched]}});
+    $("#calc-save").addEventListener("click",()=>{
+      try {
+        const text=JSON.stringify(snapshot(),null,2);parseSavedCalculation(text);
+        const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+        const link=el("a",{href:url,download:"spolecne-ve-skole-vypocet.json"});
+        document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        fileStatus.textContent="Výpočet je připraven ke stažení. Soubor můžete později načíst tlačítkem Načíst výpočet.";
+      } catch(_) {fileStatus.textContent="Výpočet nelze uložit. Opravte neplatné vstupy; neznámá pole můžete nechat prázdná.";}
+    });
+    $("#calc-load").addEventListener("click",()=>$("#calc-file").click());
+    $("#calc-file").addEventListener("change",async e=>{
+      const file=e.target.files[0];if(!file)return;
+      try {
+        if(file.size>50000)throw new Error("Soubor je příliš velký.");
+        const saved=parseSavedCalculation(await file.text()),st=saved.state;
+        set(saved.inputs);
+        Object.assign(state,{c1big:st.c1big,source:{kind:st.source.kind,name:st.source.name,id:st.source.id,group:st.source.group},schoolKey:st.schoolKey,estimate:st.estimate,typeNow:st.typeNow,schoolNow:st.schoolNow,nowMode:st.nowMode,typeAdjusted:st.typeAdjusted,clubHidden:st.clubHidden,nowIncludesClub:st.nowIncludesClub,hasClub:st.hasClub,assumedCounts:new Set(st.assumedCounts),touched:new Set(st.touched)});
+        find.value=st.source.kind==="school"?st.source.name:"";
+        setSchoolParam(st.schoolKey);closeList();markType(st.source.kind==="type"?st.source.id:null,st.source.group);render();
+        fileStatus.textContent="Načten uložený výpočet včetně ručních údajů. Používá stejnou verzi modelu jako uložený soubor.";
+      } catch(_) {fileStatus.textContent="Soubor se nepodařilo načíst. Vyberte soubor výpočtu z této kalkulačky se shodnou verzí modelu. Vaše zadání se nezměnilo.";}
+      e.target.value="";
+    });
+    const preparePrint=()=>{
+      $("#calc-print")?.remove();
+      const report=el("article",{id:"calc-print"});
+      report.append(el("h1",{text:"Společně ve škole — vlastní výpočet podpory"}),el("p",{text:`${state.source?.name||"Vlastní zadání"} · ${new Date().toLocaleString("cs-CZ")} · model ${CALC_MODEL}`}),el("p",{text:"Orientační výpočet podle RIA k tisku 354. Konečné parametry mohou být změněny. https://spolecneveskole.cz/"}),el("p",{text:$("#model-source").textContent}),el("h2",{text:"Srovnání hodin a úvazků"}),el("p",{text:$("#out-comparison-scope").textContent}),$("#out-comparison").closest("table").cloneNode(true),el("p",{text:$("#out-comparison-change").textContent}),el("p",{text:"Výchozí úvazek: 36 přímých hodin; nový: 32. Nejde o počet zaměstnanců."}));
+      const table=el("table"),tbody=el("tbody");
+      for(const id of ids){
+        const field=inp[id],label=$("label[for='"+id+"']")?.textContent||field.getAttribute("aria-label")||id;
+        const assumed=state.assumedCounts.has(id)||id==="sd45"&&state.clubHidden;
+        const absent=["hn","jaz","sd45"].includes(id)&&!state.touched.has(id);
+        tbody.append(el("tr",{},el("th",{scope:"row",text:label}),el("td",{text:assumed?"Skrytý údaj — viz rozmezí výsledku":absent?"Neznámé; ve výpočtu předpoklad 0":field.value===""?"Nezadáno":field.value})));
+      }
+      table.append(tbody);
+      report.append(el("h2",{text:"Použité vstupy"}),table,el("h2",{text:"Rozpis podle návrhu"}),el("p",{text:"Rozpis zahrnuje školu a zadanou družinu. Rozsah srovnání s výchozím stavem je uveden u první tabulky."}),$("#out-rows").closest("table").cloneNode(true),el("p",{text:$("#out-reduction").textContent}),el("p",{text:$("#estimate-note").textContent}),el("p",{text:$("#comparison-note").textContent}));
+      report.append(el("p",{text:"Předpoklady krácení: přísnější z hranic 10 % a 175 % obecního podílu HN, bez sčítání krácení; PO3 a jazyk nejvýše na polovinu, PO4/5 beze změny. Bez obecního podílu koncentraci nezohledňujeme. Zdroj modelu: RIA k tisku 354, https://www.psp.cz/sqw/historie.sqw?o=10&t=354"}));
+      for(const notice of thresholdNotices(read()))report.append(el("p",{text:notice}));
+      report.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+      document.body.append(report);document.body.classList.add("calc-printing");
+    };
+    window.addEventListener("beforeprint",preparePrint);
+    window.addEventListener("afterprint",()=>document.body.classList.remove("calc-printing"));
+    $("#calc-print-button").addEventListener("click",()=>window.print());
 
     let requestedSchool = null;
     try { requestedSchool = new URLSearchParams(location.search).get("skola"); } catch (_) {}

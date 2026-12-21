@@ -20,6 +20,7 @@
   <meta property="og:image:alt" content="Kolik podpory zůstane ve vaší škole? Kalkulačka dopadů změn financování asistentů pedagoga na spolecneveskole.cz.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css?v=20261220hero">
+  <link rel="stylesheet" href="kalkulacka-export.css?v=20261221export1">
 </head>
 <body>
   <a class="skip" href="#obsah">Přejít na obsah</a>
@@ -227,6 +228,15 @@
               </div>
             </div>
             <p class="calc__diff" id="out-diff" hidden></p>
+            <div class="calc-thresholds" id="calc-thresholds" hidden></div>
+            <div class="calc-actions" aria-label="Uložení a tisk výpočtu">
+              <button type="button" class="help-btn" id="calc-save">Uložit výpočet</button>
+              <button type="button" class="help-btn" id="calc-load">Načíst výpočet</button>
+              <button type="button" class="help-btn" id="calc-print-button">Vytisknout / uložit PDF</button>
+              <input id="calc-file" type="file" accept=".json,application/json" aria-label="Soubor uloženého výpočtu" hidden>
+            </div>
+            <p class="calc__fine">Soubor zachová ruční údaje i neznámé hodnoty. Uložení a načtení probíhá ve vašem prohlížeči. Tisk obsahuje zadání, výsledky a předpoklady.</p>
+            <p class="calc__fine" id="calc-file-status" role="status"></p>
             <p class="calc__fine" id="school-link-wrap" hidden><a id="school-calc-link">Otevřít předvyplněnou kalkulačku této školy</a><br>Odkaz předvyplní historická data. Ručně doplněné údaje do něj neukládáme.</p>
 
           </div>
@@ -455,7 +465,7 @@
   <script src="data.js?v=20261216kraje2"></script>
   <script src="skoly.js?v=20261218druzina2"></script>
   <script src="kraje-data.js?v=20261218druziny1"></script>
-  <script src="app.js?v=20261221obec1"></script>
+  <script src="app.js?v=20261221export1"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ccf4f5d51e64c489ed46b9188bf3817"}'></script>
 <!-- End Cloudflare Web Analytics -->
