@@ -17,6 +17,28 @@ assert.equal(ctx.phamax({...base,p25:14,s45:1,sd45:1}).total,32);
 for (const [avg,k] of [[14.99,0],[15,.8],[18,.8],[18.01,1],[24,1],[24.01,1.1],[27,1.1],[27.01,1.2]]) assert.equal(ctx.coef(avg),k);
 const hn=ctx.phamax({...base,c25:5,p25:100,s3:10,hn:12,jaz:10});
 assert.equal(hn.rows[3].h,45);assert.equal(hn.rows[6].h,22);assert.equal(hn.rows[7].h,9);
+// Volitelná obec: stejný výchozí výpočet, koncentrační krácení a meze zadání.
+const social={...base,c25:5,p25:100,s3:10,s45:1,sd45:1,hn:8,jaz:10};
+assert.equal(ctx.phamax(social).total,130.5);
+assert.equal(ctx.phamax({...social,obecPct:null}).total,130.5);
+const concentrated=ctx.phamax({...social,obecPct:2});
+assert.equal(concentrated.total,96);
+assert.equal(concentrated.reduction.kind,'concentration');
+assert.equal(concentrated.rows[3].h,25); // PO3 nejvýše na polovinu
+assert.equal(concentrated.rows[4].h,24); // PO4/5 beze změny
+assert.equal(concentrated.rows[5].h,8);
+assert.equal(concentrated.rows[6].h,11.5);
+assert.equal(concentrated.rows[7].h,5);
+assert.equal(ctx.phamax({...social,hn:12,obecPct:20}).total,130.5); // přísnější nominální
+assert.equal(ctx.phamax({...social,hn:12,obecPct:2}).total,100); // oba mechanismy aktivní, bez sčítání
+assert.equal(ctx.phamax({...social,hn:0,obecPct:2}).total,114.5);
+assert.equal(ctx.phamax({...social,hn:3.5,obecPct:2}).total,121.5); // přesně na hranici 3,5 %
+assert.equal(ctx.phamax({...social,hn:4,obecPct:2,s3:null}).total,null);
+const small=ctx.phamax({...social,c25:1,p25:14,obecPct:2,s3:null});
+assert.equal(small.total,32); // koncentrace nekrátí výjimku PO4/5
+for(const obecPct of [0,-1,100.1,NaN,Infinity]) assert.equal(ctx.phamax({...social,obecPct}).total,null);
+assert.equal(ctx.phamax({...social,obecPct:100}).total,130.5);
+assert.ok(Number.isFinite(ctx.phamax({...social,obecPct:0.0001}).total));
 const first={...base,c1:1,p1:10,c25:0,p25:0,s3:0};
 assert.equal(ctx.phamax({...first,p1:40,c1:2,c1big:null}).total,null);
 assert.equal(ctx.phamax(first,{liftTo15:true}).total,0); // žádní domyšlení prvňáci
@@ -41,4 +63,4 @@ schools.forEach((s,n)=>{
  const suffix=cl.g===1?'1':cl.g<=5?'25':'69';i['c'+suffix]=1;i['p'+suffix]=cl.p;i.c1big=cl.g===1&&cl.p>=15?1:0;
  for(const [ix,liftTo15] of [false,true].entries()) assert.equal(ctx.phamax(i,{liftTo15}).total,expected[n][ix]);
 });
-console.log('OK: neznámé hodnoty, explicitní nula, hranice, HN a 54 shod scénářů JS/Python.');
+console.log('OK: neznámé hodnoty, explicitní nula, hranice, HN včetně koncentrace obce a 54 shod scénářů JS/Python.');

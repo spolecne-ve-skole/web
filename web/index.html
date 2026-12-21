@@ -238,9 +238,20 @@
               <ul class="impact__list">
                 <li><strong>Hodiny jsou pro celou školu.</strong> Jde o přímou práci asistentů. O jejím rozdělení mezi třídy rozhoduje škola; výsledek neurčuje skutečný rozvrh.</li>
                 <li><strong>Výchozí údaj je z roku 2025.</strong> Vychází z požadovaného financování, ne z evidence odpracovaných hodin. Pozdější změny ve škole v něm nejsou.</li>
-                <li><strong>Některé údaje chybějí.</strong> Konkrétní neznámé vstupy jsou uvedeny přímo pod čísly. Hmotná nouze a jazyková podpora se bez doplnění nezapočítávají; družina je předvyplněná z dostupných dat, případně je její malý počet skrytý. Bez hmotné nouze mohou chybět přidané hodiny i krácení jiné podpory. Pravidlo koncentrace znevýhodnění vůči obci nepočítáme. Výsledek se proto může lišit oběma směry.</li>
+                <li><strong>Některé údaje chybějí.</strong> Konkrétní neznámé vstupy jsou uvedeny přímo pod čísly. Hmotná nouze a jazyková podpora se bez doplnění nezapočítávají; družina je předvyplněná z dostupných dat, případně je její malý počet skrytý. Bez hmotné nouze mohou chybět přidané hodiny i krácení jiné podpory. Koncentraci znevýhodnění zohledníme, pokud doplníte podíl hmotné nouze v obci. Výsledek se proto může lišit oběma směry.</li>
                 <li><strong>Vlastní hodiny:</strong> zadejte celkovou přímou práci asistentů za ZŠ včetně prvních tříd a všech zdrojů financování. Stejné hodiny nepřičítejte dvakrát. Toto pole nezahrnuje družinu.</li>
               </ul>
+            </details>
+            <details class="calc__disclosure" id="calc-comparison">
+              <summary>Podrobný výsledek: hodiny a úvazky</summary>
+              <p class="calc__fine" id="out-comparison-scope"></p>
+              <table class="calc-out__table" aria-label="Srovnání přímých hodin a přepočtených úvazků">
+                <thead><tr><th scope="col">Ukazatel</th><th scope="col" class="num">Výchozí stav</th><th scope="col" class="num">Podle návrhu</th></tr></thead>
+                <tbody id="out-comparison"></tbody>
+              </table>
+              <p class="calc__fine" id="out-comparison-change"></p>
+              <p class="calc__fine">Přepočet: výchozí přímé hodiny ÷ 36, nové přímé hodiny ÷ 32. Jde o ekvivalent úvazků, nikoli počet zaměstnanců. Procentní změna hodin se proto liší od změny úvazků.</p>
+              <p class="calc__fine">Aktuální souhrnný stav můžete zadat do pole hodin výše. Vložte přímou práci za ZŠ bez družiny, včetně prvních tříd a všech zdrojů financování. Z úvazků ji získáte násobením jejich součtu 36. Kódy podpůrných opatření ani finanční rozpočet zde nepočítáme.</p>
             </details>
             <details class="calc__details calc__disclosure">
               <summary>Upravit všechna čísla (pro ředitele a učitele)</summary>
@@ -268,7 +279,10 @@
                       <div class="field"><label for="sd45">Dětí se 4./5. stupněm v družině</label><input id="sd45" type="number" min="0" value="0" inputmode="numeric"></div>
                       <div class="field"><label for="hn">Z rodin v hmotné nouzi</label><input id="hn" type="number" min="0" value="0" inputmode="numeric"></div>
                       <div class="field"><label for="jaz">S nárokem na jazykovou podporu a nedostatečnou češtinou</label><input id="jaz" type="number" min="0" value="0" inputmode="numeric"></div>
+                      <div class="field"><label for="obecPct">Podíl žáků z rodin v hmotné nouzi v obci (%) — volitelné</label><input id="obecPct" type="text" inputmode="decimal" placeholder="např. 2,5" aria-describedby="obec-hint obec-error"></div>
+                      <span class="field__hint" id="obec-hint">Podíl mezi žáky v obci, nikoli mezi všemi obyvateli. Zadejte známé procento větší než 0 a nejvýše 100. Bez údaje koncentrační krácení nepočítáme. Samotný podíl nestačí: doplňte také počet dětí v hmotné nouzi ve škole.</span>
                     </div>
+                    <p class="calc__fine" id="obec-error" role="status" hidden>Zadejte platné procento větší než 0 a nejvýše 100, nebo pole ponechte prázdné. Pro nulový obecní podíl není relativní překročení hranice definováno; nulou nenahrazujte neznámý údaj.</p>
                   </fieldset>
                 </div>
                 <div>
@@ -277,6 +291,8 @@
                     <tbody id="out-rows"></tbody>
                   </table>
                   <p class="calc__fine"><span id="out-fte">0</span> úvazku asistenta (32 hodin přímé práce na úvazek). <span id="out-avg"></span></p>
+                  <p class="calc__fine">Šipka v rozpisu znamená příspěvek před a po krácení. Celkový součet zahrnuje i zadanou družinu.</p>
+                  <p class="calc__fine" id="out-reduction" role="status"></p>
                 </div>
               </div>
             </details>
@@ -297,7 +313,9 @@
                   <li>Dítě se 3. stupněm: 5 hodin. Dítě se 4. nebo 5. stupněm: 24 hodin ve škole a dalších 8 při účasti v družině.</li>
                   <li>Dítě z rodiny v hmotné nouzi: 2 hodiny. Dítě s nárokem na jazykovou podporu a nedostatečnou znalostí češtiny: 1 hodina.</li>
                   <li>Při celoškolním průměru pod 15 žáků na třídu se ostatní příspěvky nulují; zůstává podpora dětí se 4. a 5. stupněm ve škole a družině.</li>
-                  <li>Nad 10 % dětí v hmotné nouzi se za děti nad tuto hranici započítá jen 1 hodina místo 2. Příspěvky za 3. stupeň a češtinu se krátí podle relativního překročení hranice: při podílu 12 % o desetinu, od 20 % na polovinu. Jde o postup podle příkladu v RIA.</li>
+                  <li>Nominální hranice hmotné nouze je 10 % žáků školy. Volitelná koncentrační hranice je 175 % zadaného podílu HN mezi žáky v obci. Například při obecním podílu 2 % je koncentrační hranice školy 3,5 %. Bez obecního údaje počítáme jen nominální hranici.</li>
+                  <li>Za děti v hmotné nouzi do použité hranice započteme 2 hodiny, za děti nad ni 1 hodinu. PO3 a jazyk krátíme podle relativního překročení hranice: při 12 % vůči hranici 10 % jde o překročení o 20 %, takže 20 % těchto příspěvků započteme polovinou; celkově tedy klesnou o 10 %.</li>
+                  <li><strong>Modelové předpoklady:</strong> RIA nepopisuje jednoznačně souběh obou krácení ani překročení hranice o více než 100 %. Používáme přísnější z obou krácení, nesčítáme je. Příspěvky za PO3 a jazyk snižujeme nejvýše na polovinu. Krácení se nedotýká PO4/5 ve škole ani družině. Tyto předpoklady mohou být v konečných pravidlech upraveny.</li>
                 </ul>
                 <h4>Vstupní data a jednotky</h4>
                 <ul>
@@ -437,7 +455,7 @@
   <script src="data.js?v=20261216kraje2"></script>
   <script src="skoly.js?v=20261218druzina2"></script>
   <script src="kraje-data.js?v=20261218druziny1"></script>
-  <script src="app.js?v=20261219jednoduse2"></script>
+  <script src="app.js?v=20261221obec1"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ccf4f5d51e64c489ed46b9188bf3817"}'></script>
 <!-- End Cloudflare Web Analytics -->
