@@ -28,11 +28,12 @@ const SRC = {
   prima: { label: "CNN Prima News: Co je to inkluze (12/2026)", url: "https://cnn.iprima.cz/co-je-to-inkluze-zmapovali-jsme-kolika-deti-se-tyka-i-s-cim-pomaha-co-se-ma-zmenit-528763" },
 };
 
-/* PISA ČR, 15letí. null = nebylo měřeno. */
+/* PISA ČR, 15letí. null = není srovnatelný údaj: OECD vede vývoj matematiky od roku 2003 a přírodních věd od roku 2006
+   (PISA 2025, tabulky I.B1.2a.36 až 38, https://stat.link/mrq53f; ověřeno 22. 12. 2026). */
 const PISA_CZ = {
   years: [2000, 2003, 2006, 2009, 2012, 2015, 2018, 2022, 2025],
   series: [
-    { name: "Matematika", values: [498, 516, 510, 493, 499, 492, 499, 487, 477] },
+    { name: "Matematika", values: [null, 516, 510, 493, 499, 492, 499, 487, 477] },
     { name: "Čtení", values: [492, 489, 483, 478, 493, 487, 490, 489, 468] },
     { name: "Přírodní vědy", values: [null, null, 513, 500, 508, 493, 497, 498, 490] },
   ],

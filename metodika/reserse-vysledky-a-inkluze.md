@@ -16,7 +16,7 @@
 
 | Rok | Matematika | Čtení | Přírodní vědy |
 |---|---|---|---|
-| 2000 | 498 | 492 | – |
+| 2000 | – | 492 | – |
 | 2003 | **516** | 489 | – |
 | 2006 | 510 | 483 | **513** |
 | 2009 | 493 | **478** | 500 |
@@ -24,11 +24,11 @@
 | 2015 | 492 | 487 | 493 |
 | *2016 – reforma společného vzdělávání* | | | |
 | 2018 | 499 | 490 | 497 |
-| 2022 | 487 | 489 (ověřit) | 498 |
+| 2022 | 487 | 489 | 498 |
 | 2025 | **477** | **468** | 490 |
 
 Zdroje:
-- 2000–2022, matematika a přírodní vědy: přehled OECD dat na [Wikipedii](https://en.wikipedia.org/wiki/Programme_for_International_Student_Assessment). Pro portál doporučuji citovat originální tabulky OECD.
+- Všechny tři oblasti, ověřeno 22. 12. 2026: [OECD, PISA 2025, tabulky I.B1.2a.36 až 38](https://stat.link/mrq53f). Vývoj matematiky v nich začíná rokem 2003 a přírodních věd rokem 2006, starší roky proto neuvádíme.
 - Čtení 2000–2018: [ČŠI, národní zpráva PISA 2018](https://csicr.cz/html/2019/Narodni_zprava_PISA_2018/resources/_pdfs_/PISA_2018_narodni_zprava_37.pdf).
 - 2025 (výsledky vyšly 8.–10. 9. 2026): [OECD, PISA 2025 Insights and Interpretations, tabulky](https://hm.ee/sites/default/files/documents/2026-09/PISA2025%20Insights%20and%20interpretations_FINAL_v2.pdf) a [OECD country note Czechia](https://mzv.gov.cz/file/6275910/PISA_2025_Czechia_Country_Profile.pdf).
 
@@ -82,7 +82,7 @@ Výsledky: 537 (2001), 545 (2011), 543 (2016), 540 (2021). Rozdíl mezi lety 201
 | **Inkluzivní** | | | | | | |
 | Švédsko | 1,96 % | 478 | 502 | 482 | 464 | −14 |
 | Finsko | 0,93 % | 519 | 507 | 484 | 469 | **−50** |
-| Španělsko | 0,60 % | 484 | 481 | 473 | 457 | −27 |
+| Španělsko | 0,60 % | 484 | – | 473 | 457 | −27 |
 | Norsko* | 0,40 % | 489 | 501 | 468 | 452 | −37 |
 | Itálie | 0,34 % | 485 | 487 | 471 | 468 | −17 |
 | Portugalsko | 0,23 % | 487 | 492 | 472 | 460 | −27 |
@@ -178,8 +178,7 @@ Pro tvrzení, že inkluze pokles nezpůsobuje, data stačí. Na tvrzení, že in
 
 ## Nejistoty (ověřit)
 
-- Čtení v PISA 2022 (489) jsem nepotvrdil z primárního zdroje.
-- Řady PISA 2000–2022 pro ostatní země jsem převzal z Wikipedie. Pro publikaci je potřeba je ověřit v tabulkách OECD.
+- ~~Čtení v PISA 2022 a řady PISA pro ostatní země.~~ Ověřeno 22. 12. 2026 v [tabulkách OECD](https://stat.link/mrq53f). Matematiku Španělska za rok 2018 OECD v tabulce neuvádí, proto je vynechaná. Podíly mimo běžné školy ověřeny v tabulce 4 zprávy EASIE 2022/23.
 - Přesný efekt d u Szumského (2017).
 - Údaj „81 %" u Kalambouky (2007).
 - Údaj 22 % z PISA 2022: o jaký ukazatel jde.
