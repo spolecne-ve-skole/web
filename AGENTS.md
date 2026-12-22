@@ -23,6 +23,7 @@ Web rodičovské iniciativy Společně ve škole k novele školského zákona o 
 
 ## Tón a texty
 
+- **Před generováním nebo úpravou článků** přečtěte společný redakční standard v soukromých podkladech: `../podklady/12-redakcni-styl-clanku.md` (v tomto workspace). Řídí hlas, práci s fakty, lidskou situací a opomíjenou souvislostí; doplňuje pravidla níže. Dokumentace stylu se na veřejný web nekopíruje.
 - Česky, krátké věty, konkrétně. Žádné nadsázky, které by oponent snadno vyvrátil.
 - „Směr ano, parametry takhle ne.“ Dobré části novely otevřeně podporujeme. Úvodní stránka musí sedět příznivci i odpůrci inkluze: ukazuje, co je v systému špatně tak jako tak a co novela ještě zhorší.
 - Nestranicky, napříč diagnózami, se školami, ne proti nim.
