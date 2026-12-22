@@ -28,6 +28,8 @@ jobs:
         run: node skripty/pribehy.mjs
       - name: Podrobné stránky faktů z web/fakta-data.js
         run: node skripty/fakta.mjs
+      - name: Krátká adresa petice
+        run: node skripty/petice-url.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
