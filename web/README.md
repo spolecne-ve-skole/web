@@ -13,7 +13,7 @@ Web je cesta: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), i
 - `index.html` – úvodní stránka: heslo, co na novele podporujeme, kalkulačka, graf podle velikosti školy, rozcestník „Na co se lidé ptají“, citace, časová osa.
 - `fakta.html`, `fakta.js`, `fakta-data.js` – stručný přehled hlavních otázek o společném vzdělávání. Obsah je ve `fakta-data.js`; podrobné stránky vyrábí `node ../skripty/fakta.mjs` do `fakta/<id>.html`. Generátor se spouští i při nasazení. Grafy PISA jsou na detailu tématu výsledků.
 - `fakta/<id>.html` – vygenerované podrobné stránky témat. Ručně je neupravujte; po změně `fakta-data.js` spusťte generátor.
-- `petice.html` – požadavky petice a přehled veřejných stanovisek, ze kterých vycházejí.
+- `petice.html` – požadavky petice a přehled veřejných stanovisek, ze kterých vycházejí. Zdroj i pro krátkou adresu `/petice/`: `node skripty/petice-url.mjs` z kořene repozitáře generuje `web/petice/index.html` s odkazy od kořene webu. Kopii ručně neupravovat; generátor běží i při nasazení. Původní `/petice.html` zůstává funkční, canonical a OG URL obou verzí jsou `/petice/`. Veřejný hosting obslouží také adresu `/petice` bez lomítka (ověřeno HTTP 200); místní Python server ji přesměruje na `/petice/`.
 - `navrh-epetice.html` – úplné znění petice zveřejněné v ePetici.
 - `o-nas.html`, `o-nas.js`, `o-nas-data.js` – Kdo jsme: zakladatel, organizace, školy a školky, osobnosti, politici. **Nový člověk nebo organizace = nový objekt v `o-nas-data.js`** (formát v hlavičce souboru).
 - `styles.css` – vzhled. Motiv školního sešitu: modrý inkoust, červený okraj pro háčky a škrty.
