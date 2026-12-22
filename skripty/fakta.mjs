@@ -54,7 +54,7 @@ function chartSection() {
           <p class="chart__sub">Výsledky českých patnáctiletých v PISA, body. Svislá čára označuje reformu společného vzdělávání v roce 2016.</p>
           <div class="legend" id="legend-cz"></div>
           <div class="chart__plot" id="plot-cz"></div>
-          <figcaption>Zdroj: OECD, <a href="https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/czechia_da39e131-en.html">PISA 2025 Country Note Czechia</a>; ČŠI, národní zpráva <a href="https://csicr.cz/html/2019/Narodni_zprava_PISA_2018/resources/_pdfs_/PISA_2018_narodni_zprava_37.pdf">PISA 2018</a>. Přírodní vědy se měří srovnatelně od roku 2006.</figcaption>
+          <figcaption>Zdroj: OECD, <a href="https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/czechia_da39e131-en.html">PISA 2025 Country Note Czechia</a>; ČŠI, národní zpráva <a href="https://csicr.cz/html/2019/Narodni_zprava_PISA_2018/resources/_pdfs_/PISA_2018_narodni_zprava_37.pdf">PISA 2018</a>. Srovnatelné výsledky z matematiky jsou od roku 2003, z přírodních věd od roku 2006.</figcaption>
           <details class="chart__table"><summary>Zobrazit jako tabulku</summary><div id="table-cz"></div></details>
         </figure>
       </section>`;

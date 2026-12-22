@@ -901,7 +901,7 @@
       for (const yr of years) if (Math.abs(x(yr) - p.x) < Math.abs(x(best) - p.x)) best = yr;
       const idx = years.indexOf(best);
       cross.setAttribute("x1", x(best)); cross.setAttribute("x2", x(best)); cross.setAttribute("visibility", "visible");
-      showTip(`<strong>PISA ${best}</strong><br>` + series.map((s) => `${s.name}: ${s.values[idx] ?? "neměřeno"}`).join("<br>"), e.clientX, e.clientY);
+      showTip(`<strong>PISA ${best}</strong><br>` + series.map((s) => `${s.name}: ${s.values[idx] ?? "nesrovnatelné"}`).join("<br>"), e.clientX, e.clientY);
     });
     hit.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
     root.append(hit);
