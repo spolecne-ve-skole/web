@@ -48,6 +48,8 @@ const FACTA = {
     msmtM03: ["MŠMT: výkonové výkazy 2025, M 3 (žáci a třídy k 30. 9. 2025)", "https://dsia.msmt.cz/vystupy/region/vu_region2025.html"],
     msmtRssz: ["MŠMT: Rejstřík škol a školských zařízení — otevřená data, kapacity k 17. 12. 2026", "https://lkod-ftp.msmt.gov.cz/00022985/88a7c12b-6084-4e47-8b50-46097c6e683f/RSSZ-cela-CR.jsonld"],
     vyhlaska27: ["Vyhláška č. 27/2016 Sb.", "https://www.zakonyprolidi.cz/cs/2016-27"],
+    pedagogPrac: ["Zákon o pedagogických pracovnících, § 3, § 4 a § 20: předpoklady a kvalifikace asistenta", "https://www.zakonyprolidi.cz/cs/2004-563#p20"],
+    whoAutismus: ["WHO: Autismus — různorodost schopností a potřeb podpory", "https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders"],
     nautisTn: ["TN Live: Do hloubky — rozhovor s Lenkou Bittmannovou o autismu a vzdělávání (12. 12. 2026)", "https://tn.nova.cz/video/11081-tn-live-do-hloubky/585081-autismus-spokojenemu-zivotu-branit-nemusi-muze-i-pomoci-v-originalite-rika-odbornice"]
   },
   topics: [
@@ -163,12 +165,19 @@ const FACTA = {
           claim("Asistent dostává konkrétní vedení, má čas na domluvu s učitelem a ví, kdy pomoc postupně stáhnout.", "eef", "csiKoop"),
           claim("Strukturované intervence vyškolených asistentů přinášejí podle Education Endowment Foundation v průměru tři až čtyři měsíce pokroku navíc.", "eef")
         ]},
+        { title: "Asistent pedagoga není osobní sluha dítěte", paragraphs: [
+          claim("Podle § 5 vyhlášky asistent podporuje pedagoga a podle jeho pokynů pracuje podle potřeby s žáky třídy. Má rozvíjet samostatnost, ne dělat úkoly za dítě. Doporučená podpora konkrétnímu žákovi tedy neznamená automaticky jednoho dospělého jen pro něj.", "vyhlaska27")
+        ]},
+        { title: "Stačí kurz? Záleží na práci a kvalifikaci", paragraphs: [
+          claim("Zákon rozlišuje kvalifikaci pro přímou pedagogickou činnost a pro pomocné výchovné práce. Pro první z nich vyžaduje nejméně maturitu s příslušnou pedagogickou přípravou; pro pomocné práce připouští i jiné vzdělávací cesty. Kurz z asistenta nedělá učitele ani speciálního pedagoga.", "pedagogPrac"),
+          "Zkušenost s nečinným nebo špatně vedeným asistentem je důvod řešit jeho práci a vedení školy. Sama nedokazuje, že jiná třída potřebnou pomoc nepotřebuje."
+        ]},
         { title: "Co se má změnit", paragraphs: [
           claim("Metodik asistentů a čas na spolupráci s učitelem patří mezi dobré části novely. Samy ale nepomohou škole, která podle nových parametrů o asistenty přijde nebo na metodika nedosáhne.", "t354")
         ]}
       ],
       amendment: claim("Metodik má být povinný až ve škole se třemi asistenty. Malé školy, které mohou přijít o všechny asistentské hodiny, tak nedostanou ani člověka, který by kvalitu jejich práce pomohl zlepšit.", "t354"),
-      sources: ["diss", "eef", "csiKoop", "t354"]
+      sources: ["diss", "eef", "csiKoop", "t354", "vyhlaska27", "pedagogPrac"]
     },
     {
       id: "naklady",
@@ -186,6 +195,9 @@ const FACTA = {
         ]},
         { title: "Co by měla dělat rozumná reforma", paragraphs: [
           "Nejdřív měřit výsledky podpory, kvalitu spolupráce a dopad na celou třídu. Potom posílit to, co funguje, a měnit to, co nefunguje. Plošné snížení podle velikosti školy tuto odpověď nedává."
+        ]},
+        { title: "Úspora na platu není celá bilance", paragraphs: [
+          "Pokud ztrátu podpory nahradí péče rodiče doma nebo jiné školní řešení, musíme porovnat i tyto dopady. Je potřeba znát rozsah náhradní práce, její cenu a vliv na výuku. Z diskuze ani z počtu asistentů samotného nelze spočítat, zda společnost skutečně ušetří."
         ]}
       ],
       amendment: claim("Novela přináší úsporu hlavně snížením počtu úvazků. Neobsahuje srovnatelnou náhradu pro děti a školy, které o jejich práci přijdou.", "t354"),
@@ -230,6 +242,67 @@ const FACTA = {
       ],
       amendment: "Snížení počtu asistentů přenese další práci na učitele. Stabilnější úvazky a metodické vedení jsou dobrý směr, ale jen tam, kde škole zároveň zůstane dost lidí.",
       sources: ["talis", "idea", "csiKoop", "apiv"]
+    },
+    {
+      id: "drive-bez-asistentu",
+      tag: "Dříve a dnes",
+      title: "Dřív to šlo bez asistentů. Proč dnes ne?",
+      overview: "Vzpomínka na vlastní třídu má cenu. Neříká ale, jak se dařilo všem dětem ani jakou pomoc potřebuje dnešní konkrétní třída. Rozhodovat má potřeba podpory a její výsledek.",
+      answer: "To, že ve vaší třídě asistent nebyl, nezpochybňujeme. Z toho ale nelze odvodit, že se všechny děti dobře učily nebo že je dnes bezpečné potřebnou pomoc odebrat.",
+      honest: "Některé školy i dnes dobře pracují bez asistenta. Jinde může být jeho práce špatně nastavená. Požadavek na účelnou pomoc a dobré výsledky je oprávněný; více dospělých samo o sobě úspěch nezaručuje.",
+      sections: [
+        { title: "Co se změnilo a co ne", paragraphs: [
+          claim("Děti s poruchami učení a chování chodily do běžných škol i před rokem 2016. Reforma přinesla financovaný nárok na podpůrná opatření. Nelze ji popsat jako jednorázový přesun všech dětí ze zrušených speciálních škol.", "paq25"),
+          "Samotný počet dětí ve třídě nepopisuje náročnost výuky: záleží také na jejich potřebách, spojených ročnících a způsobu práce. Zkušenost jedné generace proto není srovnáním účinnosti dvou systémů."
+        ]},
+        { title: "Jak poznat, zda je pomoc potřeba", paragraphs: [
+          claim("U konkrétního dítěte má potřeby posoudit poradenské zařízení. Škola pak vyhodnocuje, zda podpora funguje. Smyslem asistenta je podle vyhlášky aktivní zapojení a samostatnost žáka, ne trvalé nahrazování jeho práce.", "vyhlaska27")
+        ]}
+      ],
+      amendment: "Reformu posuzujme podle toho, co po změně zvládnou děti a učitelé. Škola, která přijde o potřebnou asistenci, musí mít včas zajištěnou jinou účinnou pomoc. Samotná vzpomínka na minulost ji nenahradí.",
+      related: { href: "asistenti.html", text: "Kdy asistent pomáhá a kdy může škodit" },
+      sources: ["paq25", "vyhlaska27"]
+    },
+    {
+      id: "hodnoceni",
+      tag: "Spravedlivé hodnocení",
+      title: "Dostávají děti s podporou lepší známky za nic?",
+      overview: "Úprava hodnocení má vyrovnat překážku při učení. Není to automatický nárok na lepší známku. Děti i rodiče potřebují srozumitelná pravidla a poctivou zpětnou vazbu.",
+      answer: claim("Zákon připouští úpravu hodnocení jako podpůrné opatření. Vyhláška vyžaduje jasná kritéria a zohlednění obtíží i pokroku žáka. Samotná přítomnost asistenta neurčuje známku ani automaticky nesnižuje očekávané výstupy.", "skolskyZakon", "vyhlaska27"),
+      honest: "Jestli děti nerozumějí rozdílným pravidlům nebo škola přikrášluje výsledky bez vysvětlení, pocit nespravedlnosti je pochopitelný. Příklad z internetové diskuze ale bez znalosti zadání a kritérií nelze rozhodnout.",
+      sections: [
+        { title: "Stejná známka nemusí popisovat stejnou práci", paragraphs: [
+          claim("Podpůrná opatření mohou měnit metodu, organizaci či hodnocení výuky. Úprava očekávaných výstupů je samostatná věc s vlastními podmínkami. Nelze ji automaticky přisoudit každému žákovi s diagnózou nebo asistentem.", "vyhlaska27"),
+          "Modelový příklad: pokud ověřujeme znalost přírodopisu, může dítě odpovědět ústně místo dlouhého psaní. Znalost tématu se stále ověřuje; mění se způsob, jak ji dítě prokáže."
+        ]},
+        { title: "Na co se ptát školy", bullets: [
+          "Co úloha ověřovala a podle jakých předem známých kritérií se hodnotila?",
+          "Šlo o jiný způsob odpovědi, nebo o jiné vzdělávací cíle?",
+          "Jak škola vysvětluje principy hodnocení celé třídě, aniž by zveřejňovala diagnózu či soukromé podklady spolužáka?"
+        ]}
+      ],
+      amendment: "Odebrání asistentských hodin nevyřeší nejasná pravidla hodnocení. Potřebujeme poctivě měřit pokrok a současně zachovat pomoc, díky které se děti mohou učit.",
+      sources: ["skolskyZakon", "vyhlaska27"]
+    },
+    {
+      id: "podpora-a-intelekt",
+      tag: "Schopnosti a potřeby",
+      title: "Znamená asistent nízkou inteligenci nebo špatnou výchovu?",
+      overview: "Ne. Potřeba podpory může souviset s komunikací, orientací, pozorností nebo sebeobsluhou. O schopnostech dítěte ani o jeho rodině nelze rozhodnout podle přítomnosti asistenta.",
+      answer: claim("Podpůrná opatření reagují na vzdělávací potřeby, ne na jedinou vlastnost dítěte. Zákon mezi nimi rozlišuje například zdravotní stav, kulturní prostředí a jiné životní podmínky. Podpora tedy není označení pro nízký intelekt.", "skolskyZakon"),
+      honest: "Pravidla, vedení k samostatnosti a spolupráce s rodinou jsou důležité. Ani dobré schopnosti ale nezaručují, že dítě zvládne všechny školní situace bez pomoci. Každé dítě potřebuje individuální posouzení.",
+      sections: [
+        { title: "Schopnosti nejsou totéž co zvládnutí školního dne", paragraphs: [
+          claim("WHO popisuje u lidí s autismem velmi různorodé schopnosti i potřeby pomoci. Intelekt se může pohybovat od výrazného oslabení až po nadprůměrnou úroveň. Z diagnózy proto nelze vyčíst školní výkon ani potřebný rozsah podpory.", "whoAutismus"),
+          claim("Vyhláška výslovně počítá také s pomocí při komunikaci, adaptaci, pohybu a sebeobsluze. Úkolem asistenta není jen vysvětlovat učivo dítěti, které mu nerozumí.", "vyhlaska27")
+        ]},
+        { title: "O vhodné škole nerozhoduje nálepka", paragraphs: [
+          claim("Speciální školy a třídy nejsou určeny jen dětem s mentálním postižením. Zákon vyjmenovává více skupin potřeb. Zařazení vyžaduje posouzení poradenského zařízení, žádost a soulad se zájmem dítěte. Neplatí proto ani „všichni s asistentem do speciální školy“, ani „bez mentálního postižení do ní nikdo nesmí“.", "skolskyZakon")
+        ]}
+      ],
+      amendment: "Potřeby dítěte nezmizí změnou financování. Pokud má dostat jinou formu podpory nebo přejít do jiné školy, řešení musí být vhodné a skutečně dostupné dříve, než se dosavadní pomoc omezí.",
+      related: { href: "specialni-skoly.html", text: "Kdy může být vhodná běžná a kdy speciální škola" },
+      sources: ["skolskyZakon", "vyhlaska27", "whoAutismus"]
     }
   ]
 };

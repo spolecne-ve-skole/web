@@ -98,7 +98,7 @@ ${paras}
 ${p.hrozi ? `        <p class="story__risk"><strong>Co hrozí: </strong>${esc(p.hrozi)}</p>\n` : ""}${p.pravidlo ? `        <p class="story__rule"><strong>Pravidlo novely: </strong>${esc(p.pravidlo)}${p.odkaz ? ` <a href="../${esc(p.odkaz)}">V rozboru</a>` : ""}</p>\n` : ""}${p.model ? `        <p class="tale__model">Také máte zkušenost s podporou ve škole? Pošlete nám vlastní příběh. Před zveřejněním vám upravený text pošleme ke schválení.</p>\n` : ""}      </div>
 
       <section class="tale__cta" aria-label="Co můžete udělat">
-        <p>Podpora ve škole ovlivňuje celou rodinu i třídu. Novela se dá ještě změnit.</p>
+        <p>Na dnešní podobě inkluze se nemusíme shodnout. Samotné snížení úvazků asistentů pedagoga bez funkční náhrady ale neřeší potíže ve třídách a může je ještě prohloubit. Spojme se za změnu, která zajistí potřebnou pomoc dětem i učitelům. Podpořte petici: nejdřív zajistit lepší podporu, potom omezovat tu současnou.</p>
         <p class="tale__actions"><a class="btn" href="../petice.html">Podepsat petici</a> <a class="btn btn--quiet" href="../pribehy.html#poslat">Poslat náš příběh</a></p>
       </section>${pager}
     </article>
