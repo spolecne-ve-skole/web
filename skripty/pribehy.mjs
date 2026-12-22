@@ -54,8 +54,6 @@ function page(p, i) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Do spuštění webu: vyhledávače stránku neindexují. Před zveřejněním odstranit. -->
-  <meta name="robots" content="noindex, nofollow">
   <title>${esc(p.nadpis)} – Příběhy rodin a škol – Společně ve škole</title>
   <meta name="description" content="${esc((p.model ? "Ilustrativní příběh: " : "") + desc)}">
   <link rel="canonical" href="${url}">
@@ -113,7 +111,6 @@ ${p.hrozi ? `        <p class="story__risk"><strong>Co hrozí: </strong>${esc(p.
           <a class="foot__brand" href="../index.html">Společně ve škole</a>
           <p class="foot__about">Rodičovská iniciativa za potřebnou pomoc dětem a kvalitní výuku celé třídy.</p>
           <p class="foot__contact">Napište nám: <a href="mailto:info@spolecneveskole.cz">info@spolecneveskole.cz</a></p>
-          <p class="foot__status">Pracovní prototyp, neveřejné.</p>
         </div>
         <nav class="foot__nav" aria-label="Informace o webu">
           <a href="../o-nas.html">Kdo jsme</a>

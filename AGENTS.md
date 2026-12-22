@@ -17,8 +17,8 @@ Web rodičovské iniciativy Společně ve škole k novele školského zákona o 
 - **Ochrana malých počtů (upřesněno Martinem 18. 12. 2026):** počet dětí se 4. a 5. stupněm podpory ve škole i družině zveřejňovat od 3 dětí, jinak `null` včetně skutečné nuly. Ostatní údaje o podpoře a hodinách AP se přebírají z veřejných dat MŠMT bez dřívějšího prahu 5. Stejné pravidlo platí pro kalkulačku i mapu; skrytá nová školní hodnota má společné rozmezí 0–48 hodin a nevyplňuje se skutečným chráněným počtem.
 - **Tvrzení:** co tvrdí vláda a RIA o novele, rozebírá `proc-novela.html`. Otázky o inkluzi obecně jsou v `fakta-data.js`; přehled je na `fakta.html` a podrobné stránky v `fakta/` vyrábí `skripty/fakta.mjs`. Každé tvrzení je na jednom místě.
 - **Zdroje:** každé tvrzení má zdroj (zákon, důvodová zpráva a RIA, MŠMT, ČŠI, výzkum). Vlastní výpočet označte. Doslovné citace jen ověřené v původním dokumentu, jinak „shrnutí stanoviska“.
-- **Ukázková data:** modelové příběhy (`model: true` v `pribehy-data.js`) a ukázkoví lidé a organizace (`ukazka: true` v `o-nas-data.js`) jsou vymyšlené a na webu viditelně označené. Nic vymyšleného nesmí vypadat jako skutečné. Žádná skutečná jména bez výslovného souhlasu.
-- **Do spuštění:** všechny stránky mají `noindex` a v patičce „Pracovní prototyp, neveřejné“. Neodstraňovat bez pokynu.
+- **Ukázková data:** modelové příběhy (`model: true` v `pribehy-data.js`) jsou vymyšlené a na webu viditelně označené. Ukázkoví lidé a organizace jsou od spuštění z `o-nas-data.js` odstranění, nové nepřidávejte. Nic vymyšleného nesmí vypadat jako skutečné. Žádná skutečná jména bez výslovného souhlasu.
+- **Web je spuštěný (22. 12. 2026, pokyn Martina):** stránky se indexují a nemají označení prototypu. Do nových stránek a generátorů nedávejte `noindex` ani „Pracovní prototyp, neveřejné“. `noindex` má jen `404.html`.
 - **Commity:** autor s noreply e-mailem GitHubu, ne pracovním. Před commitem `git status`: na repozitáři pracuje víc agentů, cizí rozdělanou práci necommitujte naslepo.
 
 ## Tón a texty

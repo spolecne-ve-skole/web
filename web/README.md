@@ -1,4 +1,4 @@
-# Web iniciativy – prototyp
+# Web iniciativy
 
 Statický web bez buildu a bez knihoven. Otevřete `index.html` dvojklikem v prohlížeči, nebo spusťte `python3 -m http.server` v této složce a jděte na http://localhost:8000.
 
@@ -14,8 +14,8 @@ Web je cesta: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), i
 - `fakta.html`, `fakta.js`, `fakta-data.js` – stručný přehled hlavních otázek o společném vzdělávání. Obsah je ve `fakta-data.js`; podrobné stránky vyrábí `node ../skripty/fakta.mjs` do `fakta/<id>.html`. Generátor se spouští i při nasazení. Grafy PISA jsou na detailu tématu výsledků.
 - `fakta/<id>.html` – vygenerované podrobné stránky témat. Ručně je neupravujte; po změně `fakta-data.js` spusťte generátor.
 - `petice.html` – požadavky petice a přehled veřejných stanovisek, ze kterých vycházejí.
-- `navrh-epetice.html` – samostatný pracovní návrh textu ePetice určený k připomínkám.
-- `o-nas.html`, `o-nas.js`, `o-nas-data.js` – Kdo jsme: zakladatel, organizace, školy a školky, osobnosti, politici. **Nový člověk nebo organizace = nový objekt v `o-nas-data.js`** (formát v hlavičce souboru). Položky s `ukazka: true` jsou vymyšlené, před spuštěním je smažte.
+- `navrh-epetice.html` – úplné znění petice zveřejněné v ePetici.
+- `o-nas.html`, `o-nas.js`, `o-nas-data.js` – Kdo jsme: zakladatel, organizace, školy a školky, osobnosti, politici. **Nový člověk nebo organizace = nový objekt v `o-nas-data.js`** (formát v hlavičce souboru).
 - `styles.css` – vzhled. Motiv školního sešitu: modrý inkoust, červený okraj pro háčky a škrty.
 - `data.js` – data kalkulačky, grafů, časové osy a citací na úvodní stránce a detailu výsledků.
 - `kraje-data.js` – generované agregace grafu podle velikosti školy za ČR a 14 krajů, z úplných M 3 + R 43 k 30. 9. 2025. Obnova: `python3 skripty/kraje.py data/csv web/kraje-data.js` z kořene repozitáře. Výstup obsahuje jen krajské a celostátní součty. Model přebírá ze `skoly.py`. Výběr kraje aktualizuje graf, souhrn, statistiky pod hranicí 15 a tabulku; parametr `?kraj=CZ064#data` umožňuje sdílení konkrétního kraje. Graf srovnává úvazky (výchozí 36 a modelové 32 hodin přímé práce na úvazek), nikoli přímé hodiny.
@@ -31,7 +31,7 @@ Web je cesta: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), i
 
 **Po každé změně CSS, JS nebo dat** zvyšte značku `?v=…` u `<link>` a `<script>` ve všech HTML souborech, které soubor načítají (`styles.css` načítají všechny). Jinak prohlížeče návštěvníků načtou starou verzi z mezipaměti a stránka se rozbije (např. nová data se starým skriptem).
 
-## Známá omezení prototypu
+## Známá omezení
 
 - Citace v sekci „Neříkají to jen rodiče“ jsou shrnutí stanovisek, ne doslovné citace. Na webu jsou tak i označené.
 - Kalkulačka počítá podle RIA k tisku 354. Konečná čísla stanoví nařízení vlády. Pravidlo koncentrace (175 % průměru obce) zahrnuté není.
@@ -41,7 +41,6 @@ Web je cesta: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), i
 - Data jsou k 30. 9. 2025. Výkaz k 30. 9. 2026 zatím na DSIA není.
 - Písma jsou systémová (Charter na Macu, jinde Cambria nebo Georgia), takže se vzhled mezi zařízeními liší.
 - Petice je od 22. 12. 2026 zveřejněná v ePetici: https://portal.gov.cz/e-petice/2318-asistenti-pedagoga-tam-kde-je-deti-potrebuji. Odkaz na podpis je v `petice.html` a `navrh-epetice.html`. Používejte tuhle veřejnou adresu; odkazy na obcan.portal.gov.cz vedou nepřihlášené rovnou na přihlášení.
-- Na stránce Kdo jsme jsou zatím ukázková, vymyšlená jména (`ukazka: true`).
 - Volná místa ve speciálních školách jsou z rejstříku (nejvyšší povolený počet žáků), tedy horní mez, ne skutečně obsazené učebny a učitelé. Rejstřík je k prosinci 2026, žáci k 30. 9. 2025.
 
 ## Revize kalkulačky 16. 12. 2026

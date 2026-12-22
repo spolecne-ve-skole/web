@@ -1,6 +1,6 @@
 # Společně ve škole – web
 
-Web rodičovské iniciativy k novele školského zákona o asistentech pedagoga (sněmovní tisk 354). Pracovní název, zatím neveřejné.
+Web rodičovské iniciativy k novele školského zákona o asistentech pedagoga (sněmovní tisk 354).
 
 Nosná myšlenka: stát musí dát podporu všem dětem, které ji potřebují, a pro každé najít vhodnou formu. **Jiná forma podpory ano, méně podpory ne.**
 
