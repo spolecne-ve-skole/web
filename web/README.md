@@ -40,7 +40,7 @@ Web je cesta: zaujmout (`index.html`), vysvětlit novelu (`proc-novela.html`), i
 - „Dnes“ = úvazky asistentů, na které školy v příloze R 43 žádaly peníze (17,9 tis.; RIA uvádí 17,1 tis. skutečných úvazků). Pro profily agregované podle RED_IZO používáme jako výchozí srovnání R 43; jde o metodickou volbu a ekvivalent PPČ, nikoli skutečně odpracované hodiny. R 13 používáme pro celostátní a krajské součty na stránce „My, děti“.
 - Data jsou k 30. 9. 2025. Výkaz k 30. 9. 2026 zatím na DSIA není.
 - Písma jsou systémová (Charter na Macu, jinde Cambria nebo Georgia), takže se vzhled mezi zařízeními liší.
-- Odkaz na podpis petice zatím není, `petice.html` ukazuje jen požadavky.
+- Petice je od 22. 12. 2026 zveřejněná v ePetici: https://portal.gov.cz/e-petice/2318-asistenti-pedagoga-tam-kde-je-deti-potrebuji. Odkaz na podpis je v `petice.html` a `navrh-epetice.html`. Používejte tuhle veřejnou adresu; odkazy na obcan.portal.gov.cz vedou nepřihlášené rovnou na přihlášení.
 - Na stránce Kdo jsme jsou zatím ukázková, vymyšlená jména (`ukazka: true`).
 - Volná místa ve speciálních školách jsou z rejstříku (nejvyšší povolený počet žáků), tedy horní mez, ne skutečně obsazené učebny a učitelé. Rejstřík je k prosinci 2026, žáci k 30. 9. 2025.
 
