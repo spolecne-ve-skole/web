@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Asistenti pedagoga tam, kde je děti potřebují – petice – Společně ve škole</title>
-  <meta name="description" content="Chceme, aby změna financování asistentů pedagoga nesnížila pomoc dětem, které ji potřebují, ani kvalitu výuky celých tříd. Žádáme Sněmovnu o potřebnou podporu každému dítěti, spravedlivé financování malých škol, podmínky známé předem, odklad změny a přechod bez přerušení pomoci.">
+  <meta name="description" content="Podle odhadu vlády by ubylo asi 3 000 úvazků asistentů pedagoga. Žádáme poslance, aby změnu financování bez čtyř pojistek pro děti a školy neschválili.">
   <link rel="canonical" href="https://spolecneveskole.cz/petice/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:site_name" content="Společně ve škole">
   <meta property="og:title" content="Petice: Asistenti pedagoga tam, kde je děti potřebují">
-  <meta property="og:description" content="Chceme, aby změna financování asistentů pedagoga nesnížila pomoc dětem, které ji potřebují, ani kvalitu výuky celých tříd. Žádáme Sněmovnu o potřebnou podporu každému dítěti, spravedlivé financování malých škol, podmínky známé předem, odklad změny a přechod bez přerušení pomoci.">
+  <meta property="og:description" content="Podle odhadu vlády by ubylo asi 3 000 úvazků asistentů pedagoga. Žádáme poslance, aby změnu financování bez čtyř pojistek pro děti a školy neschválili.">
   <meta property="og:url" content="https://spolecneveskole.cz/petice/">
   <meta property="og:image" content="https://spolecneveskole.cz/images/sdileni/petice.jpg">
   <meta property="og:image:width" content="1200">
@@ -19,12 +19,55 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css?v=20261220hero">
   <style>
-    /* Jeden vystředěný sloupec pro úvod, požadavky i zdroje. */
     .petition-page main .wrap { max-width: 58rem; }
-    .petition-page .page-hero .lede,
-    .petition-page .petition-draft__intro,
-    .petition-page .public-positions__intro,
-    .petition-page .prose { max-width: none; }
+    .petition-page .public-positions__intro, .petition-page .prose { max-width: none; }
+    .petition-page .page-hero { padding-block: clamp(2rem, 5vw, 3.5rem) 2rem; }
+    .petition-page h1 { max-width: 28ch; text-wrap: balance; }
+    .petition-page .page-hero p { max-width: 71ch; }
+    .petition-page .hero__links { align-items: center; gap: .8rem 1.5rem; margin-bottom: 0; }
+    .petition-page .hero__links a { font-weight: 600; }
+    .petition-page .hero__links .btn { padding-block: .6rem; }
+    .petition-points { background: var(--surface); border-top: 1px solid var(--rule); }
+    .petition-points .wrap { --margin: clamp(2.2rem, 7vw, 5rem); }
+    .petition-notes { position: relative; padding-block: 2rem .5rem; }
+    .petition-notes::before { content: ""; position: absolute; inset: 0 auto 0 var(--margin); border-left: 1px solid #d88a98; }
+    .petition-notes h2, .petition-notes li { padding-left: calc(var(--margin) + clamp(1rem, 3vw, 2rem)); }
+    .petition-notes h2 { margin: 0; text-wrap: balance; }
+    .petition-notes ol { list-style: none; padding: 0; margin: 0; }
+    .petition-notes li { position: relative; padding-block: 1.65rem; }
+    .petition-notes li + li { border-top: 1px solid var(--rule); }
+    .petition-notes h3 { font-size: clamp(1.35rem, 3vw, var(--step-2)); text-wrap: pretty; }
+    .petition-notes h3 span { position: absolute; left: 0; width: var(--margin); color: var(--red); text-align: center; }
+    .petition-notes p { max-width: 69ch; margin: .65rem 0 0; }
+    .petition-notes blockquote { margin: 0 0 1rem; color: var(--ink); font-weight: 600; }
+    .petition-notes h2, .petition-notes li { scroll-margin-top: 6rem; }
+    .petition-choice { background: var(--ink); color: white; padding-block: clamp(1.75rem, 4vw, 3rem); scroll-margin-top: 1rem; }
+    .petition-choice h2, .petition-choice h3 { color: inherit; margin-bottom: .5rem; text-wrap: balance; }
+    .petition-choice p { margin: 0; max-width: 59ch; }
+    .petition-choice__option { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; align-items: center; gap: 1rem 2rem; }
+    .petition-choice .btn { text-align: center; background: white; color: var(--ink); font-size: 1.1rem; }
+    .petition-choice .btn:hover { background: var(--paper); text-decoration: underline; }
+    .petition-choice .btn--quiet { color: white; background: transparent; box-shadow: inset 0 0 0 1px #bcc5ea; font-size: 1rem; }
+    .petition-choice .btn--quiet:hover { background: #ffffff14; }
+    .petition-choice__portal { display: grid; gap: .45rem; text-align: center; }
+    .petition-choice__portal small { font-size: .875rem; color: #dce3ff; }
+    .petition-choice .petition-choice__story { margin-top: 1rem; max-width: none; font-size: 1rem; }
+    .petition-choice__story a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+    .petition-choice__story a:hover { text-decoration-thickness: .14em; }
+    .petition-choice__or { display: flex; align-items: center; gap: 1rem; margin-block: 1.25rem; color: #dce3ff; }
+    .petition-choice__or::before, .petition-choice__or::after { content: ""; flex: 1; border-top: 1px solid #ffffff66; }
+    .petition-choice__alternative p { font-size: 1rem; color: #eef1ff; }
+    .petition-choice .petition-choice__note { font-size: .925rem; margin-top: 1.25rem; color: #dce3ff; max-width: none; }
+    @media (max-width: 760px) {
+      .petition-choice__option { grid-template-columns: 1fr; }
+      .petition-choice h2, .petition-notes h2 { font-size: 1.75rem; }
+      .petition-notes h3 span { text-align: left; }
+      .petition-page .hero__links { margin-top: 1rem; }
+    }
+    @media print {
+      .petition-choice, .petition-choice p, .petition-choice .btn { background: white; color: var(--text); }
+      .petition-notes li, .petition-choice { break-inside: avoid; }
+    }
   </style>
 </head>
 <body class="petition-page">
@@ -49,100 +92,77 @@
 
     <section class="page-hero" aria-labelledby="petice-title">
       <div class="wrap">
-        <p class="section-kicker">Petice: Asistenti pedagoga tam, kde je děti potřebují</p>
-        <h1 id="petice-title">Pomoc dětem. Opora pro celou třídu.</h1>
-        <p class="lede">Asistent pedagoga pomáhá dětem zapojit se do výuky a učiteli pracovat s celou třídou. Navržená změna financování ale podle vládního odhadu znamená přibližně o 3 000 úvazků asistentů méně.</p>
-        <p><strong>Potřeby dětí ale nezmizí změnou výpočtu.</strong></p>
-        <p>Přednostně vás prosíme o podpis <strong>státní ePetice na Portálu občana</strong>. Podpis se ověřuje prostřednictvím Identity občana.</p>
-        <p class="hero__links"><a class="btn" href="https://portal.gov.cz/e-petice/2318-asistenti-pedagoga-tam-kde-je-deti-potrebuji">Podepsat státní ePetici&nbsp;↗</a> <a class="btn btn--quiet" href="/navrh-epetice.html">Přečíst celé znění petice</a></p>
+        <p class="section-kicker">Petice Poslanecké sněmovně</p>
+        <h1 id="petice-title">Asistenti pedagoga tam, kde je děti potřebují</h1>
+        <p class="lede">Podle <a href="#zdroje-cisel">odhadu vlády</a> by po změně financování ubylo oproti květnu 2026 přibližně <strong>3&nbsp;000 úvazků asistentů pedagoga</strong>. Školy do 200 žáků by dohromady přišly o&nbsp;víc než třetinu úvazků.</p>
+        <p>Podle <a href="/proc-novela.html">vládního návrhu</a> má od 1.&nbsp;září 2027 o penězích na asistenty rozhodovat vzorec. Zohlední počet žáků, naplněnost tříd a počet dětí, kterým poradna doporučila vyšší míru podpory. Školy s průměrem pod 15 žáků na třídu by podle <a href="https://www.paqresearch.cz/post/reforma-asistentu-pedagoga/">analýzy PAQ Research</a> přišly v průměru asi o 80&nbsp;% úvazků. Některým by nevyšla ani hodina.</p>
+        <p>Potřeby dětí nezmizí změnou výpočtu. Přiměřeným úsporám se nebráníme, nesmějí ale omezit pomoc, kterou děti potřebují. <strong>Žádáme poslance, aby návrh bez čtyř pojistek neschválili.</strong></p>
+        <p class="hero__links">
+          <a class="btn" href="#podepsat">Jak petici podpořit <span aria-hidden="true">↓</span></a>
+          <a href="/navrh-epetice.html">Přečíst celé znění petice</a>
+        </p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="email-support-title">
+    <section class="petition-points" aria-labelledby="pozadavky-title">
       <div class="wrap">
-        <h2 id="email-support-title">Nemůžete podepsat státní ePetici?</h2>
-        <p>Pokud státní ePetici z jakéhokoli důvodu využít nemůžete, budeme rádi i za vaše vyjádření podpory. Vyplníte své jméno, příjmení a e-mail a podporu potvrdíte odkazem ve zprávě. Identitu občana k tomu nepotřebujete. Zveřejnění jména je dobrovolné.</p>
-        <p>Jde o samostatné vyjádření podpory, které nenahrazuje podpis státní ePetice. E-mail ověřuje přístup ke schránce, nikoli totožnost. Počty obou forem podpory nesčítáme.</p>
-        <p><a class="btn btn--quiet" href="https://podpora.spolecneveskole.cz/">Podpořit požadavky petice e-mailem</a></p>
-      </div>
-    </section>
-
-    <section class="petition-draft" aria-labelledby="pozadavky-title">
-      <div class="wrap">
-        <div class="petition-draft__intro">
-          <h2 id="pozadavky-title">Co musí změna zajistit</h2>
-          <p>Podporujeme rozumné změny a přiměřené úspory. Žádáme Sněmovnu o čtyři záruky, aby potřebná pomoc dětem pokračovala.</p>
+        <div class="petition-notes">
+          <h2 id="pozadavky-title">Žádáme poslance o čtyři pojistky</h2>
+          <ol role="list">
+            <li id="pojistka-1">
+              <h3><span aria-hidden="true">1.</span> Potřebnou podporu každému dítěti.</h3>
+              <blockquote cite="/navrh-epetice.html#text-title"><p>„Podpora musí odpovídat potřebám dítěte ve všech ročnících, ve výuce i v družině. Pokud běžný výpočet nestačí nebo se potřeby změní během školního roku, stát musí podle jasných pravidel financovat dodatečnou podporu.“</p></blockquote>
+              <p>Představme si, že ve dvou třídách potřebují děti pomoc asistenta každý den první dvě vyučovací hodiny. Škole ale podle vzorce vyjdou peníze jen na dvě hodiny denně pro obě třídy dohromady. Ať je ředitel rozdělí jakkoli, některé děti zůstanou část výuky bez potřebné pomoci.</p>
+              <p>Tady je nedostatek hodin zřejmý už při sestavování rozvrhu. Jindy se potřeby dítěte změní až během roku, třeba když začne chodit do družiny. V obou případech musí být jasné, jak škola doloží, kolik hodin jí chybí, kdo o nich rozhodne a kdy dostane peníze. Dítě nemůže čekat na další školní rok.</p>
+            </li>
+            <li id="pojistka-2">
+              <h3><span aria-hidden="true">2.</span> Spravedlivé financování malých škol a malotřídek.</h3>
+              <blockquote cite="/navrh-epetice.html#text-title"><p>„Výpočet musí zohledňovat skutečné potřeby dětí i výuku spojených ročníků. Nízký počet žáků ani nízká průměrná naplněnost tříd nesmějí samy o sobě vyloučit financování potřebné podpory.“</p></blockquote>
+              <p>Pokud má škola v průměru <a href="/proc-novela.html#a8">méně než 15 žáků na třídu</a>, podle navrženého vzorce by za děti se třetím stupněm podpory nedostala ani jednu hodinu asistenta. Na výsledku nic nezmění, jestli je takové dítě ve škole jedno, nebo jich je deset. Započítaly by se jen děti se <a href="/proc-novela.html#a7">čtvrtým nebo pátým stupněm podpory</a>.</p>
+              <p>Vezměme si školu, kde má každý z pěti ročníků vlastní třídu. Ve třetí třídě je 22 dětí, v ostatních po 12. <a href="/index.html#kalkulacka">Průměr za celou školu</a> je 14 žáků na třídu. Pokud žádné dítě nemá čtvrtý ani pátý stupeň podpory, vyšla by celé škole nula hodin asistenta.</p>
+              <p>Ministerstvo počítá s tím, že v menší třídě má učitelka na každé dítě víc času. Pokud ale škola nesežene peníze jinde, zůstane učitelka na všech 22 dětí sama. V malotřídce zase může být dětí méně, ale jedna učitelka učí současně třeba prvňáky číst a třeťáky násobit.</p>
+              <p>Když škola potřebnou pomoc nezajistí, rodičům někdy nezbývá než hledat pro dítě jinou školu. Přijetí jinde ale nemají zaručené.</p>
+            </li>
+            <li id="pojistka-3">
+              <h3><span aria-hidden="true">3.</span> Pravidla a dopady známé předem.</h3>
+              <blockquote cite="/navrh-epetice.html#text-title"><p>„Před schválením změny zveřejnit pravidla a doložit, že podle nich školy dokážou potřebnou podporu zajistit. Rodiče musí znát podmínky před začátkem zápisů. Školy a zřizovatelé je musí znát včas, aby mohli plánovat. Sledovat dopady na děti i výuku a napravovat zjištěné nedostatky.“</p></blockquote>
+              <p>Ještě před hlasováním by měl stát na konkrétních školách ukázat, kolik hodin asistenta jim podle nových pravidel vyjde. Když škola tyto hodiny rozepíše do rozvrhu, dostane se pomoc k dětem, které ji potřebují? Pokud někde hodiny chybějí, musí být předem jasné, kdo je zaplatí.</p>
+              <p>Rodiče se už před zápisem rozhodují, kam dítě přihlásí. Ředitel potřebuje vědět, jak velký úvazek může asistentce nabídnout. Obec jako zřizovatel potřebuje včas sestavit rozpočet.</p>
+              <p>Po zavedení změny má stát ověřovat i to, zda děti dostávají potřebnou pomoc a jak se učitelům daří věnovat celé třídě. Pokud se ukáže, že například v družině pomoc chybí, musí stát zajistit nápravu.</p>
+            </li>
+            <li id="pojistka-4">
+              <h3><span aria-hidden="true">4.</span> Odklad a postupný přechod.</h3>
+              <blockquote cite="/navrh-epetice.html#text-title"><p>„Změnu financování odložit, aby se školy i rodiče mohli včas připravit. Před jejím zavedením zajistit uvedené podmínky a peníze na zachování potřebné podpory bez přerušení. Samotný odklad neřeší nedostatky navrženého financování.“</p></blockquote>
+              <p>Když ředitel v červnu neví, zda bude mít od září peníze na asistentku, těžko jí nabídne smlouvu na další školní rok. Než se o penězích rozhodne, může odejít jinam. Děti tak mohou přijít o člověka, který je zná a ví, jak jim pomoci.</p>
+              <p>Posunutí termínu samo o sobě nezmění výsledek vzorce. Škole, které dnes vychází nula hodin, by při stejných podmínkách vyšla nula i o rok později. Čas získaný odkladem má stát využít k úpravě pravidel a zajištění peněz. Při postupném přechodu musí dosavadní pomoc pokračovat až do chvíle, kdy ji škola dokáže zajistit podle nových pravidel. Rodiče i učitelé tak budou předem vědět, kdo bude s dítětem pracovat od prvního dne školy.</p>
+            </li>
+          </ol>
         </div>
+      </div>
+    </section>
 
-        <ol class="demand-cards">
-          <li class="demand-card">
-            <div class="demand-card__heading">
-              <span class="demand-card__number" aria-hidden="true">1</span>
-              <h3>Pomoc podle skutečných potřeb dítěte</h3>
-            </div>
-            <p class="demand-card__ask">Pomoc musí odpovídat tomu, co dítě skutečně potřebuje, ve výuce i v družině.</p>
-            <div class="demand-card__detail demand-card__detail--single">
-              <div>
-                <h4>Když školní výpočet nestačí</h4>
-                <p>Škola dostane určitý počet hodin podpory. Může se ale stát, že v konkrétní třídě nestačí nebo že se potřeby dítěte během roku změní. V takové situaci musí být možné získat další pomoc hrazenou státem. Nemá záležet na tom, zda potřebné peníze dokáže najít obec nebo rodina.</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="demand-card">
-            <div class="demand-card__heading">
-              <span class="demand-card__number" aria-hidden="true">2</span>
-              <h3>Podpora i v malé škole a malotřídce</h3>
-            </div>
-            <p class="demand-card__ask">Nízký počet žáků nesmí sám o sobě rozhodnout, že škola nedostane peníze na potřebnou pomoc.</p>
-            <div class="demand-card__detail demand-card__detail--single">
-              <div>
-                <h4>Malá třída neznamená menší potřebu pomoci</h4>
-                <p>Průměr celé školy neříká, kolik podpory potřebuje konkrétní třída nebo dítě. V malotřídce navíc učitel pracuje s více ročníky současně. Financování proto musí zohlednit skutečné podmínky výuky, nejen počet žáků.</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="demand-card">
-            <div class="demand-card__heading">
-              <span class="demand-card__number" aria-hidden="true">3</span>
-              <h3>Pravidla známá před rozhodováním</h3>
-            </div>
-            <p class="demand-card__ask">Rodiče musí znát podmínky před zápisy. Školy je potřebují včas pro plánování.</p>
-            <div class="demand-card__detail demand-card__detail--single">
-              <div>
-                <h4>Rodina vybírá školu předem</h4>
-                <p>Rodiče dítěte, které už má doporučenou podporu, potřebují při výběru první třídy vědět, zda a jak ji škola zajistí. Bez jasných pravidel se rozhodují s nejistotou, jestli bude pomoc skutečně dostupná. Ani ředitelé jim nemohou dát spolehlivou odpověď, pokud neznají budoucí financování a kapacitu svého týmu. Před schválením změny proto musí být doloženo, že potřebnou pomoc půjde zajistit. Po spuštění je třeba sledovat dopady a napravovat problémy.</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="demand-card">
-            <div class="demand-card__heading">
-              <span class="demand-card__number" aria-hidden="true">4</span>
-              <h3>Čas na přípravu bez přerušení pomoci</h3>
-            </div>
-            <p class="demand-card__ask">Změnu je třeba odložit, dokud nebude připravený přechod bez přerušení potřebné pomoci.</p>
-            <div class="demand-card__detail demand-card__detail--single">
-              <div>
-                <h4>Čas na přípravu musí být skutečně využitý</h4>
-                <p>Zveřejněním pravidel příprava nekončí. Školy potřebují čas najít a udržet asistenty, sestavit jejich úvazky a sladit práci s učiteli. Rodiče potřebují včas vědět, jak bude pomoc jejich dítěti pokračovat. Přechod proto musí mít plán i zajištěné peníze. Samotné posunutí data nezaručí, že pomoc nevypadne.</p>
-              </div>
-            </div>
-          </li>
-        </ol>
-
-        <aside class="petition-action" id="podepsat" aria-labelledby="petition-sign-title">
+    <section class="petition-choice" id="podepsat" aria-labelledby="petition-sign-title" tabindex="-1">
+      <div class="wrap">
+        <div class="petition-choice__option">
           <div>
-            <p class="petition-action__label">Petice je spuštěná</p>
-            <h2 id="petition-sign-title">Podepište petici „Asistenti pedagoga tam, kde je děti potřebují“</h2>
-            <p>Podepisuje se elektronicky ve státní službě ePetice. Na stránce petice zvolte „Podepsat petici“ a přihlaste se Identitou občana, například bankovní identitou, Mobilním klíčem eGovernmentu nebo mojeID.</p>
+            <h2 id="petition-sign-title">Podepište státní ePetici</h2>
+            <p>Dejte prosím přednost podpisu na Portálu občana. Ověření totožnosti nám umožní doložit Sněmovně, kolik lidí petici podepsalo. K přihlášení přes Identitu občana můžete použít třeba bankovní identitu.</p>
           </div>
-          <div class="petition-action__cta">
-            <a class="btn" href="https://portal.gov.cz/e-petice/2318-asistenti-pedagoga-tam-kde-je-deti-potrebuji">Podepsat státní ePetici&nbsp;↗</a>
-            <p>Otevře se oficiální stránka petice na portal.gov.cz.</p>
+          <div class="petition-choice__portal">
+            <a class="btn" href="https://portal.gov.cz/e-petice/2318-asistenti-pedagoga-tam-kde-je-deti-potrebuji" target="_blank" rel="noopener noreferrer" aria-describedby="portal-tab">Podepsat ePetici <span aria-hidden="true">↗</span></a>
+            <small id="portal-tab">Otevře se v nové kartě</small>
           </div>
-        </aside>
+        </div>
+        <p class="petition-choice__story">Už jste ePetici podepsali? <a href="/pribehy.html#poslat">Pošlete nám svůj příběh</a>. Znovu se podepisovat nemusíte.</p>
+        <div class="petition-choice__or">nebo</div>
+        <div class="petition-choice__option petition-choice__alternative">
+          <div>
+            <h3 id="email-support-title">Podpořte nás e-mailem</h3>
+            <p>Pokud z jakéhokoli důvodu nemůžete podepsat ePetici, budeme rádi i za podporu e-mailem. Uvedete své jméno a podporu potvrdíte odkazem ve zprávě. Zveřejnění jména je dobrovolné.</p>
+          </div>
+          <a class="btn btn--quiet" href="https://podpora.spolecneveskole.cz/">Vyjádřit podporu</a>
+        </div>
+        <p class="petition-choice__note">E-mail ověřuje jen přístup ke schránce. Tuto podporu proto počítáme odděleně od podpisů státní ePetice.</p>
       </div>
     </section>
 
@@ -153,9 +173,6 @@
           <h2 id="stanoviska-title">Z čeho naše požadavky vycházejí</h2>
           <p>Dětský ombudsman, ředitelé, samosprávy a odborné organizace zveřejnili vlastní připomínky. Jejich návrhy se v jednotlivostech liší. Opakuje se v nich ochrana potřebné podpory, předvídatelný přechod a požadavek známých pravidel.</p>
         </div>
-
-        <details>
-          <summary>Zobrazit veřejná stanoviska a jejich zdroje</summary>
 
         <div class="position-sources" aria-labelledby="kdo-navrhuje-title">
           <h3 id="kdo-navrhuje-title">Kdo už co navrhl</h3>
@@ -225,7 +242,6 @@
             <p>Na datech ukazuje výrazný dopad na málo naplněné školy a doporučuje mírnější, postupný náběh změny. Upozorňuje také na rušení plošné podpory v prvních třídách. <a href="https://www.paqresearch.cz/post/reforma-asistentu-pedagoga/">Analýza PAQ Research&nbsp;↗</a></p>
           </article>
         </div>
-        </details>
       </div>
     </section>
 
@@ -235,7 +251,7 @@
         <p>Přečtěte si <a href="/navrh-epetice.html">úplné znění</a> a <a href="/epetice-podklady.pdf">přehled „Z čeho vycházejí čísla v petici“ (PDF, 1 strana)</a>. Připomínky můžete poslat na <a href="mailto:info@spolecneveskole.cz">info@spolecneveskole.cz</a>.</p>
         <h3 id="zdroje-cisel">Zdroje a další vysvětlení</h3>
         <ul>
-          <li><a href="https://www.psp.cz/sqw/text/orig2.sqw?idd=281918">Vládní hodnocení dopadů (RIA, zejména s. 17 a 24–25)</a> — zdroj odhadu přibližně 3 000 úvazků méně.</li>
+          <li><a href="https://www.psp.cz/sqw/text/orig2.sqw?idd=281918">Vládní hodnocení dopadů (RIA, zejména s. 17 a 24–25)</a> počítá s celkovým poklesem přibližně o 3&nbsp;000 úvazků oproti květnu 2026. Ve skupině škol do 200 žáků by počet úvazků klesl o 36–37&nbsp;%.</li>
           <li><a href="/index.html#podporujeme">Co na novele podporujeme a co z toho zbude</a></li>
           <li><a href="/index.html#kalkulacka">Kolik hodin asistentů dostane vaše škola</a></li>
           <li><a href="/proc-novela.html">Rozbor novely: argumenty vlády a co z nich platí</a></li>
