@@ -63,6 +63,7 @@ function page(p, i) {
   <meta property="og:description" content="${esc((p.model ? "Ilustrativní příběh: " : "") + desc)}">
   <meta property="og:url" content="${url}">${og}
   <link rel="stylesheet" href="../styles.css?v=${ver("styles.css")}">
+  <link rel="stylesheet" href="../podpora.css?v=${ver("podpora.css")}">
   <link rel="stylesheet" href="../pribehy.css?v=${ver("pribehy.css")}">
 </head>
 <body>
@@ -98,8 +99,19 @@ ${paras}
 ${p.hrozi ? `        <p class="story__risk"><strong>Co hrozí: </strong>${esc(p.hrozi)}</p>\n` : ""}${p.pravidlo ? `        <p class="story__rule"><strong>Pravidlo novely: </strong>${esc(p.pravidlo)}${p.odkaz ? ` <a href="../${esc(p.odkaz)}">V rozboru</a>` : ""}</p>\n` : ""}${p.model ? `        <p class="tale__model">Také máte zkušenost s podporou ve škole? Pošlete nám vlastní příběh. Před zveřejněním vám upravený text pošleme ke schválení.</p>\n` : ""}      </div>
 
       <section class="tale__cta" aria-label="Co můžete udělat">
-        <p>Na dnešní podobě inkluze se nemusíme shodnout. Samotné snížení úvazků asistentů pedagoga bez funkční náhrady ale neřeší potíže ve třídách a může je ještě prohloubit. Spojme se za změnu, která zajistí potřebnou pomoc dětem i učitelům. Podpořte petici: nejdřív zajistit lepší podporu, potom omezovat tu současnou.</p>
-        <p class="tale__actions"><a class="btn" href="../petice.html">Podepsat petici</a> <a class="btn btn--quiet" href="../pribehy.html#poslat">Poslat náš příběh</a></p>
+        <p>Na dnešní podobě inkluze se nemusíme shodnout. Samotné snížení úvazků asistentů pedagoga bez funkční náhrady ale neřeší potíže ve třídách a může je ještě prohloubit. Spojme se za změnu, která zajistí potřebnou pomoc dětem i učitelům. Nejdřív zajistěme lepší podporu, teprve potom omezujme tu současnou.</p>
+        <div class="support-options" role="group" aria-label="Vyberte si, jak nás podpoříte">
+          <div>
+            <a class="btn" href="https://portal.gov.cz/e-petice/2318-asistenti-pedagoga-tam-kde-je-deti-potrebuji" target="_blank" rel="noopener noreferrer" aria-label="Podepsat petici na gov.cz v nové kartě">Podepsat petici na gov.cz&nbsp;↗</a>
+            <span><strong>Tento podpis má pro nás větší váhu,</strong> protože stát ověří vaši totožnost. Přihlásíte se třeba bankovní identitou.</span>
+          </div>
+          <div>
+            <a class="btn" href="https://podpora.spolecneveskole.cz/">Podpořit výzvu e‑mailem</a>
+            <span>Bez přihlášení. Zadáte jméno a e‑mail a podporu potvrdíte odkazem ve zprávě.</span>
+          </div>
+        </div>
+        <p class="support-note"><strong>Stačí jedna možnost.</strong> Podporu e‑mailem a podpisy petice počítáme zvlášť.</p>
+        <p class="tale__actions"><a href="../pribehy.html#poslat">Poslat náš příběh</a></p>
       </section>${pager}
     </article>
   </main>

@@ -18,57 +18,8 @@
   <meta property="og:image:alt" content="Co chceme změnit. Portrét Jana Amose Komenského.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css?v=20261220hero">
-  <style>
-    .petition-page main .wrap { max-width: 58rem; }
-    .petition-page .public-positions__intro, .petition-page .prose { max-width: none; }
-    .petition-page .page-hero { padding-block: clamp(2rem, 5vw, 3.5rem) 2rem; }
-    .petition-page h1 { max-width: 28ch; text-wrap: balance; }
-    .petition-page .page-hero p { max-width: 71ch; }
-    .petition-page .hero__links { align-items: center; gap: .8rem 1.5rem; margin-bottom: 0; }
-    .petition-page .hero__links a { font-weight: 600; }
-    .petition-page .hero__links .btn { padding-block: .6rem; }
-    .petition-points { background: var(--surface); border-top: 1px solid var(--rule); }
-    .petition-points .wrap { --margin: clamp(2.2rem, 7vw, 5rem); }
-    .petition-notes { position: relative; padding-block: 2rem .5rem; }
-    .petition-notes::before { content: ""; position: absolute; inset: 0 auto 0 var(--margin); border-left: 1px solid #d88a98; }
-    .petition-notes h2, .petition-notes li { padding-left: calc(var(--margin) + clamp(1rem, 3vw, 2rem)); }
-    .petition-notes h2 { margin: 0; text-wrap: balance; }
-    .petition-notes ol { list-style: none; padding: 0; margin: 0; }
-    .petition-notes li { position: relative; padding-block: 1.65rem; }
-    .petition-notes li + li { border-top: 1px solid var(--rule); }
-    .petition-notes h3 { font-size: clamp(1.35rem, 3vw, var(--step-2)); text-wrap: pretty; }
-    .petition-notes h3 span { position: absolute; left: 0; width: var(--margin); color: var(--red); text-align: center; }
-    .petition-notes p { max-width: 69ch; margin: .65rem 0 0; }
-    .petition-notes blockquote { margin: 0 0 1rem; color: var(--ink); font-weight: 600; }
-    .petition-notes h2, .petition-notes li { scroll-margin-top: 6rem; }
-    .petition-choice { background: var(--ink); color: white; padding-block: clamp(1.75rem, 4vw, 3rem); scroll-margin-top: 1rem; }
-    .petition-choice h2, .petition-choice h3 { color: inherit; margin-bottom: .5rem; text-wrap: balance; }
-    .petition-choice p { margin: 0; max-width: 59ch; }
-    .petition-choice__option { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; align-items: center; gap: 1rem 2rem; }
-    .petition-choice .btn { text-align: center; background: white; color: var(--ink); font-size: 1.1rem; }
-    .petition-choice .btn:hover { background: var(--paper); text-decoration: underline; }
-    .petition-choice .btn--quiet { color: white; background: transparent; box-shadow: inset 0 0 0 1px #bcc5ea; font-size: 1rem; }
-    .petition-choice .btn--quiet:hover { background: #ffffff14; }
-    .petition-choice__portal { display: grid; gap: .45rem; text-align: center; }
-    .petition-choice__portal small { font-size: .875rem; color: #dce3ff; }
-    .petition-choice .petition-choice__story { margin-top: 1rem; max-width: none; font-size: 1rem; }
-    .petition-choice__story a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
-    .petition-choice__story a:hover { text-decoration-thickness: .14em; }
-    .petition-choice__or { display: flex; align-items: center; gap: 1rem; margin-block: 1.25rem; color: #dce3ff; }
-    .petition-choice__or::before, .petition-choice__or::after { content: ""; flex: 1; border-top: 1px solid #ffffff66; }
-    .petition-choice__alternative p { font-size: 1rem; color: #eef1ff; }
-    .petition-choice .petition-choice__note { font-size: .925rem; margin-top: 1.25rem; color: #dce3ff; max-width: none; }
-    @media (max-width: 760px) {
-      .petition-choice__option { grid-template-columns: 1fr; }
-      .petition-choice h2, .petition-notes h2 { font-size: 1.75rem; }
-      .petition-notes h3 span { text-align: left; }
-      .petition-page .hero__links { margin-top: 1rem; }
-    }
-    @media print {
-      .petition-choice, .petition-choice p, .petition-choice .btn { background: white; color: var(--text); }
-      .petition-notes li, .petition-choice { break-inside: avoid; }
-    }
-  </style>
+  <link rel="stylesheet" href="/podpora.css?v=1">
+  <link rel="stylesheet" href="/petice.css?v=3">
 </head>
 <body class="petition-page">
   <a class="skip" href="#obsah">Přejít na obsah</a>
@@ -82,7 +33,7 @@
           <li><a href="/fakta.html">Fakta</a></li>
           <li><a href="/deti.html">Děti</a></li>
           <li><a href="/pribehy.html">Příběhy</a></li>
-          <li><a class="nav__cta" href="/petice/" aria-current="page">Petice</a></li>
+          <li><a class="nav__cta" href="https://portal.gov.cz/e-petice/2318-asistenti-pedagoga-tam-kde-je-deti-potrebuji" target="_blank" rel="noopener noreferrer" aria-label="Podepsat petici na gov.cz v nové kartě">Podepsat&nbsp;↗</a></li>
         </ul>
       </nav>
     </div>
@@ -94,13 +45,30 @@
       <div class="wrap">
         <p class="section-kicker">Petice Poslanecké sněmovně</p>
         <h1 id="petice-title">Asistenti pedagoga tam, kde je děti potřebují</h1>
-        <p class="lede">Podle <a href="#zdroje-cisel">odhadu vlády</a> by po změně financování ubylo oproti květnu 2026 přibližně <strong>3&nbsp;000 úvazků asistentů pedagoga</strong>. Školy do 200 žáků by dohromady přišly o&nbsp;víc než třetinu úvazků.</p>
+        <p class="lede">Žádáme poslance, aby změnu financování asistentů bez <a href="#pozadavky-title">čtyř pojistek pro děti a školy</a> neschválili.</p>
+        <div class="petition-sign" id="podepsat" tabindex="-1">
+          <div class="support-options" role="group" aria-label="Vyberte si, jak nás podpoříte">
+            <div>
+              <a class="btn" href="https://portal.gov.cz/e-petice/2318-asistenti-pedagoga-tam-kde-je-deti-potrebuji" target="_blank" rel="noopener noreferrer" aria-label="Podepsat petici na gov.cz v nové kartě">Podepsat petici na gov.cz&nbsp;↗</a>
+              <span><strong>Tento podpis má pro nás větší váhu,</strong> protože stát ověří vaši totožnost. Přihlásíte se třeba bankovní identitou.</span>
+            </div>
+            <div>
+              <a class="btn" href="https://podpora.spolecneveskole.cz/">Podpořit výzvu e‑mailem</a>
+              <span>Bez přihlášení. Zadáte jméno a e‑mail a podporu potvrdíte odkazem ve zprávě.</span>
+            </div>
+          </div>
+          <p class="support-note"><strong>Stačí jedna možnost.</strong> Podporu e‑mailem a podpisy petice počítáme zvlášť.</p>
+          <a class="petition-text-link" href="/navrh-epetice.html">Přečíst celé znění petice</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="petition-context" aria-labelledby="proc-petice">
+      <div class="wrap">
+        <h2 id="proc-petice">Proč petici předkládáme</h2>
+        <p>Podle <a href="#zdroje-cisel">odhadu vlády</a> by po změně financování ubylo oproti květnu 2026 přibližně <strong>3&nbsp;000 úvazků asistentů pedagoga</strong>. Školy do 200 žáků by dohromady přišly o&nbsp;víc než třetinu úvazků.</p>
         <p>Podle <a href="/proc-novela.html">vládního návrhu</a> má od 1.&nbsp;září 2027 o penězích na asistenty rozhodovat vzorec. Zohlední počet žáků, naplněnost tříd a počet dětí, kterým poradna doporučila vyšší míru podpory. Školy s průměrem pod 15 žáků na třídu by podle <a href="https://www.paqresearch.cz/post/reforma-asistentu-pedagoga/">analýzy PAQ Research</a> přišly v průměru asi o 80&nbsp;% úvazků. Některým by nevyšla ani hodina.</p>
-        <p>Potřeby dětí nezmizí změnou výpočtu. Přiměřeným úsporám se nebráníme, nesmějí ale omezit pomoc, kterou děti potřebují. <strong>Žádáme poslance, aby návrh bez čtyř pojistek neschválili.</strong></p>
-        <p class="hero__links">
-          <a class="btn" href="#podepsat">Jak petici podpořit <span aria-hidden="true">↓</span></a>
-          <a href="/navrh-epetice.html">Přečíst celé znění petice</a>
-        </p>
+        <p>Potřeby dětí nezmizí změnou výpočtu. Přiměřeným úsporám se nebráníme, nesmějí ale omezit pomoc, kterou děti potřebují.</p>
       </div>
     </section>
 
@@ -141,28 +109,23 @@
       </div>
     </section>
 
-    <section class="petition-choice" id="podepsat" aria-labelledby="petition-sign-title" tabindex="-1">
+    <section class="petition-repeat" aria-labelledby="petition-sign-title">
       <div class="wrap">
-        <div class="petition-choice__option">
-          <div>
-            <h2 id="petition-sign-title">Podepište státní ePetici</h2>
-            <p>Dejte prosím přednost podpisu na Portálu občana. Ověření totožnosti nám umožní doložit Sněmovně, kolik lidí petici podepsalo. K přihlášení přes Identitu občana můžete použít třeba bankovní identitu.</p>
+        <h2 id="petition-sign-title">Souhlasíte s našimi požadavky?</h2>
+        <div class="petition-sign">
+          <div class="support-options" role="group" aria-label="Vyberte si, jak nás podpoříte">
+            <div>
+              <a class="btn" href="https://portal.gov.cz/e-petice/2318-asistenti-pedagoga-tam-kde-je-deti-potrebuji" target="_blank" rel="noopener noreferrer" aria-label="Podepsat petici na gov.cz v nové kartě">Podepsat petici na gov.cz&nbsp;↗</a>
+              <span><strong>Tento podpis má pro nás větší váhu,</strong> protože stát ověří vaši totožnost. Přihlásíte se třeba bankovní identitou.</span>
+            </div>
+            <div>
+              <a class="btn" href="https://podpora.spolecneveskole.cz/">Podpořit výzvu e‑mailem</a>
+              <span>Bez přihlášení. Zadáte jméno a e‑mail a podporu potvrdíte odkazem ve zprávě.</span>
+            </div>
           </div>
-          <div class="petition-choice__portal">
-            <a class="btn" href="https://portal.gov.cz/e-petice/2318-asistenti-pedagoga-tam-kde-je-deti-potrebuji" target="_blank" rel="noopener noreferrer" aria-describedby="portal-tab">Podepsat ePetici <span aria-hidden="true">↗</span></a>
-            <small id="portal-tab">Otevře se v nové kartě</small>
-          </div>
+          <p class="support-note"><strong>Stačí jedna možnost.</strong> Podporu e‑mailem a podpisy petice počítáme zvlášť.</p>
         </div>
-        <p class="petition-choice__story">Už jste ePetici podepsali? <a href="/pribehy.html#poslat">Pošlete nám svůj příběh</a>. Znovu se podepisovat nemusíte.</p>
-        <div class="petition-choice__or">nebo</div>
-        <div class="petition-choice__option petition-choice__alternative">
-          <div>
-            <h3 id="email-support-title">Podpořte nás e-mailem</h3>
-            <p>Pokud z jakéhokoli důvodu nemůžete podepsat ePetici, budeme rádi i za podporu e-mailem. Uvedete své jméno a podporu potvrdíte odkazem ve zprávě. Zveřejnění jména je dobrovolné.</p>
-          </div>
-          <a class="btn btn--quiet" href="https://podpora.spolecneveskole.cz/">Vyjádřit podporu</a>
-        </div>
-        <p class="petition-choice__note">E-mail ověřuje jen přístup ke schránce. Tuto podporu proto počítáme odděleně od podpisů státní ePetice.</p>
+        <p class="petition-story">Už jste nás podpořili? <a href="/pribehy.html#poslat">Pošlete nám svůj příběh</a>.</p>
       </div>
     </section>
 

@@ -1,0 +1,31 @@
+/* Stejná volba na stránce petice, v příbězích i na konci článků. */
+.support-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+.support-options .btn {
+  display: block;
+  padding-inline: .5rem;
+  font-size: 1.1rem;
+}
+.support-options span {
+  display: block;
+  margin: .55rem auto 0;
+  max-width: 42ch;
+  font: 1rem/1.45 var(--sans);
+  text-wrap: pretty;
+}
+p.support-note {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  margin: 1.2rem 0 0;
+  font: 1rem/1.45 var(--sans);
+}
+.sign .support-note { border-color: #ffffff66; }
+@media (max-width: 600px) {
+  .support-options { margin-top: 1rem; }
+  .support-options span { margin-top: .35rem; font-size: .95rem; }
+}

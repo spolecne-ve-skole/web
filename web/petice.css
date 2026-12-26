@@ -1,0 +1,43 @@
+.petition-page main .wrap { max-width: 58rem; }
+.petition-page .public-positions__intro, .petition-page .prose { max-width: none; }
+.petition-page .page-hero { padding-block: clamp(1.25rem, 3vw, 2.5rem) 1.75rem; }
+.petition-page h1 { max-width: 28ch; text-wrap: balance; }
+.petition-page .page-hero p { max-width: 71ch; }
+.petition-points { background: var(--surface); border-top: 1px solid var(--rule); }
+.petition-points .wrap { --margin: clamp(2.2rem, 7vw, 5rem); }
+.petition-notes { position: relative; padding-block: 2rem .5rem; }
+.petition-notes::before { content: ""; position: absolute; inset: 0 auto 0 var(--margin); border-left: 1px solid #d88a98; }
+.petition-notes h2, .petition-notes li { padding-left: calc(var(--margin) + clamp(1rem, 3vw, 2rem)); }
+.petition-notes h2 { margin: 0; text-wrap: balance; }
+.petition-notes ol { list-style: none; padding: 0; margin: 0; }
+.petition-notes li { position: relative; padding-block: 1.65rem; }
+.petition-notes li + li { border-top: 1px solid var(--rule); }
+.petition-notes h3 { font-size: clamp(1.35rem, 3vw, var(--step-2)); text-wrap: pretty; }
+.petition-notes h3 span { position: absolute; left: 0; width: var(--margin); color: var(--red); text-align: center; }
+.petition-notes p { max-width: 69ch; margin: .65rem 0 0; }
+.petition-notes blockquote { margin: 0 0 1rem; color: var(--ink); font-weight: 600; }
+.petition-notes h2, .petition-notes li { scroll-margin-top: 6rem; }
+
+.petition-sign { scroll-margin-top: 1.5rem; }
+.petition-text-link { display: inline-block; margin-top: 1rem; font-weight: 600; }
+.petition-context { padding-block: 2rem; background: var(--surface); border-top: 1px solid var(--rule); }
+.petition-context p { max-width: 71ch; }
+.petition-context p:last-child { margin-bottom: 0; }
+.petition-repeat { padding-block: 2rem; border-block: 1px solid var(--rule); }
+.petition-repeat .petition-story { margin: 1.5rem 0 0; }
+.epetition-sheet + .epetition-intro { margin-top: 1.5rem; }
+
+@media (max-width: 760px) {
+  .petition-page h2 { font-size: 1.75rem; }
+  .petition-notes h3 span { text-align: left; }
+  .petition-page .lede { font-size: 1.0625rem; }
+  .petition-page h1 { font-size: clamp(1.7rem, 8vw, 2.125rem); }
+  .petition-page .page-hero { padding-top: 1rem; }
+}
+@media (max-width: 360px) {
+  .nav { gap: .4rem; flex-wrap: wrap; }
+  .nav .nav__cta { padding-inline: .5rem; }
+}
+@media print {
+  .petition-notes li, .petition-sign { break-inside: avoid; }
+}
