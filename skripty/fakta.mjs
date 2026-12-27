@@ -160,7 +160,7 @@ ${paragraphs(section.paragraphs)}${bullets(section.bullets)}
       </header>
 
       <div class="wrap fact-detail__content">
-        <section class="fact-section fact-answer" aria-labelledby="kratce-title">
+${topic.layout === "article" ? "" : `        <section class="fact-section fact-answer" aria-labelledby="kratce-title">
           <h2 id="kratce-title">Krátká odpověď</h2>
           <p>${rendered(topic.answer)}</p>
         </section>
@@ -168,12 +168,12 @@ ${paragraphs(section.paragraphs)}${bullets(section.bullets)}
         <section class="fact-section fact-honest" aria-labelledby="fer-title">
           <h2 id="fer-title">Co je na té námitce oprávněné</h2>
           <p>${rendered(topic.honest)}</p>
-        </section>
+        </section>`}
 ${sections}${topic.charts ? chartSection() : ""}
-        <section class="fact-section fact-amendment" aria-labelledby="novela-title">
+${topic.layout === "article" ? (related ? `        <p class="fact-related"><a href="${esc(topic.related.href)}">${esc(topic.related.text)}</a></p>` : "") : `        <section class="fact-section fact-amendment" aria-labelledby="novela-title">
           <h2 id="novela-title">Co to znamená pro novelu</h2>
           <p>${rendered(topic.amendment)}</p>${related}
-        </section>
+        </section>`}
 
         <section class="fact-section fact-sources" aria-labelledby="zdroje-title">
           <h2 id="zdroje-title">Zdroje</h2>

@@ -9,6 +9,8 @@ const claim = (text, ...sources) => ({ text, sources });
 
 const FACTA = {
   sources: {
+    msmtM0326: ["MŠMT: výkaz M 3 k 30. 9. 2026 — vlastní součet oddílu III, ř. 0301, sl. 5 (žáci se zdravotním postižením v běžných třídách)", "https://dsia.msmt.cz/vystupy/region/vu_region2026.html"],
+    historieVlada04: ["Úřad vlády (2004): statistická příloha, tabulka 3 — integrace v běžných třídách 1995/96–2003/04", "https://vlada.gov.cz/assets/ppov/vvzpo/dokumenty/priloha2-o_3.pdf#page=10"],
     t354: ["Sněmovní tisk 354, důvodová zpráva a RIA", "https://www.psp.cz/sqw/historie.sqw?o=10&t=354"],
     paq26: ["PAQ Research: Reforma asistentů pedagoga (2026)", "https://www.paqresearch.cz/post/reforma-asistentu-pedagoga/"],
     paq25: ["PAQ Research: Co je to ve skutečnosti inkluze (2025)", "https://www.paqresearch.cz/post/inkluze/"],
@@ -244,24 +246,77 @@ const FACTA = {
       sources: ["talis", "idea", "csiKoop", "apiv"]
     },
     {
-      id: "drive-bez-asistentu",
-      tag: "Dříve a dnes",
-      title: "Dřív to šlo bez asistentů. Proč dnes ne?",
-      overview: "Vzpomínka na vlastní třídu má cenu. Neříká ale, jak se dařilo všem dětem ani jakou pomoc potřebuje dnešní konkrétní třída. Rozhodovat má potřeba podpory a její výsledek.",
-      answer: "To, že ve vaší třídě asistent nebyl, nezpochybňujeme. Z toho ale nelze odvodit, že se všechny děti dobře učily nebo že je dnes bezpečné potřebnou pomoc odebrat.",
-      honest: "Některé školy i dnes dobře pracují bez asistenta. Jinde může být jeho práce špatně nastavená. Požadavek na účelnou pomoc a dobré výsledky je oprávněný; více dospělých samo o sobě úspěch nezaručuje.",
-      sections: [
-        { title: "Co se změnilo a co ne", paragraphs: [
-          claim("Děti s poruchami učení a chování chodily do běžných škol i před rokem 2016. Reforma přinesla financovaný nárok na podpůrná opatření. Nelze ji popsat jako jednorázový přesun všech dětí ze zrušených speciálních škol.", "paq25"),
-          "Samotný počet dětí ve třídě nepopisuje náročnost výuky: záleží také na jejich potřebách, spojených ročnících a způsobu práce. Zkušenost jedné generace proto není srovnáním účinnosti dvou systémů."
-        ]},
-        { title: "Jak poznat, zda je pomoc potřeba", paragraphs: [
-          claim("U konkrétního dítěte má potřeby posoudit poradenské zařízení. Škola pak vyhodnocuje, zda podpora funguje. Smyslem asistenta je podle vyhlášky aktivní zapojení a samostatnost žáka, ne trvalé nahrazování jeho práce.", "vyhlaska27")
-        ]}
+      "id": "drive-bez-asistentu",
+      "layout": "article",
+      "tag": "Dříve a dnes",
+      "title": "Dřív to šlo bez asistentů. Proč dnes ne?",
+      "overview": "Už v roce 1995 se v běžných třídách učilo přes 30 tisíc žáků s evidovaným postižením. Možná si některé spolužáky vybavíte. Pamatujeme si jejich čtyřky — co by jim ale pomohlo naučit se víc?",
+      "sections": [
+        {
+          "title": "Vzpomínáte si na ty v zadní lavici?",
+          "paragraphs": [
+            "Možná seděli dva. Jeden k vám propadl z vyššího ročníku. Druhý přišel z jiné školy a za rok zase odešel. V diktátu spousta chyb, při čtení váhání, na vysvědčení čtyřky. Zkuste si vybavit, jak jste o nich tehdy mluvili. Byli to spolužáci, kterým něco nešlo, nebo prostě „čtyřkaři“?",
+            "Pokud nerušili a nakonec prošli do dalšího ročníku, výuka mohla pokračovat. Samotná čtyřka přitom neřekla, proč se jim nedaří. Jestli nerozuměli zadání, nestíhali číst, nebo už se po dalších neúspěších báli zkusit odpovědět. Za stejnou známkou se mohly skrývat velmi různé příběhy."
+          ]
+        },
+        {
+          "title": "Přes 30 tisíc dětí. Už v roce 1995.",
+          "paragraphs": [
+            {
+              "text": "Ve školním roce 1995/96 statistiky evidovaly 30 445 žáků se zdravotním postižením individuálně integrovaných v běžných třídách základních škol. Přes 27 tisíc z nich patřilo do tehdejší kategorie vývojových poruch. Už před třiceti lety tedy byly v běžných třídách desítky tisíc dětí s rozpoznanými obtížemi.",
+              "sources": [
+                "historieVlada04"
+              ]
+            },
+            {
+              "text": "Nejbližší dnešní ukazatel je výrazně vyšší. Vlastní součet z výkazu MŠMT k 30. září 2026 dává přibližně 116,5 tisíce žáků se zdravotním postižením v běžných třídách ZŠ, tedy asi 3,8násobek historického počtu. Mezitím se ale změnily kategorie i pravidla evidence. Ze samotných čísel nepoznáme, kolik růstu připadá na lepší rozpoznávání obtíží, změny zařazování dětí nebo změnu jejich skutečných potřeb.",
+              "sources": [
+                "msmtM0326",
+                "historieVlada04"
+              ]
+            },
+            "Historický údaj nám přesto říká něco podstatného: běžné třídy vzdělávaly tyto děti dávno před změnami z roku 2016. Když si ze školy nepamatujeme asistenta, ještě to neznamená, že v ní nebyl nikdo, kdo potřeboval pomoc."
+          ]
+        },
+        {
+          "title": "Co nám samotná známka neřekla",
+          "paragraphs": [
+            "Vraťme se ke spolužákovi v zadní lavici. Nemůžeme zpětně určit jeho diagnózu ani to, jaká pomoc by mu prospěla. Můžeme si ale položit otázku, kterou označení „čtyřkař“ snadno uzavře: naučil se ve škole tolik, kolik se s vhodnou pomocí naučit mohl?",
+            "Možná měl učitele, který s ním zůstával po vyučování. Možná doma každý večer zápasil s učením s rodiči. A možná potřebnou pomoc nedostal. Vzpomínky na dobré učitele a zkušenost dítěte, pro které byla škola každodenním neúspěchem, mohou patřit do stejné třídy.",
+            "Když říkáme, že učitel dřív zvládl celou třídu sám, často máme na mysli, že hodina běžela. Mohla ale běžet i kolem dítěte, které se do ní nedokázalo zapojit. Rozdíl mezi dokončením školy a možností využít vlastní schopnosti může člověka provázet ještě dlouho po posledním vysvědčení."
+          ]
+        },
+        {
+          "title": "Naučit celou třídu",
+          "paragraphs": [
+            "Zkusme si představit jednu vyučovací hodinu. Učitel vysvětlí zadání a děti začnou pracovat. Jedno se nepustí ani do prvního úkolu. Může potřebovat, aby si někdo ověřil, zda zadání rozumí, rozdělil s ním práci do kroků a pomohl mu začít. Ve stejné chvíli jiné děti potřebují další vysvětlení a další už mají hotovo.",
+            "Právě souběh těchto potřeb dělá výuku náročnou. Pokud má učitel pomoci dítěti, které se ztrácí, a současně se věnovat jeho spolužákům, potřebuje čas, odborné zázemí a někdy dalšího dospělého.",
+            {
+              "text": "Úkolem asistenta je podle vyhlášky pomáhat pedagogovi a podporovat samostatnost a zapojení žáků. Pracuje podle potřeby s dětmi ve třídě. V uvedené situaci může pod vedením učitele pomoci dítěti začít pracovat, zatímco učitel pokračuje s ostatními. Smyslem je, aby se do výuky mohlo zapojit a postupně zvládalo víc samo.",
+              "sources": [
+                "vyhlaska27"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Aby zadní lavice nebyla konečná",
+          "paragraphs": [
+            "Čtyřka nemusí zmizet z každého vysvědčení. Děti mají různé možnosti a každému může vyhovovat jiná cesta. Podstatné je zjistit, co se za neúspěchem skrývá a jak daleko se dítě může s vhodnou pomocí dostat.",
+            "Tady má být naše dnešní ambice větší: spokojit se s tím, že dítě neruší a nějak projde, nám nemá stačit. Chceme, aby dostalo skutečnou šanci se učit. A učitel podmínky, aby tuto šanci mohl nabídnout celé třídě.",
+            "Proto při změně financování potřebujeme vědět, kdo převezme potřebnou práci asistenta, pokud jeho hodiny ubudou. Dítě bude ve třídě dál. Jeho potřeba pomoci nezmizí spolu s penězi na ni. Dobrou změnu poznáme podle toho, že se lépe učí jemu i jeho spolužákům a učitel má pro svou práci lepší podmínky."
+          ]
+        }
       ],
-      amendment: "Reformu posuzujme podle toho, co po změně zvládnou děti a učitelé. Škola, která přijde o potřebnou asistenci, musí mít včas zajištěnou jinou účinnou pomoc. Samotná vzpomínka na minulost ji nenahradí.",
-      related: { href: "asistenti.html", text: "Kdy asistent pomáhá a kdy může škodit" },
-      sources: ["paq25", "vyhlaska27"]
+      "related": {
+        "href": "asistenti.html",
+        "text": "Jak má fungovat spolupráce učitele a asistenta"
+      },
+      "sources": [
+        "historieVlada04",
+        "msmtM0326",
+        "vyhlaska27"
+      ]
     },
     {
       id: "hodnoceni",
