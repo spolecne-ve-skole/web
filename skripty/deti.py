@@ -1,9 +1,9 @@
 """Čísla pro stránku „My, děti“: děti s asistentem v běžných třídách ZŠ vs. speciální školy a třídy.
 
-Zdroj: MŠMT, výkonové výkazy M 3 (k 30. 9. 2025) a R 13 (asistenti, za ředitelství).
+Zdroj: MŠMT, výkonové výkazy M 3 (k 30. 9. 2026) a R 13 (asistenti, za ředitelství).
 Kapacity: Rejstřík škol a školských zařízení (RSSZ-cela-CR.jsonld, NKOD), nejvyšší povolený počet žáků ZŠ.
-Použití: python3 deti.py <adresář s CSV z M03_2025.xlsx a R13_2025.xlsx> <RSSZ-cela-CR.jsonld> > ../web/deti-data.js
-Potřebné listy: v0325t, v0325a_2, v0325a_3, v0325a_4, v0325_43, v1325_3.
+Použití: python3 deti.py <adresář s CSV z M03_2026.xlsx a R13_2026.xlsx> <RSSZ-cela-CR.jsonld> > ../web/deti-data.js
+Potřebné listy: v0326t, v0326a_2, v0326a_3, v0326a_4, v0326_43, v1326_3.
 """
 import csv, re, sys, json
 from collections import defaultdict, Counter
@@ -24,7 +24,8 @@ def kraj(v): return v[:5]
 
 # --- třídy (oddíl X): R2 1 = běžná, 2 = speciální (§ 16 odst. 9), 3 = DD/VÚ/DgÚ
 cls = defaultdict(lambda: {'p': 0})
-for r in rd('v0325t'):
+for r in rd('v0326t'):
+    if r['ZRUS'] != 'N' or I(r['R3']) == 0: continue  # stejný výběr obsazených tříd jako v kalkulačce
     c = cls[(r['IZO'], r['P_IZO'], r['R1'])]
     c['p'] += I(r['R3']); c['r2'] = r['R2']; c['sp'] = r['SP_SKOLY']
     c['kraj'] = kraj(r['VUSC']); c['izo'] = r['IZO']; c['okres'] = r['VUSC']; c['obec'] = r['ZUJ']
@@ -57,14 +58,14 @@ for kk in KRAJE:
 
 # --- PO podle stupňů (oddíl IV), jen běžné školy (speciální školy oddíl III a IV nevyplňují za běžné třídy)
 po = [0] * 6
-for r in rd('v0325a_2'):
+for r in rd('v0326a_2'):
     if r['sp_skoly'] != 'B': continue
     for s in range(1, 6):
         v = I(r[f'R040{s}2']); po[s] += v; K[kraj(r['vusc'])][f'po{s}'] += v
 
 # --- doporučení asistenta (příloha R 43): běžné třídy (TT = B), škola (7. znak A)
 ap_rec = Counter(); ap_fte_rec = 0.0; ap_fte_fn = 0.0; ap_schools = set()
-for r in rd('v0325_43'):
+for r in rd('v0326_43'):
     if 'sistent' not in r['NAZEV_PO'] or r['TT'] != 'B' or r['KOD_NFN'][6] not in 'Aa': continue
     n = I(r['pocet']); h = F(re.search(r'úvazek ([\d,]+)', r['NAZEV_PO']).group(1).replace(',', '.'))
     st = int(r['KOD_NFN'][:2])
@@ -77,7 +78,7 @@ for r in rd('v0325_43'):
 ROWS = [('0801', 'mentální postižení'), ('0810', 'více vad'), ('0808', 'závažné vady řeči'),
         ('0815', 'autismus'), ('0812a', 'závažné poruchy učení'), ('0814a', 'závažné poruchy chování'),
         ('0804', 'sluchové postižení'), ('0806', 'zrakové postižení'), ('0809', 'tělesné postižení')]
-A3 = rd('v0325a_3'); A4 = rd('v0325a_4')
+A3 = rd('v0326a_3'); A4 = rd('v0326a_4')
 druh = []
 for row, name in ROWS:
     spec = sum(I(r[f'R{row}3']) + I(r[f'R{row}5']) for r in A3)
@@ -87,7 +88,7 @@ spec_druh_celkem = sum(I(r['R08183']) + I(r['R08185']) for r in A3)
 bez_druh_celkem = sum(I(r['R091811']) + I(r['R091814']) for r in A4)
 
 # --- asistenti pedagoga v ZŠ (R 13, oddíl XIV, ř. 1401d): osoby, úvazky, z toho úvazky ve speciálních třídách
-R13 = rd('v1325_3')
+R13 = rd('v1326_3')
 ap_osoby = sum(F(r['R1401D2']) for r in R13)
 ap_fte = sum(F(r['R1401D4']) for r in R13)
 ap_fte_spec = sum(F(r['R1401D6']) for r in R13)
@@ -120,7 +121,7 @@ bez_cap = sum(cap[i] for i in bezne_schools if i in cap); bez_zaci = sum(pup_izo
 
 spec_tridy = len(spec_sizes); spec_zaci = sum(spec_sizes)
 out = {
-    'stav': '30. 9. 2025',
+    'stav': '30. 9. 2026',
     'bezne': {
         'zaci': sum(K[k]['bezne_zaci'] for k in KRAJE), 'tridy': sum(K[k]['bezne_tridy'] for k in KRAJE),
         'skoly': len(bezne_schools), 'obce': len(obce_bezne),
@@ -153,5 +154,5 @@ out = {
         'bezne_zaci', 'bezne_tridy', 'deti_s_ap', 'po3', 'spec_skoly', 'bezne_skoly_se_spec_tridou',
         'spec_tridy', 'spec_zaci', 'ap_osoby', 'ap_fte_spec', 'kap_spec', 'kap_spec_zaci', 'kap_spec_volno')}} for k, n in KRAJE.items()],
 }
-print('// Vygenerováno skriptem skripty/deti.py z výkazů MŠMT M 3 a R 13 (stav k 30. 9. 2025). Neupravovat ručně.')
+print('// Vygenerováno skriptem skripty/deti.py z výkazů MŠMT M 3 a R 13 (stav k 30. 9. 2026). Neupravovat ručně.')
 print('const DETI = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';')

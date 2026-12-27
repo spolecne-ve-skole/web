@@ -1,404 +1,404 @@
-// Vygenerováno skriptem skripty/deti.py z výkazů MŠMT M 3 a R 13 (stav k 30. 9. 2025). Neupravovat ručně.
+// Vygenerováno skriptem skripty/deti.py z výkazů MŠMT M 3 a R 13 (stav k 30. 9. 2026). Neupravovat ručně.
 const DETI = {
- "stav": "30. 9. 2025",
+ "stav": "30. 9. 2026",
  "bezne": {
-  "zaci": 972517,
-  "tridy": 48794,
-  "skoly": 3981,
-  "obce": 2591,
+  "zaci": 976687,
+  "tridy": 49064,
+  "skoly": 3975,
+  "obce": 2584,
   "po": [
-   40253,
-   75111,
-   41824,
-   2642,
-   45
+   65155,
+   80579,
+   45725,
+   2957,
+   48
   ],
-  "po_celkem": 159875
+  "po_celkem": 194464
  },
  "asistent": {
-  "deti": 33294,
+  "deti": 34931,
   "deti_podle_stupne": {
-   "3": 29241,
-   "4": 4011,
-   "5": 42
+   "3": 31014,
+   "4": 3874,
+   "5": 43
   },
-  "skoly": 3634,
-  "uvazky_doporucene": 22303,
-  "uvazky_financovane": 17925,
-  "osoby_zs": 30748,
-  "uvazky_zs": 21295,
-  "uvazky_spec_tridy": 3146
+  "skoly": 3686,
+  "uvazky_doporucene": 23354,
+  "uvazky_financovane": 18375,
+  "osoby_zs": 35691,
+  "uvazky_zs": 24310,
+  "uvazky_spec_tridy": 3286
  },
  "specialni": {
-  "skoly": 318,
-  "bezne_skoly_se_spec_tridou": 143,
-  "tridy": 3889,
-  "zaci": 29725,
+  "skoly": 319,
+  "bezne_skoly_se_spec_tridou": 148,
+  "tridy": 3983,
+  "zaci": 30365,
   "prumer_trida": 7.6,
-  "tridy_do_6": 1420,
+  "tridy_do_6": 1471,
   "velikost_trid": [
    [
     1,
-    3
+    2
    ],
    [
     2,
-    3
+    2
    ],
    [
     3,
-    5
+    11
    ],
    [
     4,
-    227
+    206
    ],
    [
     5,
-    342
+    384
    ],
    [
     6,
-    840
+    866
    ],
    [
     7,
-    705
+    722
    ],
    [
     8,
-    568
+    560
    ],
    [
     9,
-    421
+    432
    ],
    [
     10,
-    289
+    322
    ],
    [
     11,
-    182
+    199
    ],
    [
     12,
-    154
+    142
    ],
    [
     13,
-    82
+    63
    ],
    [
     14,
-    53
+    52
    ],
    [
     15,
-    15
+    20
    ]
   ],
-  "obce_se_spec": 330,
-  "tridy_ve_specialnich_skolach": 3346,
-  "zaci_podle_druhu_celkem": 29486
+  "obce_se_spec": 335,
+  "tridy_ve_specialnich_skolach": 3442,
+  "zaci_podle_druhu_celkem": 30132
  },
  "kapacita": {
-  "rejstrik_ke_dni": "2026-12-08",
-  "spec_kapacita": 39598,
-  "spec_zaci": 25075,
-  "spec_volno": 14524,
-  "spec_bez_udaje": 1,
-  "spec_skol_nad_90": 56,
-  "spec_skol_pod_70": 171,
-  "bezne_kapacita": 1318188,
-  "bezne_zaci": 975778
+  "rejstrik_ke_dni": "2026-12-18",
+  "spec_kapacita": 39894,
+  "spec_zaci": 25725,
+  "spec_volno": 14169,
+  "spec_bez_udaje": 0,
+  "spec_skol_nad_90": 69,
+  "spec_skol_pod_70": 169,
+  "bezne_kapacita": 1317680,
+  "bezne_zaci": 981317
  },
- "bezne_zp_podle_druhu_celkem": 108169,
+ "bezne_zp_podle_druhu_celkem": 116664,
  "druh": [
   {
    "druh": "mentální postižení",
-   "specialni": 10713,
-   "bezne": 4029
+   "specialni": 10274,
+   "bezne": 3993
   },
   {
    "druh": "více vad",
-   "specialni": 10441,
-   "bezne": 3422
+   "specialni": 11363,
+   "bezne": 3880
   },
   {
    "druh": "závažné vady řeči",
-   "specialni": 3362,
-   "bezne": 15531
+   "specialni": 3563,
+   "bezne": 17571
   },
   {
    "druh": "autismus",
-   "specialni": 1859,
-   "bezne": 2872
+   "specialni": 1908,
+   "bezne": 3033
   },
   {
    "druh": "závažné poruchy učení",
-   "specialni": 1287,
-   "bezne": 55800
+   "specialni": 1233,
+   "bezne": 59127
   },
   {
    "druh": "závažné poruchy chování",
-   "specialni": 1235,
-   "bezne": 23293
+   "specialni": 1250,
+   "bezne": 25632
   },
   {
    "druh": "sluchové postižení",
-   "specialni": 348,
-   "bezne": 917
+   "specialni": 330,
+   "bezne": 946
   },
   {
    "druh": "zrakové postižení",
-   "specialni": 127,
-   "bezne": 994
+   "specialni": 115,
+   "bezne": 1077
   },
   {
    "druh": "tělesné postižení",
-   "specialni": 114,
-   "bezne": 1311
+   "specialni": 96,
+   "bezne": 1405
   }
  ],
  "kraje": [
   {
    "kod": "CZ010",
    "nazev": "Praha",
-   "bezne_zaci": 117777,
-   "bezne_tridy": 5312,
-   "deti_s_ap": 3808,
-   "po3": 4528,
-   "spec_skoly": 33,
-   "bezne_skoly_se_spec_tridou": 5,
-   "spec_tridy": 444,
-   "spec_zaci": 3540,
-   "ap_osoby": 3202.0,
-   "ap_fte_spec": 293.5,
-   "kap_spec": 4380,
-   "kap_spec_zaci": 3319,
-   "kap_spec_volno": 1062
+   "bezne_zaci": 117377,
+   "bezne_tridy": 5340,
+   "deti_s_ap": 3857,
+   "po3": 4820,
+   "spec_skoly": 34,
+   "bezne_skoly_se_spec_tridou": 4,
+   "spec_tridy": 453,
+   "spec_zaci": 3603,
+   "ap_osoby": 3693.0,
+   "ap_fte_spec": 304.0,
+   "kap_spec": 4516,
+   "kap_spec_zaci": 3463,
+   "kap_spec_volno": 1053
   },
   {
    "kod": "CZ020",
    "nazev": "Středočeský",
-   "bezne_zaci": 146460,
-   "bezne_tridy": 6995,
-   "deti_s_ap": 5525,
-   "po3": 6466,
+   "bezne_zaci": 147851,
+   "bezne_tridy": 7075,
+   "deti_s_ap": 5890,
+   "po3": 7006,
    "spec_skoly": 40,
-   "bezne_skoly_se_spec_tridou": 19,
-   "spec_tridy": 411,
-   "spec_zaci": 3087,
-   "ap_osoby": 4742.0,
-   "ap_fte_spec": 347.5,
-   "kap_spec": 3741,
-   "kap_spec_zaci": 2550,
-   "kap_spec_volno": 1191
+   "bezne_skoly_se_spec_tridou": 18,
+   "spec_tridy": 420,
+   "spec_zaci": 3174,
+   "ap_osoby": 5500.0,
+   "ap_fte_spec": 349.9,
+   "kap_spec": 3821,
+   "kap_spec_zaci": 2686,
+   "kap_spec_volno": 1135
   },
   {
    "kod": "CZ031",
    "nazev": "Jihočeský",
-   "bezne_zaci": 58827,
-   "bezne_tridy": 3051,
-   "deti_s_ap": 1955,
-   "po3": 2311,
-   "spec_skoly": 24,
+   "bezne_zaci": 59046,
+   "bezne_tridy": 3069,
+   "deti_s_ap": 2071,
+   "po3": 2535,
+   "spec_skoly": 23,
    "bezne_skoly_se_spec_tridou": 4,
-   "spec_tridy": 182,
-   "spec_zaci": 1278,
-   "ap_osoby": 1801.0,
-   "ap_fte_spec": 134.4,
+   "spec_tridy": 186,
+   "spec_zaci": 1294,
+   "ap_osoby": 2106.0,
+   "ap_fte_spec": 131.2,
    "kap_spec": 2697,
-   "kap_spec_zaci": 1236,
-   "kap_spec_volno": 1461
+   "kap_spec_zaci": 1262,
+   "kap_spec_volno": 1435
   },
   {
    "kod": "CZ032",
    "nazev": "Plzeňský",
-   "bezne_zaci": 53099,
-   "bezne_tridy": 2551,
-   "deti_s_ap": 2051,
-   "po3": 2344,
+   "bezne_zaci": 53364,
+   "bezne_tridy": 2580,
+   "deti_s_ap": 2105,
+   "po3": 2508,
    "spec_skoly": 18,
    "bezne_skoly_se_spec_tridou": 8,
-   "spec_tridy": 202,
-   "spec_zaci": 1672,
-   "ap_osoby": 1717.0,
-   "ap_fte_spec": 161.6,
+   "spec_tridy": 210,
+   "spec_zaci": 1743,
+   "ap_osoby": 1973.0,
+   "ap_fte_spec": 172.5,
    "kap_spec": 2454,
-   "kap_spec_zaci": 1435,
-   "kap_spec_volno": 1019
+   "kap_spec_zaci": 1503,
+   "kap_spec_volno": 951
   },
   {
    "kod": "CZ041",
    "nazev": "Karlovarský",
-   "bezne_zaci": 23516,
-   "bezne_tridy": 1208,
-   "deti_s_ap": 751,
-   "po3": 1322,
+   "bezne_zaci": 23376,
+   "bezne_tridy": 1202,
+   "deti_s_ap": 771,
+   "po3": 1361,
    "spec_skoly": 7,
-   "bezne_skoly_se_spec_tridou": 12,
-   "spec_tridy": 150,
-   "spec_zaci": 1303,
-   "ap_osoby": 769.0,
-   "ap_fte_spec": 102.4,
+   "bezne_skoly_se_spec_tridou": 13,
+   "spec_tridy": 151,
+   "spec_zaci": 1329,
+   "ap_osoby": 860.0,
+   "ap_fte_spec": 109.2,
    "kap_spec": 889,
-   "kap_spec_zaci": 555,
-   "kap_spec_volno": 334
+   "kap_spec_zaci": 561,
+   "kap_spec_volno": 328
   },
   {
    "kod": "CZ042",
    "nazev": "Ústecký",
-   "bezne_zaci": 70742,
-   "bezne_tridy": 3540,
-   "deti_s_ap": 3403,
-   "po3": 3773,
+   "bezne_zaci": 70499,
+   "bezne_tridy": 3546,
+   "deti_s_ap": 3473,
+   "po3": 4009,
    "spec_skoly": 24,
-   "bezne_skoly_se_spec_tridou": 18,
-   "spec_tridy": 421,
-   "spec_zaci": 3555,
-   "ap_osoby": 2622.0,
-   "ap_fte_spec": 281.9,
+   "bezne_skoly_se_spec_tridou": 19,
+   "spec_tridy": 434,
+   "spec_zaci": 3621,
+   "ap_osoby": 2952.0,
+   "ap_fte_spec": 300.6,
    "kap_spec": 4409,
-   "kap_spec_zaci": 2570,
-   "kap_spec_volno": 1839
+   "kap_spec_zaci": 2565,
+   "kap_spec_volno": 1844
   },
   {
    "kod": "CZ051",
    "nazev": "Liberecký",
-   "bezne_zaci": 40581,
-   "bezne_tridy": 2038,
-   "deti_s_ap": 1231,
-   "po3": 1515,
+   "bezne_zaci": 40390,
+   "bezne_tridy": 2025,
+   "deti_s_ap": 1241,
+   "po3": 1610,
    "spec_skoly": 18,
-   "bezne_skoly_se_spec_tridou": 10,
-   "spec_tridy": 240,
-   "spec_zaci": 1867,
-   "ap_osoby": 1283.0,
-   "ap_fte_spec": 177.5,
+   "bezne_skoly_se_spec_tridou": 13,
+   "spec_tridy": 253,
+   "spec_zaci": 1933,
+   "ap_osoby": 1448.0,
+   "ap_fte_spec": 179.4,
    "kap_spec": 2165,
-   "kap_spec_zaci": 1614,
-   "kap_spec_volno": 551
+   "kap_spec_zaci": 1660,
+   "kap_spec_volno": 505
   },
   {
    "kod": "CZ052",
    "nazev": "Královéhradecký",
-   "bezne_zaci": 48484,
-   "bezne_tridy": 2527,
-   "deti_s_ap": 1802,
-   "po3": 2836,
+   "bezne_zaci": 48803,
+   "bezne_tridy": 2524,
+   "deti_s_ap": 1877,
+   "po3": 3037,
    "spec_skoly": 24,
-   "bezne_skoly_se_spec_tridou": 5,
-   "spec_tridy": 226,
-   "spec_zaci": 1804,
-   "ap_osoby": 1819.0,
-   "ap_fte_spec": 225.6,
+   "bezne_skoly_se_spec_tridou": 6,
+   "spec_tridy": 236,
+   "spec_zaci": 1840,
+   "ap_osoby": 2079.0,
+   "ap_fte_spec": 247.4,
    "kap_spec": 2780,
-   "kap_spec_zaci": 1731,
-   "kap_spec_volno": 1049
+   "kap_spec_zaci": 1749,
+   "kap_spec_volno": 1031
   },
   {
    "kod": "CZ053",
    "nazev": "Pardubický",
-   "bezne_zaci": 48314,
-   "bezne_tridy": 2456,
-   "deti_s_ap": 1623,
-   "po3": 1739,
+   "bezne_zaci": 48781,
+   "bezne_tridy": 2490,
+   "deti_s_ap": 1723,
+   "po3": 1890,
    "spec_skoly": 15,
    "bezne_skoly_se_spec_tridou": 2,
-   "spec_tridy": 163,
-   "spec_zaci": 1233,
-   "ap_osoby": 1610.0,
-   "ap_fte_spec": 199.2,
+   "spec_tridy": 166,
+   "spec_zaci": 1251,
+   "ap_osoby": 1853.0,
+   "ap_fte_spec": 212.0,
    "kap_spec": 2031,
-   "kap_spec_zaci": 1186,
-   "kap_spec_volno": 845
+   "kap_spec_zaci": 1202,
+   "kap_spec_volno": 829
   },
   {
    "kod": "CZ063",
    "nazev": "Vysočina",
-   "bezne_zaci": 46659,
-   "bezne_tridy": 2442,
-   "deti_s_ap": 1109,
-   "po3": 1348,
+   "bezne_zaci": 47316,
+   "bezne_tridy": 2482,
+   "deti_s_ap": 1228,
+   "po3": 1553,
    "spec_skoly": 12,
    "bezne_skoly_se_spec_tridou": 13,
-   "spec_tridy": 129,
-   "spec_zaci": 912,
-   "ap_osoby": 1232.0,
-   "ap_fte_spec": 121.3,
+   "spec_tridy": 131,
+   "spec_zaci": 938,
+   "ap_osoby": 1503.0,
+   "ap_fte_spec": 123.0,
    "kap_spec": 1054,
-   "kap_spec_zaci": 615,
-   "kap_spec_volno": 439
+   "kap_spec_zaci": 629,
+   "kap_spec_volno": 425
   },
   {
    "kod": "CZ064",
    "nazev": "Jihomoravský",
-   "bezne_zaci": 112097,
-   "bezne_tridy": 5724,
-   "deti_s_ap": 3810,
-   "po3": 5467,
+   "bezne_zaci": 113124,
+   "bezne_tridy": 5763,
+   "deti_s_ap": 3959,
+   "po3": 6185,
    "spec_skoly": 26,
-   "bezne_skoly_se_spec_tridou": 14,
-   "spec_tridy": 364,
-   "spec_zaci": 2566,
-   "ap_osoby": 3663.0,
-   "ap_fte_spec": 287.0,
+   "bezne_skoly_se_spec_tridou": 13,
+   "spec_tridy": 363,
+   "spec_zaci": 2604,
+   "ap_osoby": 4286.0,
+   "ap_fte_spec": 301.3,
    "kap_spec": 3681,
-   "kap_spec_zaci": 2288,
-   "kap_spec_volno": 1393
+   "kap_spec_zaci": 2357,
+   "kap_spec_volno": 1324
   },
   {
    "kod": "CZ071",
    "nazev": "Olomoucký",
-   "bezne_zaci": 54393,
-   "bezne_tridy": 2933,
-   "deti_s_ap": 2451,
-   "po3": 3100,
-   "spec_skoly": 22,
-   "bezne_skoly_se_spec_tridou": 10,
-   "spec_tridy": 282,
-   "spec_zaci": 2053,
-   "ap_osoby": 2148.0,
-   "ap_fte_spec": 228.7,
-   "kap_spec": 3251,
-   "kap_spec_zaci": 1800,
-   "kap_spec_volno": 1451
+   "bezne_zaci": 54774,
+   "bezne_tridy": 2946,
+   "deti_s_ap": 2665,
+   "po3": 3542,
+   "spec_skoly": 23,
+   "bezne_skoly_se_spec_tridou": 11,
+   "spec_tridy": 293,
+   "spec_zaci": 2106,
+   "ap_osoby": 2419.0,
+   "ap_fte_spec": 238.5,
+   "kap_spec": 3331,
+   "kap_spec_zaci": 1862,
+   "kap_spec_volno": 1469
   },
   {
    "kod": "CZ072",
    "nazev": "Zlínský",
-   "bezne_zaci": 51007,
-   "bezne_tridy": 2757,
-   "deti_s_ap": 1262,
-   "po3": 1696,
+   "bezne_zaci": 51130,
+   "bezne_tridy": 2726,
+   "deti_s_ap": 1371,
+   "po3": 1965,
    "spec_skoly": 21,
-   "bezne_skoly_se_spec_tridou": 5,
-   "spec_tridy": 191,
-   "spec_zaci": 1278,
-   "ap_osoby": 1402.0,
-   "ap_fte_spec": 158.1,
+   "bezne_skoly_se_spec_tridou": 6,
+   "spec_tridy": 195,
+   "spec_zaci": 1309,
+   "ap_osoby": 1711.0,
+   "ap_fte_spec": 169.2,
    "kap_spec": 1539,
-   "kap_spec_zaci": 1170,
-   "kap_spec_volno": 369
+   "kap_spec_zaci": 1173,
+   "kap_spec_volno": 366
   },
   {
    "kod": "CZ080",
    "nazev": "Moravskoslezský",
-   "bezne_zaci": 100561,
-   "bezne_tridy": 5260,
-   "deti_s_ap": 2513,
-   "po3": 3379,
+   "bezne_zaci": 100856,
+   "bezne_tridy": 5296,
+   "deti_s_ap": 2700,
+   "po3": 3704,
    "spec_skoly": 34,
    "bezne_skoly_se_spec_tridou": 18,
-   "spec_tridy": 484,
-   "spec_zaci": 3577,
-   "ap_osoby": 2738.0,
-   "ap_fte_spec": 427.0,
+   "spec_tridy": 492,
+   "spec_zaci": 3620,
+   "ap_osoby": 3308.0,
+   "ap_fte_spec": 447.7,
    "kap_spec": 4527,
-   "kap_spec_zaci": 3006,
-   "kap_spec_volno": 1521
+   "kap_spec_zaci": 3053,
+   "kap_spec_volno": 1474
   }
  ]
 };

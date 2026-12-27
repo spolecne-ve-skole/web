@@ -85,3 +85,28 @@ for(const value of ['-1','abc','4,5,6']) assert.ok(Number.isNaN(ctx.fteToHours(v
 assert.equal(ctx.parseSavedCalculation(JSON.stringify({...saved,state:{...saved.state,nowUnit:'fte'}})).state.nowUnit,'fte');
 assert.throws(()=>ctx.parseSavedCalculation(JSON.stringify({...saved,state:{...saved.state,nowUnit:'invalid'}})));
 console.log('OK: vstup úvazků, desetinná čárka a zpětná kompatibilita uložených souborů.');
+
+// Všechna ředitelství musí mít stejný rozsah školních hodin bez ohledu na údaj o družině.
+const dataset = vm.runInNewContext(fs.readFileSync(new URL('../web/skoly.js', import.meta.url), 'utf8') + '\nSKOLY');
+const children = vm.runInNewContext(fs.readFileSync(new URL('../web/deti-data.js', import.meta.url), 'utf8') + '\nDETI');
+assert.equal(new Set(dataset.map(s=>[s[14],s[0],s[1]].join('|'))).size,dataset.length);
+assert.equal(dataset.reduce((n,s)=>n+s[4]+s[6]+s[8],0),children.bezne.zaci);
+assert.equal(dataset.reduce((n,s)=>n+s[3]+s[5]+s[7],0),children.bezne.tridy);
+assert.equal(dataset.reduce((n,s)=>n+s[10],0),children.bezne.po[2]);
+for (const s of dataset) {
+  assert.ok(s[12]>=0 && Number.isFinite(s[12]));
+  for(const n of [s[11],s[15]]) assert.ok(n===null || (Number.isInteger(n) && n>=3));
+  assert.equal(typeof s[16],'boolean');
+  if(!s[16]) assert.equal(s[15],null);
+  const input={...base,c1:s[3],p1:s[4],c25:s[5],p25:s[6],c69:s[7],p69:s[8],c1big:s[9],s3:s[10],s45:s[11]??0,sd45:s[15]??0};
+  const low=ctx.phamax(input), high=ctx.phamax({...input,s45:s[11]??2,sd45:s[15]??(s[16]?2:0)});
+  assert.ok(Number.isFinite(low.total));
+  assert.ok(Math.abs((high.total-high.sdHours)-(low.total-low.sdHours)-(s[11]===null?48:0))<1e-8);
+  assert.equal(high.sdHours-low.sdHours,s[16] && s[15]===null?16:0);
+}
+const current={...saved,state:{...saved.state,dataYear:2026,clubSource:"2025",nowIncludesClub:false}};
+assert.equal(ctx.parseSavedCalculation(JSON.stringify(current)).state.clubSource,"2025");
+for(const change of [{dataYear:2024},{nowIncludesClub:true},{clubSource:"2026"}]) {
+  assert.throws(()=>ctx.parseSavedCalculation(JSON.stringify({...current,state:{...current.state,...change}})));
+}
+console.log('OK: počty tříd, žáků a PO3, školní a družinová rozmezí pro',dataset.length,'ředitelství.');

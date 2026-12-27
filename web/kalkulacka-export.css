@@ -18,3 +18,28 @@
 }
 
 #now-unit { max-width: 100%; font: inherit; margin: .25rem 0; }
+
+/* Úpravy přímo u údajů školy a podpory. */
+.calc-edit { margin-top: .75rem; }
+.calc-edit > summary {
+  display: flex; align-items: center; gap: .5rem; width: fit-content; min-height: 44px;
+  padding: .45rem .8rem; border: 1px solid var(--ink); border-radius: var(--radius-s);
+  color: var(--ink); font-size: .9rem; font-weight: 600; cursor: pointer; list-style: none;
+}
+.calc-edit > summary::-webkit-details-marker { display: none; }
+.calc-edit > summary::after {
+  content: ""; width: .43rem; height: .43rem; margin: -.2rem .15rem 0 .25rem;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.calc-edit[open] > summary::after { transform: rotate(225deg); margin-top: .2rem; }
+.calc-edit > summary:hover, .calc-edit[open] > summary { color: var(--surface); background: var(--ink); }
+.calc-edit > summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.calc-edit > fieldset { margin-top: 1rem; max-width: 52rem; }
+.calc-edit .field { min-width: 0; }
+.calc-edit__wide { grid-column: 1 / -1; }
+@media (max-width: 560px) {
+  .calc-edit .field:has(#c1big) { grid-column: 1 / -1; }
+  .calc-edit .calc__grid--2 { grid-template-columns: 1fr; }
+}
+.calc-edit .calc__grid--2 > .field:nth-child(-n+2) { align-self: start; }
+.calc-edit #club-hint { display: block; margin-top: .35rem; }

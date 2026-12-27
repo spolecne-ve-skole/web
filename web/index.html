@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css?v=20261220hero">
   <link rel="stylesheet" href="podpora.css?v=1">
-  <link rel="stylesheet" href="kalkulacka-export.css?v=20261221fte1">
+  <link rel="stylesheet" href="kalkulacka-export.css?v=20261227edit2">
 </head>
 <body>
   <a class="skip" href="#obsah">Přejít na obsah</a>
@@ -178,6 +178,24 @@
             </div>
             <div class="street" id="types" role="radiogroup" aria-label="Typická škola, od nejmenší po největší. Pod každou: o kolik procent asistentů by takové školy přišly."></div>
             <div class="facts" id="pick-summary" aria-live="polite"></div>
+            <details class="calc-edit">
+              <summary><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M3 21l5-1L21 7a2.83 2.83 0 0 0-4-4L4 16z"/></svg>Upravit počty tříd a žáků</summary>
+              <fieldset>
+                <legend class="sr-only">Třídy a žáci</legend>
+                <div class="calc__grid calc__grid--3">
+                  <div class="field"><label for="c1">Tříd 1. ročníku</label><input id="c1" type="number" min="0" inputmode="numeric"></div>
+                  <div class="field"><label for="p1">Žáků v nich</label><input id="p1" type="number" min="0" inputmode="numeric"></div>
+                  <div class="field"><label for="c1big">Z toho tříd s alespoň 15 prvňáky</label><input id="c1big" type="number" min="0" inputmode="numeric" placeholder="?" aria-describedby="first-hint"></div>
+                  <span class="field__hint calc-edit__wide" id="first-hint">Po změně údajů v 1. ročníku doplňte počet tříd s alespoň 15 prvňáky.</span>
+                  <div class="field"><label for="c25">Tříd 2.–5. ročníku</label><input id="c25" type="number" min="0" inputmode="numeric"></div>
+                  <div class="field"><label for="p25">Žáků v nich</label><input id="p25" type="number" min="0" inputmode="numeric"></div>
+                  <span class="field__hint">Spojenou třídu počítejte jednou, u ročníku s nejvíce žáky.</span>
+                  <div class="field"><label for="c69">Tříd 6.–9. ročníku</label><input id="c69" type="number" min="0" inputmode="numeric"></div>
+                  <div class="field"><label for="p69">Žáků v nich</label><input id="p69" type="number" min="0" inputmode="numeric"></div>
+                  <span class="field__hint">Máte jen první stupeň? Nechte nulu.</span>
+                </div>
+              </fieldset>
+            </details>
           </div>
 
           <div class="calc__step">
@@ -201,6 +219,20 @@
               <span id="s45-word">dětí</span> se 4. nebo 5. stupněm.</p>
             <p class="calc__fine" id="estimate-note"></p>
             <div class="calc__notice" id="out-incomplete" role="status" hidden></div>
+            <details class="calc-edit">
+              <summary><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M3 21l5-1L21 7a2.83 2.83 0 0 0-4-4L4 16z"/></svg>Upravit další údaje</summary>
+              <fieldset>
+                <legend class="sr-only">Další údaje pro výpočet</legend>
+                <div class="calc__grid calc__grid--2">
+                  <div class="field"><label for="sd45">Dětí se 4./5. stupněm v družině</label><input id="sd45" type="number" min="0" inputmode="numeric" aria-describedby="club-hint"><span class="field__hint" id="club-hint"></span></div>
+                  <div class="field"><label for="hn">Z rodin v hmotné nouzi</label><input id="hn" type="number" min="0" value="0" inputmode="numeric"></div>
+                  <div class="field"><label for="jaz">S nárokem na jazykovou podporu a nedostatečnou češtinou</label><input id="jaz" type="number" min="0" value="0" inputmode="numeric"></div>
+                  <div class="field"><label for="obecPct">Podíl žáků z rodin v hmotné nouzi v obci (%) — volitelné</label><input id="obecPct" type="text" inputmode="decimal" placeholder="např. 2,5" aria-describedby="obec-hint obec-error"></div>
+                  <span class="field__hint calc-edit__wide" id="obec-hint">Podíl mezi žáky v obci, nikoli mezi všemi obyvateli. Zadejte známé procento větší než 0 a nejvýše 100. Bez údaje koncentrační krácení nepočítáme. Samotný podíl nestačí: doplňte také počet dětí v hmotné nouzi ve škole.</span>
+                </div>
+                <p class="calc__fine" id="obec-error" role="status" hidden>Zadejte platné procento větší než 0 a nejvýše 100, nebo pole ponechte prázdné. Pro nulový obecní podíl není relativní překročení hranice definováno; nulou nenahrazujte neznámý údaj.</p>
+              </fieldset>
+            </details>
           </div>
 
           <div class="calc__step" aria-live="polite">
@@ -208,7 +240,7 @@
             <div class="compare">
               <div class="compare__col">
                 <div class="compare__head">
-                  <label class="compare__label" id="baseline-title" for="now">Podpora v roce 2025</label>
+                  <label class="compare__label" id="baseline-title" for="now">Podpora v roce 2026</label>
                 </div>
                 <label class="calc__fine" for="now-unit">Zadat výchozí stav v</label>
                 <select id="now-unit" aria-label="Jednotka výchozího stavu"><option value="hours">hodinách přímé práce</option><option value="fte">přepočtených úvazcích</option></select>
@@ -232,6 +264,7 @@
               </div>
             </div>
             <p class="calc__diff" id="out-diff" hidden></p>
+            <p class="calc__fine" id="club-estimate" hidden></p>
             <div class="calc-thresholds" id="calc-thresholds" hidden></div>
             <div class="calc-actions" aria-label="Uložení a tisk výpočtu">
               <button type="button" class="help-btn" id="calc-save">Uložit výpočet</button>
@@ -251,8 +284,8 @@
               <p class="calc__fine" id="comparison-note"></p>
               <ul class="impact__list">
                 <li><strong>Hodiny jsou pro celou školu.</strong> Jde o přímou práci asistentů. O jejím rozdělení mezi třídy rozhoduje škola; výsledek neurčuje skutečný rozvrh.</li>
-                <li><strong>Výchozí údaj je z roku 2025.</strong> Vychází z požadovaného financování, ne z evidence odpracovaných hodin. Pozdější změny ve škole v něm nejsou.</li>
-                <li><strong>Některé údaje chybějí.</strong> Konkrétní neznámé vstupy jsou uvedeny přímo pod čísly. Hmotná nouze a jazyková podpora se bez doplnění nezapočítávají; družina je předvyplněná z dostupných dat, případně je její malý počet skrytý. Bez hmotné nouze mohou chybět přidané hodiny i krácení jiné podpory. Koncentraci znevýhodnění zohledníme, pokud doplníte podíl hmotné nouze v obci. Výsledek se proto může lišit oběma směry.</li>
+                <li><strong>Školu počítáme podle výkazu z 30. září 2026.</strong> Hodiny odhadujeme z vykázaných úvazků včetně prvních tříd. Skutečný rozvrh se může lišit.</li>
+                <li><strong>Některé údaje chybějí.</strong> Konkrétní neznámé vstupy jsou uvedeny přímo pod čísly. Hmotná nouze a jazyková podpora se bez doplnění nezapočítávají. Pro doplňkový odhad s družinou používáme poslední dostupný počet z října 2025. Můžete jej upravit. Bez hmotné nouze mohou chybět přidané hodiny i krácení jiné podpory. Koncentraci znevýhodnění zohledníme, pokud doplníte podíl hmotné nouze v obci. Výsledek se proto může lišit oběma směry.</li>
                 <li><strong>Vlastní hodiny:</strong> zadejte celkovou přímou práci asistentů za ZŠ včetně prvních tříd a všech zdrojů financování. Stejné hodiny nepřičítejte dvakrát. Toto pole nezahrnuje družinu.</li>
               </ul>
             </details>
@@ -266,49 +299,14 @@
               <p class="calc__fine" id="out-comparison-change"></p>
               <p class="calc__fine">Přepočet: výchozí přímé hodiny ÷ 36, nové přímé hodiny ÷ 32. Jde o ekvivalent úvazků, nikoli počet zaměstnanců. Procentní změna hodin se proto liší od změny úvazků.</p>
               <p class="calc__fine">Aktuální souhrnný stav můžete zadat výše v hodinách nebo přepnout na úvazky. Vložte přímou práci za ZŠ bez družiny, včetně prvních tříd a všech zdrojů financování. Z úvazků ji získáte násobením jejich součtu 36. Kódy podpůrných opatření ani finanční rozpočet zde nepočítáme.</p>
-            </details>
-            <details class="calc__details calc__disclosure">
-              <summary>Upravit všechna čísla (pro ředitele a učitele)</summary>
-              <div class="calc__detailgrid">
-                <div>
-                  <fieldset>
-                    <legend>Třídy a žáci</legend>
-                    <div class="calc__grid calc__grid--3">
-                      <div class="field"><label for="c1">Tříd 1. ročníku</label><input id="c1" type="number" min="0" inputmode="numeric"></div>
-                      <div class="field"><label for="p1">Žáků v nich</label><input id="p1" type="number" min="0" inputmode="numeric"></div>
-                      <span class="field__hint">Hodiny se počítají jen za třídy s aspoň 15 prvňáky.</span>
-                      <div class="field"><label for="c1big">Z toho tříd s alespoň 15 prvňáky</label><input id="c1big" type="number" min="0" inputmode="numeric" placeholder="?"></div>
-                      <span class="field__hint">Po změně prvního ročníku doplňte přesný počet. Samotný průměr prvních tříd nestačí.</span>
-                      <div class="field"><label for="c25">Tříd 2.–5. ročníku</label><input id="c25" type="number" min="0" inputmode="numeric"></div>
-                      <div class="field"><label for="p25">Žáků v nich</label><input id="p25" type="number" min="0" inputmode="numeric"></div>
-                      <span class="field__hint">Spojenou třídu počítejte jednou, u ročníku, ze kterého je v ní nejvíc žáků.</span>
-                      <div class="field"><label for="c69">Tříd 6.–9. ročníku</label><input id="c69" type="number" min="0" inputmode="numeric"></div>
-                      <div class="field"><label for="p69">Žáků v nich</label><input id="p69" type="number" min="0" inputmode="numeric"></div>
-                      <span class="field__hint">Škola jen s prvním stupněm: nechte nulu.</span>
-                    </div>
-                  </fieldset>
-                  <fieldset>
-                    <legend>Další údaje pro výpočet</legend>
-                    <div class="calc__grid calc__grid--3">
-                      <div class="field"><label for="sd45">Dětí se 4./5. stupněm v družině</label><input id="sd45" type="number" min="0" value="0" inputmode="numeric"></div>
-                      <div class="field"><label for="hn">Z rodin v hmotné nouzi</label><input id="hn" type="number" min="0" value="0" inputmode="numeric"></div>
-                      <div class="field"><label for="jaz">S nárokem na jazykovou podporu a nedostatečnou češtinou</label><input id="jaz" type="number" min="0" value="0" inputmode="numeric"></div>
-                      <div class="field"><label for="obecPct">Podíl žáků z rodin v hmotné nouzi v obci (%) — volitelné</label><input id="obecPct" type="text" inputmode="decimal" placeholder="např. 2,5" aria-describedby="obec-hint obec-error"></div>
-                      <span class="field__hint" id="obec-hint">Podíl mezi žáky v obci, nikoli mezi všemi obyvateli. Zadejte známé procento větší než 0 a nejvýše 100. Bez údaje koncentrační krácení nepočítáme. Samotný podíl nestačí: doplňte také počet dětí v hmotné nouzi ve škole.</span>
-                    </div>
-                    <p class="calc__fine" id="obec-error" role="status" hidden>Zadejte platné procento větší než 0 a nejvýše 100, nebo pole ponechte prázdné. Pro nulový obecní podíl není relativní překročení hranice definováno; nulou nenahrazujte neznámý údaj.</p>
-                  </fieldset>
-                </div>
-                <div>
-                  <table class="calc-out__table" aria-label="Rozpis výpočtu podle novely">
-                    <thead><tr><th scope="col">Modelový příspěvek za</th><th scope="col" class="num">Hodin</th></tr></thead>
-                    <tbody id="out-rows"></tbody>
-                  </table>
-                  <p class="calc__fine"><span id="out-fte">0</span> úvazku asistenta (32 hodin přímé práce na úvazek). <span id="out-avg"></span></p>
-                  <p class="calc__fine">Šipka v rozpisu znamená příspěvek před a po krácení. Celkový součet zahrnuje i zadanou družinu.</p>
-                  <p class="calc__fine" id="out-reduction" role="status"></p>
-                </div>
-              </div>
+              <h4>Rozpis hodin podle návrhu</h4>
+              <table class="calc-out__table" aria-label="Rozpis výpočtu podle novely">
+                <thead><tr><th scope="col">Modelový příspěvek za</th><th scope="col" class="num">Hodin</th></tr></thead>
+                <tbody id="out-rows"></tbody>
+              </table>
+              <p class="calc__fine"><span id="out-fte">0</span> úvazku asistenta (32 hodin přímé práce na úvazek). <span id="out-avg"></span></p>
+              <p class="calc__fine">Šipka v rozpisu znamená příspěvek před a po krácení. Celkový součet zahrnuje i zadanou družinu.</p>
+              <p class="calc__fine" id="out-reduction" role="status"></p>
             </details>
             <details class="calc__disclosure" id="calc-method">
               <summary>Jak počítáme</summary>
@@ -316,7 +314,7 @@
               <ol>
                 <li>Z počtů tříd a dětí vypočteme jednotlivé příspěvky v hodinách.</li>
                 <li>Uplatníme pravidla naplněnosti tříd a případná krácení podpory.</li>
-                <li>Příspěvky sečteme. Rozpis pro vaše zadání najdete v části „Upravit všechna čísla“.</li>
+                <li>Příspěvky sečteme. Rozpis pro vaše zadání najdete v části „Podrobný výsledek“.</li>
               </ol>
               <details>
                 <summary>Přesné sazby, přepočty a zdroje</summary>
@@ -333,15 +331,15 @@
                 </ul>
                 <h4>Vstupní data a jednotky</h4>
                 <ul>
-                  <li>Třídy a žáci: výkaz M 3, list <code>v0325t</code>. Stupně podpory: jeho oddíl IV, list <code>v0325a_2</code>. Stav k 30. 9. 2025.</li>
-                  <li>Výchozí hodiny konkrétní školy: příloha R 43, požadované financování asistentů v běžných třídách pro školu. Úvazek odpovídá 40hodinové pracovní době; na přímou práci jej převádíme násobením 36. Model podle návrhu používá 32 hodin přímé práce na úvazek.</li>
-                  <li>Rozdíl porovnáváme jen za školu. Přidané hodiny družiny uvádíme zvlášť. Procento rozdílu hodin se může lišit od procenta změny úvazků.</li>
-                  <li>Počty dětí s podporou a výchozí hodiny asistentů u jednotlivých škol přebíráme z veřejných výkazů MŠMT, kde jsou bez prahu. Výjimkou je počet dětí se 4. a 5. stupněm podpory, který kvůli ochraně dětí uvádíme jen při aspoň 3 dětech (jinak výsledek uvádíme jako rozmezí). Chybí-li údaj, ve formuláři ho nahrazujeme výchozí nulou jako předpokladem odhadu, nikoli ověřeným údajem. Tento předpoklad označujeme u zadání i výsledku; při ruční změně jej nahradí uživatelův vstup. Ručně vyprázdněné pole nadále blokuje výpočet, pokud je jeho hodnota potřebná.</li>
+                  <li>Třídy a žáci: výkaz M 3, list <code>v0326t</code>. Stupně podpory: jeho oddíl IV, list <code>v0326a_2</code>. Stav k 30. 9. 2026.</li>
+                  <li>Ve výkazu R 13 bereme úvazky asistentů ZŠ za celé ředitelství a odečteme úvazky ve speciálních třídách (řádek 1401d, sloupec 4 minus 6). První ročník je už zahrnutý. Na jeden úvazek počítáme 36 hodin přímé práce týdně. Model podle návrhu používá 32 hodin přímé práce na úvazek.</li>
+                  <li>Rozdíl porovnáváme jen za školu. Pro doplňkový odhad přičteme 8 hodin za každé dítě se 4. nebo 5. stupněm v družině podle výkazu Z 2-01 ke 31. 10. 2025 u stejného ředitelství. Bez výkazu odhad s družinou ukážeme až po doplnění počtu. Procento rozdílu hodin se může lišit od procenta změny úvazků.</li>
+                  <li>Počty dětí s podporou a výchozí hodiny asistentů u jednotlivých škol přebíráme z veřejných výkazů MŠMT, kde jsou bez prahu. Výjimkou je počet dětí se 4. a 5. stupněm podpory, který kvůli ochraně dětí uvádíme jen při aspoň 3 dětech (jinak výsledek uvádíme jako rozmezí). Pro skryté počty počítáme s rozmezím 0 až 2. Přesný počet můžete zadat sami. Ručně vyprázdněné pole nadále blokuje výpočet, pokud je jeho hodnota potřebná.</li>
                 </ul>
                 <h4>Co znamenají domečky</h4>
                 <p>Typická škola je ukázka sestavená z údajů celé skupiny: třídy, žáci a výchozí hodiny jsou mediány (prostřední hodnoty), počty dětí s podporou zaokrouhlené průměry. Nemusí odpovídat žádné skutečné škole. Po úpravě počtů dětí zůstává výchozí hodnota pevná.</p>
                 <p>Procento pod domečkem je změna součtu úvazků celé skupiny, nikoli výsledek této ukázkové školy. Souhrn nezahrnuje hmotnou nouzi, jazykovou podporu ani družinu.</p>
-                <p>Zdroje: <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkaz M 3 a příloha R 43</a> (<a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, CC BY 4.0); model z <a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">RIA k tisku 354</a>, část Popis cílového stavu.</p>
+                <p>Zdroje: <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2026.xlsx">M 3</a>, <a href="https://dsia.msmt.cz/vystupy/region/data/R13_2026.xlsx">R 13</a> (<a href="https://dsia.msmt.cz/vystupy/region/vu_region2026.html">MŠMT 2026</a>) a <a href="https://dsia.msmt.cz/vystupy/region/data/Z02_2025.xlsx">Z 2-01 z roku 2025</a> (CC BY 4.0). Model z <a href="https://www.psp.cz/sqw/historie.sqw?o=10&amp;t=354">RIA k tisku 354</a>, část Popis cílového stavu.</p>
               </details>
             </details>
             <p class="calc__fine calc__source" id="find-note">Nic z toho, co zadáte, se nikam neodesílá.</p>
@@ -358,7 +356,7 @@
         <h2 id="data-title">Dopady podle velikosti školy</h2>
 
         <figure class="chart" id="chart-size" aria-labelledby="data-title">
-          <p class="chart__sub">Srovnání úvazků asistentů požadovaných v roce 2025 s návrhem financování podle RIA. Škola a družina společně, podle velikosti ZŠ.</p>
+          <p class="chart__sub">Srovnání úvazků asistentů požadovaných v roce 2025 s návrhem financování podle RIA. Školu a družinu tu počítáme společně za poslední rok s oběma výkazy. Kalkulačka výše už vychází z úvazků škol ze září 2026.</p>
           <div class="chart__regionbar">
             <div class="chart__filter">
               <label class="sr-only" for="size-region">Zobrazit dopady pro kraj</label>
@@ -403,7 +401,7 @@
           </li>
           <li class="route">
             <h3 class="route__q">Není to jen pár výjimečných dětí?</h3>
-            <p class="route__a">Asistenta pedagoga dnes v běžných školách potřebuje 33 tisíc dětí. Je jich víc, než kolik dětí se dnes učí ve všech speciálních školách a třídách dohromady.</p>
+            <p class="route__a">V běžných třídách evidují školy téměř 35 tisíc doporučení asistenta pedagoga. Kolik dětí se vejde do speciálních škol a tříd?</p>
             <p class="route__go"><a href="deti.html">My, děti</a></p>
           </li>
           <li class="route">
@@ -477,9 +475,9 @@
   <div class="tip" id="tip" role="tooltip" hidden></div>
 
   <script src="data.js?v=20261222pisa"></script>
-  <script src="skoly.js?v=20261218druzina2"></script>
+  <script src="skoly.js?v=20261227zs2"></script>
   <script src="kraje-data.js?v=20261218druziny1"></script>
-  <script src="app.js?v=20261222pisa"></script>
+  <script src="app.js?v=20261227zs2"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ccf4f5d51e64c489ed46b9188bf3817"}'></script>
 <!-- End Cloudflare Web Analytics -->

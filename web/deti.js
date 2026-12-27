@@ -74,7 +74,7 @@
       .forEach(([k, t]) => legend.append(el("li", {}, el("i", { class: `dot dot--${k}` }), t)));
 
     const tiles = [
-      [fmt(A.deti), `dětí má doporučeného asistenta pedagoga. Každé ${fmt(B.zaci / A.deti)}. dítě v běžné třídě.`],
+      [fmt(A.deti), `doporučení asistenta pedagoga v běžných třídách. Jedno na ${fmt(B.zaci / A.deti)} žáků.`],
       [fmt(A.osoby_zs), `asistentů pedagoga pracuje v základních školách, dohromady na ${fmt(A.uvazky_zs)} úvazků.`],
       [fmt(A.skoly), `škol z ${fmt(B.skoly)} běžných základních škol má aspoň jedno dítě s asistentem.`],
       [fmt(B.po_celkem), `dětí má nějaké podpůrné opatření. To je ${pct(B.po_celkem, B.zaci)} žáků běžných tříd.`],
@@ -293,7 +293,7 @@
     const lighter = ["závažné poruchy učení", "závažné poruchy chování", "závažné vady řeči"].map(get);
     const bLight = lighter.reduce((s, r) => s + r.bezne, 0), sLight = lighter.reduce((s, r) => s + r.specialni, 0);
     $("#druh-intro").textContent = `Speciální třídy dnes slouží hlavně dětem s mentálním postižením nebo s více vadami najednou. Ty tvoří ${pct(sMain, specTot)} jejich žáků. Děti se zdravotním postižením v běžných třídách mají většinou něco jiného: závažnou poruchu učení, chování nebo řeči (${pct(bLight, bezTot)}). Takových dětí je v běžných třídách ${fmt(bLight)}, ve speciálních třídách jen ${fmt(sLight)}.`;
-    $("#druh-cap").innerHTML = `Zdroj: <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">výkaz M 3</a>, oddíly VIII a IX, <a href="https://dsia.msmt.cz/vystupy/region/vu_region2025.html">MŠMT, výkonová data 2025</a>, stav k 30. 9. 2025. Běžné třídy: jen děti s postižením podle § 16 odst. 9 školského zákona, které zjistila poradna (${fmt(bezTot)}). Statistika neříká, jaké postižení mají právě děti s asistentem. Děti s autismem a další vadou jsou ve skupině „více vad“. Bez nejmenších skupin (hluchoslepí).`;
+    $("#druh-cap").innerHTML = `Zdroj: <a href="https://dsia.msmt.cz/vystupy/region/data/M03_2026.xlsx">výkaz M 3</a>, oddíly VIII a IX, <a href="https://dsia.msmt.cz/vystupy/region/vu_region2026.html">MŠMT, výkonová data 2026</a>, stav k 30. 9. 2026. Běžné třídy: jen děti s postižením podle § 16 odst. 9 školského zákona, které zjistila poradna (${fmt(bezTot)}). Statistika neříká, jaké postižení mají právě děti s asistentem. Děti s autismem a další vadou jsou ve skupině „více vad“. Bez nejmenších skupin (hluchoslepí).`;
     legend("#legend-druh", [[C.spec, "ve speciálních třídách"], [C.ap, "v běžných třídách"]]);
 
     const rows = [...R].sort((a, b) => (b.specialni + b.bezne) - (a.specialni + a.bezne));
@@ -343,7 +343,7 @@
       `Speciální školy a třídy: třídy zřízené podle § 16 odst. 9 školského zákona (oddíl X). Speciální škola je škola, která má jen speciální třídy. Bez tříd při dětských domovech se školou a výchovných ústavech.`,
       `Nové třídy: ${fmt(A.deti)} dětí děleno dnešní průměrnou velikostí speciální třídy ${fmt(S.prumer_trida, 1)}, zaokrouhleno na stovky.`,
       "Obce: podle kódu obce, kde škola nebo její pracoviště sídlí.",
-      `Volná místa ve speciálních školách: nejvyšší povolený počet žáků základní školy z rejstříku škol (stav k ${D.kapacita.rejstrik_ke_dni.split("-").reverse().map(Number).join(". ")}) minus žáci k 30. 9. 2025. Jen školy, které mají pouze speciální třídy. Rejstřík je o rok novější než výkaz, novější počty žáků zatím MŠMT nezveřejnilo.`,
+      `Volná místa ve speciálních školách: nejvyšší povolený počet žáků základní školy z rejstříku škol (stav k ${D.kapacita.rejstrik_ke_dni.split("-").reverse().map(Number).join(". ")}) minus žáci k 30. 9. 2026. Jen školy, které mají pouze speciální třídy. Jde o rejstříkovou rezervu. Skutečná dostupnost míst závisí také na prostoru a personálu.`,
       "Obsah stupňů podpory: vyhláška č. 27/2016 Sb., příloha 1, znění od 1. 9. 2026. Podmínky zařazení do speciální třídy: § 16 odst. 9 školského zákona a § 19 až 21 vyhlášky.",
     ];
     const box = $("#method");
