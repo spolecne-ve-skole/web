@@ -1,5 +1,5 @@
 """Mapový model přesunu běžných tříd ZŠ; instalace: numpy scipy.
-Použití: python mapa-skol.py v0325t.csv RSSZ.jsonld ruian-gps.json kraje.geojson vystup.json
+Použití: python mapa-skol.py v0326t.csv RSSZ.jsonld ruian-gps.json kraje.geojson vystup.json
 GPS cache: kód adresního místa -> [latitude, longitude] z veřejného ČÚZK API.
 """
 import csv, json, math, sys
@@ -117,6 +117,8 @@ def build(csv_path, registry_path, gps_path, borders_path):
     sites={}; classes=defaultdict(Counter); occupancy=Counter(); izos=defaultdict(list)
     with open(csv_path) as f:
         for r in csv.DictReader(f):
+            if r['ROK'] != '26':
+                raise ValueError('Očekáván výkaz M 3 za rok 2026')
             n=int(r['R3'] or 0)
             if r['ZRUS']=='A' or not n:continue
             occupancy[r['IZO']]+=n
@@ -125,7 +127,7 @@ def build(csv_path, registry_path, gps_path, borders_path):
                 sites[key]={'id':'-'.join(key),'izo':r['IZO'],'red':r['RED_IZO'],'name':names.get(r['RED_IZO'],r['ZAR_NAZ']),
                   'town':r['MISTO'],'address':r['ULICE'],'municipality':r['ZUJ'],'region':r['VUSC'][:5],
                   'public':r['ZRIZ'] in ('1','2','7'),'regular':r['SP_SKOLY']=='B','org':r['ORG_SKOLY'],
-                  'minority':r['JAZYK_S']=='500','gps':gps.get(str(int(r['KOD_RUIAN']))),'grades':Counter(),'pupils':0}
+                  'minority':r['JAZYK_S']=='500','gps':gps.get(str(int(r['KOD_RUIAN'] or -1))),'grades':Counter(),'pupils':0}
             site=sites[key]
             if r['SP_SKOLY']=='B' and r['R2']=='1':
                 g=int(r['R2b']) if r['R2b']!='A' else 10
@@ -153,7 +155,7 @@ def build(csv_path, registry_path, gps_path, borders_path):
     scenarios=calculate_scenarios(ordered)
     for s in ordered:
         for k in ['org','minority','index']:s.pop(k,None)
-    return {'version':2,'pupilsDate':'2025-09-30','registryDate':reg['datumVystupu'],'geocodingDate':'2026-12-17',
+    return {'version':2,'pupilsDate':'2026-09-30','registryDate':reg['datumVystupu'],'geocodingDate':'2026-12-28',
       'distance':'Vzdušná vzdálenost mezi adresami škol, nikoli délka cesty z domova.',
       'method':[
         'Hypotetické uzavření běžných tříd škol pod průměrem 15 za RED_IZO nebo pod početním minimem vyhlášky za IZO. Rozhodnutí o výjimkách nejsou známa.',
@@ -163,10 +165,10 @@ def build(csv_path, registry_path, gps_path, borders_path):
         'Kapacita je sdílená za IZO. Od rejstříkového maxima se odečítají všichni vykázaní žáci IZO, včetně speciálních tříd. Záporná rezerva je nula; chybějící kapacita se nepoužívá.',
         'Lineární optimalizace maximalizuje počet umístěných dětí, potom minimalizuje součet vzdušných vzdáleností. Děti může rozdělit a kolektivy nezachovává. Varianta 50 % zaokrouhluje disponibilní místa dolů.',
         'Polohy škol odpovídají přesnému kódu adresního místa ve výkazu M 3, získanému z veřejného API ČÚZK / RÚIAN. Chybějící polohy se neodhadují.',
-        'Žáci 2025, kapacity 2026: neaktuální obsazenost a nové školy nejsou zahrnuty. Neznáme bydliště, skutečné dojíždění ani autobusové spoje. Neověřujeme personál, kapacity ročníků, družiny a podporu.',
+        'Počty žáků jsou ze září 2026. Pozdější změny obsazenosti a nové školy nejsou zahrnuty. Neznáme bydliště, skutečné dojíždění ani autobusové spoje. Neověřujeme personál, kapacity ročníků, družiny a podporu.',
       ],
       'sources':{
-        'M03':'https://dsia.msmt.cz/vystupy/region/vu_region2025.html',
+        'M03':'https://dsia.msmt.cz/vystupy/region/vu_region2026.html',
         'RSSZ':'https://lkod-ftp.msmt.gov.cz/00022985/88a7c12b-6084-4e47-8b50-46097c6e683f/RSSZ-cela-CR.jsonld',
         'RUIAN':'https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/MapServer',
         'minimum':'https://www.zakonyprolidi.cz/cs/2005-48#p4',

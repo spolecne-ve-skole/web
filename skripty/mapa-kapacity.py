@@ -1,5 +1,5 @@
 """Doplní kapacitní bilanci existujícího modelu bez změny optimalizovaných přesunů.
-python3 mapa-kapacity.py mapa-skol-data.json v0325t.csv RSSZ.jsonld
+python3 mapa-kapacity.py mapa-skol-data.json v0326t.csv RSSZ.jsonld
 Použít lze jen shodné vstupy, z nichž již vznikl model.
 """
 import csv

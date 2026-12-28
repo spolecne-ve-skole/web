@@ -44,10 +44,12 @@ const FACTA = {
     msmtSpo: ["MŠMT: Školská právnická osoba — průvodce právní úpravou (2025), s. 6–7", "https://edu.gov.cz/wp-content/uploads/2025/12/skolska-pravnicka-osoba-2026.pdf#page=6"],
     msmtSlouceni: ["MŠMT: Sloučené školy jako příležitost a cesta ke kvalitnímu vzdělávání (2026)", "https://edu.gov.cz/wp-content/uploads/2026/01/Sloucene-skoly_prilezitost_cesta-ke-kvalitnimu-vzdelavani.pdf"],
     msmtApFaq: ["MŠMT: FAQ k návrhu změny systému podpory asistentů pedagoga", "https://profesnirozvoj.msmt.gov.cz/aktuality/faq-k-navrhu-zmeny-systemu-podpory-asistentu-pedagoga"],
-    maleSkolyTridy: ["Vlastní výpočet: žáci na zachované třídy, předpoklady a součty", "../male-skoly-tridy.json"],
-    maleSkolyVypocet: ["Vlastní výpočet: rozsah přesunu, obce a kapacity — souhrn a metodika (JSON)", "../male-skoly-souhrn.json"],
+    maleSkolyTridy: ["Vlastní výpočet: žáci na zachované třídy, předpoklady a součty", "../male-skoly-tridy.json?v=20261228zs"],
+    maleSkolyVypocet: ["Vlastní výpočet: rozsah přesunu, obce a kapacity — souhrn a metodika (JSON)", "../male-skoly-souhrn.json?v=20261228zs"],
     mapaSkolModel: ["Vlastní mapový model přesunů: školy, ročníky, společná kapacita a vzdušné vzdálenosti", "male-skoly.html#metodika"],
-    msmtM03: ["MŠMT: výkonové výkazy 2025, M 3 (žáci a třídy k 30. 9. 2025)", "https://dsia.msmt.cz/vystupy/region/vu_region2025.html"],
+    msmtM03: ["MŠMT: žáci a třídy k 30. 9. 2026, výkaz M 3", "https://dsia.msmt.cz/vystupy/region/vu_region2026.html"],
+    msmtPodpora26: ["MŠMT: výkaz M 3 k 30. 9. 2026, oddíly III a IV. Vlastní součet žáků podle převažujícího stupně podpory v běžných třídách ZŠ.", "https://dsia.msmt.cz/vystupy/region/data/M03_2026.xlsx"],
+    ria354: ["Vládní hodnocení dopadů (RIA), úvazky asistentů k 1. 5. 2026", "https://www.psp.cz/sqw/text/orig2.sqw?idd=281918"],
     msmtRssz: ["MŠMT: Rejstřík škol a školských zařízení — otevřená data, kapacity k 17. 12. 2026", "https://lkod-ftp.msmt.gov.cz/00022985/88a7c12b-6084-4e47-8b50-46097c6e683f/RSSZ-cela-CR.jsonld"],
     vyhlaska27: ["Vyhláška č. 27/2016 Sb.", "https://www.zakonyprolidi.cz/cs/2016-27"],
     pedagogPrac: ["Zákon o pedagogických pracovnících, § 3, § 4 a § 20: předpoklady a kvalifikace asistenta", "https://www.zakonyprolidi.cz/cs/2004-563#p20"],
@@ -185,13 +187,13 @@ const FACTA = {
       id: "naklady",
       tag: "Peníze",
       title: "Stojí společné vzdělávání příliš mnoho?",
-      overview: "Asistenti stojí miliardy a stát musí vědět, co za ně získává. Číslo 30 tisíc ale zahrnuje všechny druhy škol; novela řeší asi 18 500 úvazků v běžných základních školách a družinách.",
+      overview: "Asistenti stojí miliardy a stát musí vědět, co za ně získává. Číslo 30 tisíc zahrnuje všechny druhy škol. U základních škol a družin vychází vláda z přibližně 18 500 úvazků v květnu 2026.",
       answer: claim("Je správné hlídat cenu i výsledky podpory. Samotný počet asistentů ale neříká, zda je jich mnoho: rozhoduje, kolika dětem a třídám pomáhají a co by jejich podporu nahradilo.", "t354", "paq26"),
       honest: claim("Stát dosud systematicky neměří, jak se dětem s podpůrnými opatřeními daří. Tvrzení, že systém nic nepřinesl, proto nelze doložit, ale ani přesvědčivě vyvrátit. To je vážná slabina současného systému.", "paq25"),
       sections: [
         { title: "Co znamenají často uváděná čísla", bullets: [
           claim("Více než 30 tisíc asistentů zahrnuje mateřské, základní, střední i speciální školy a jde o počet lidí, ne přepočtené plné úvazky.", "paq26"),
-          claim("V běžných základních školách a družinách je přibližně 18 500 plných úvazků, kterých se změna týká.", "t354", "paq26"),
+          claim("K 1. květnu 2026 uvádí vláda u základních škol a družin přibližně 18 500 plných úvazků asistentů financovaných jako podpůrné opatření.", "ria354"),
           claim("RIA počítá s poklesem asi o 3 000 úvazků. Očekávaná úspora je přibližně 0,75 miliardy korun ročně.", "t354"),
           claim("Největší relativní ztrátu mají nést malé školy, bez ohledu na to, jaké konkrétní děti navštěvují.", "t354", "paq26")
         ]},
@@ -203,7 +205,7 @@ const FACTA = {
         ]}
       ],
       amendment: claim("Novela přináší úsporu hlavně snížením počtu úvazků. Neobsahuje srovnatelnou náhradu pro děti a školy, které o jejich práci přijdou.", "t354"),
-      sources: ["t354", "paq26", "paq25", "timss", "pisa18"]
+      sources: ["t354", "ria354", "paq26", "paq25", "timss", "pisa18"]
     },
     {
       id: "diagnozy",
@@ -216,14 +218,14 @@ const FACTA = {
         { title: "Proč počty rostou", bullets: [
           claim("Děti s dyslexií, ADHD nebo poruchami chování byly v běžných školách vždy. Od roku 2016 se jejich potřeby častěji diagnostikují a škola na podporu dostává peníze.", "paq25"),
           claim("Do počtů vstupují také děti se sociálním znevýhodněním a desítky tisíc dětí z Ukrajiny s nedostatečnou znalostí češtiny.", "paq25"),
-          claim("Podpůrná opatření využívá přibližně 160 tisíc z více než milionu žáků základních škol. Ne všechna opatření znamenají asistenta.", "paq25")
+          claim("V září 2026 využívalo podpůrná opatření 194 464 z 976 687 žáků v běžných třídách základních škol. To je přibližně každý pátý žák. Někdy stačí, když učitel upraví výuku. Asistenta potřebuje jen část těchto dětí.", "msmtPodpora26")
         ]},
         { title: "Co by mělo být cílem", paragraphs: [
           "Dítě má dostat pomoc podle skutečné potřeby, ne podle kraje nebo schopnosti rodičů prosadit se. To vyžaduje sjednotit práci poraden, sledovat výsledky a umožnit přezkum konkrétního případu."
         ]}
       ],
       amendment: claim("Novela chce zavést spádovost poraden dřív, než sjednotí jejich rozhodování. Současně ruší závazné doporučení rozsahu asistenta, aniž by pro dítě vytvořila individuální pojistku.", "t354"),
-      sources: ["paq25", "t354"]
+      sources: ["paq25", "t354", "msmtPodpora26"]
     },
     {
       id: "ucitele",

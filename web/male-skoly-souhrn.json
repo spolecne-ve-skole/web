@@ -1,8 +1,8 @@
 {
-  "pupils_date": "2025-09-30",
-  "registry_date": "2026-12-17",
+  "pupils_date": "2026-09-30",
+  "registry_date": "2026-12-18",
   "sources": {
-    "M03": "https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx",
+    "M03": "https://dsia.msmt.cz/vystupy/region/data/M03_2026.xlsx",
     "RSSZ": "https://lkod-ftp.msmt.gov.cz/00022985/88a7c12b-6084-4e47-8b50-46097c6e683f/RSSZ-cela-CR.jsonld"
   },
   "method": [
@@ -11,56 +11,56 @@
     "Školou se v počtech rozumí poskytovatel RED_IZO. Průměr a počet přesouvaných žáků se vztahují na jeho běžné třídy. Veřejní zřizovatelé: ZRIZ 1, 2, 7.",
     "Obec ZUJ je obec pracoviště, nikoli bydliště dětí. U více pracovišť se podmínka nepřítomnosti jiného poskytovatele ověřuje ve všech jejich obcích. Mezi alternativy patří i neveřejné běžné školy.",
     "Přijímající školy jsou běžné ZŠ se školou RED_IZO s průměrem nejméně 15. Kapacita B00, jednotka 01, je párována přes IZO a odečítají se všichni vykázaní žáci IZO, včetně speciálních tříd.",
-    "Kapacitní rozdíly se sčítají jen kladné. Chybějící kapacita se nedoplňuje nulou. Nezapočítávají se školy bez běžných žáků ve výkazu, nové školy po září 2025 ani speciální školy.",
+    "Kapacitní rozdíly se sčítají jen kladné. Chybějící kapacita se nedoplňuje nulou. Nezapočítávají se školy bez běžných žáků ve výkazu, nové školy po září 2026 ani speciální školy.",
     "Rejstřík a žáci mají různá data. Jde o orientační administrativní rezervu, nikoli skutečně volná místa. Neověřuje se ročník, učitel, družina, dostupnost ani přijímání dětí.",
     "Počty žáků v obcích bez jiné školy nejsou počty nově dojíždějících dětí. Bydliště, současné dojíždění, trasy a jízdní řády nejsou součástí výpočtu."
   ],
-  "total_providers": 3966,
+  "total_providers": 3972,
   "under15_all": {
-    "schools": 1174,
-    "pupils": 62696,
+    "schools": 1173,
+    "pupils": 62688,
     "only_provider_in_municipality": {
-      "schools": 915,
-      "pupils": 45198
+      "schools": 917,
+      "pupils": 46399
     },
     "no_remaining_provider_in_municipality_after_scenario": {
-      "schools": 925,
-      "pupils": 45576
+      "schools": 926,
+      "pupils": 46715
     }
   },
   "under15_public": {
-    "schools": 953,
-    "pupils": 47319,
+    "schools": 945,
+    "pupils": 47573,
     "only_provider_in_municipality": {
-      "schools": 896,
-      "pupils": 44141
+      "schools": 899,
+      "pupils": 45251
     },
     "no_remaining_provider_in_municipality_after_scenario": {
-      "schools": 904,
-      "pupils": 44445
+      "schools": 906,
+      "pupils": 45483
     }
   },
   "receiving_all": {
-    "schools_IZO": 2793,
-    "matched_capacity_IZO": 2788,
-    "missing_capacity_IZO": 5,
-    "pupils_in_missing_capacity_IZO": 1147,
-    "sum_positive_capacity_minus_pupils": 285928,
+    "schools_IZO": 2800,
+    "matched_capacity_IZO": 2800,
+    "missing_capacity_IZO": 0,
+    "pupils_in_missing_capacity_IZO": 0,
+    "sum_positive_capacity_minus_pupils": 283267,
     "capacity_below_historical_occupancy_IZO": 2
   },
   "receiving_public": {
-    "schools_IZO": 2650,
-    "matched_capacity_IZO": 2645,
-    "missing_capacity_IZO": 5,
-    "pupils_in_missing_capacity_IZO": 1147,
-    "sum_positive_capacity_minus_pupils": 278420,
+    "schools_IZO": 2644,
+    "matched_capacity_IZO": 2644,
+    "missing_capacity_IZO": 0,
+    "pupils_in_missing_capacity_IZO": 0,
+    "sum_positive_capacity_minus_pupils": 276064,
     "capacity_below_historical_occupancy_IZO": 2
   },
   "regions": {
     "CZ010": {
       "all": {
         "schools": 34,
-        "pupils": 2829,
+        "pupils": 2262,
         "only_provider_in_municipality": {
           "schools": 0,
           "pupils": 0
@@ -71,8 +71,8 @@
         }
       },
       "public": {
-        "schools": 2,
-        "pupils": 77,
+        "schools": 1,
+        "pupils": 54,
         "only_provider_in_municipality": {
           "schools": 0,
           "pupils": 0
@@ -85,339 +85,339 @@
     },
     "CZ020": {
       "all": {
-        "schools": 144,
-        "pupils": 8680,
+        "schools": 143,
+        "pupils": 8940,
         "only_provider_in_municipality": {
-          "schools": 106,
-          "pupils": 6006
+          "schools": 101,
+          "pupils": 5837
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 106,
-          "pupils": 6006
+          "schools": 101,
+          "pupils": 5837
         }
       },
       "public": {
-        "schools": 105,
-        "pupils": 5814,
+        "schools": 100,
+        "pupils": 5646,
         "only_provider_in_municipality": {
-          "schools": 100,
-          "pupils": 5652
+          "schools": 96,
+          "pupils": 5557
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 100,
-          "pupils": 5652
+          "schools": 96,
+          "pupils": 5557
         }
       }
     },
     "CZ031": {
       "all": {
         "schools": 70,
-        "pupils": 3931,
+        "pupils": 3805,
         "only_provider_in_municipality": {
-          "schools": 58,
-          "pupils": 3316
+          "schools": 59,
+          "pupils": 3375
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 59,
-          "pupils": 3343
+          "schools": 60,
+          "pupils": 3402
         }
       },
       "public": {
-        "schools": 58,
-        "pupils": 3191,
+        "schools": 59,
+        "pupils": 3256,
         "only_provider_in_municipality": {
-          "schools": 56,
-          "pupils": 3139
+          "schools": 57,
+          "pupils": 3204
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 57,
-          "pupils": 3166
+          "schools": 58,
+          "pupils": 3231
         }
       }
     },
     "CZ032": {
       "all": {
-        "schools": 58,
-        "pupils": 2730,
+        "schools": 63,
+        "pupils": 2967,
         "only_provider_in_municipality": {
-          "schools": 45,
-          "pupils": 2321
+          "schools": 50,
+          "pupils": 2483
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 45,
-          "pupils": 2321
+          "schools": 50,
+          "pupils": 2483
         }
       },
       "public": {
-        "schools": 46,
-        "pupils": 2290,
+        "schools": 51,
+        "pupils": 2458,
         "only_provider_in_municipality": {
-          "schools": 44,
-          "pupils": 2246
+          "schools": 49,
+          "pupils": 2411
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 44,
-          "pupils": 2246
+          "schools": 49,
+          "pupils": 2411
         }
       }
     },
     "CZ041": {
       "all": {
-        "schools": 29,
-        "pupils": 1710,
+        "schools": 33,
+        "pupils": 1794,
         "only_provider_in_municipality": {
-          "schools": 22,
-          "pupils": 1313
+          "schools": 26,
+          "pupils": 1388
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 22,
-          "pupils": 1313
+          "schools": 26,
+          "pupils": 1388
         }
       },
       "public": {
-        "schools": 21,
-        "pupils": 1262,
+        "schools": 25,
+        "pupils": 1329,
         "only_provider_in_municipality": {
-          "schools": 21,
-          "pupils": 1262
+          "schools": 25,
+          "pupils": 1329
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 21,
-          "pupils": 1262
+          "schools": 25,
+          "pupils": 1329
         }
       }
     },
     "CZ042": {
       "all": {
-        "schools": 58,
-        "pupils": 3275,
+        "schools": 59,
+        "pupils": 3279,
         "only_provider_in_municipality": {
-          "schools": 43,
-          "pupils": 2279
+          "schools": 44,
+          "pupils": 2488
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 43,
-          "pupils": 2279
+          "schools": 44,
+          "pupils": 2488
         }
       },
       "public": {
-        "schools": 43,
-        "pupils": 2351,
+        "schools": 44,
+        "pupils": 2458,
         "only_provider_in_municipality": {
-          "schools": 41,
-          "pupils": 2211
+          "schools": 43,
+          "pupils": 2445
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 41,
-          "pupils": 2211
+          "schools": 43,
+          "pupils": 2445
         }
       }
     },
     "CZ051": {
       "all": {
-        "schools": 55,
-        "pupils": 2746,
+        "schools": 52,
+        "pupils": 2097,
         "only_provider_in_municipality": {
-          "schools": 49,
-          "pupils": 2216
+          "schools": 48,
+          "pupils": 1933
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 49,
-          "pupils": 2216
+          "schools": 48,
+          "pupils": 1933
         }
       },
       "public": {
-        "schools": 54,
-        "pupils": 2674,
+        "schools": 51,
+        "pupils": 2028,
         "only_provider_in_municipality": {
-          "schools": 49,
-          "pupils": 2216
+          "schools": 48,
+          "pupils": 1933
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 49,
-          "pupils": 2216
+          "schools": 48,
+          "pupils": 1933
         }
       }
     },
     "CZ052": {
       "all": {
-        "schools": 86,
-        "pupils": 4003,
+        "schools": 85,
+        "pupils": 4134,
         "only_provider_in_municipality": {
-          "schools": 74,
-          "pupils": 3036
+          "schools": 75,
+          "pupils": 3515
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 76,
-          "pupils": 3117
+          "schools": 77,
+          "pupils": 3599
         }
       },
       "public": {
-        "schools": 76,
-        "pupils": 3311,
+        "schools": 75,
+        "pupils": 3492,
         "only_provider_in_municipality": {
           "schools": 73,
-          "pupils": 3019
+          "pupils": 3363
         },
         "no_remaining_provider_in_municipality_after_scenario": {
           "schools": 74,
-          "pupils": 3049
+          "pupils": 3390
         }
       }
     },
     "CZ053": {
       "all": {
-        "schools": 95,
-        "pupils": 4540,
+        "schools": 83,
+        "pupils": 4228,
         "only_provider_in_municipality": {
-          "schools": 85,
-          "pupils": 4014
+          "schools": 74,
+          "pupils": 3772
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 85,
-          "pupils": 4014
+          "schools": 74,
+          "pupils": 3772
         }
       },
       "public": {
-        "schools": 85,
-        "pupils": 3892,
+        "schools": 72,
+        "pupils": 3535,
         "only_provider_in_municipality": {
-          "schools": 81,
-          "pupils": 3756
+          "schools": 70,
+          "pupils": 3465
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 81,
-          "pupils": 3756
+          "schools": 70,
+          "pupils": 3465
         }
       }
     },
     "CZ063": {
       "all": {
-        "schools": 116,
-        "pupils": 5306,
+        "schools": 114,
+        "pupils": 5461,
         "only_provider_in_municipality": {
-          "schools": 103,
-          "pupils": 4621
+          "schools": 101,
+          "pupils": 4732
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 104,
-          "pupils": 4686
+          "schools": 101,
+          "pupils": 4732
         }
       },
       "public": {
-        "schools": 104,
-        "pupils": 4686,
+        "schools": 102,
+        "pupils": 4798,
         "only_provider_in_municipality": {
-          "schools": 103,
-          "pupils": 4621
+          "schools": 101,
+          "pupils": 4732
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 104,
-          "pupils": 4686
+          "schools": 101,
+          "pupils": 4732
         }
       }
     },
     "CZ064": {
       "all": {
-        "schools": 137,
-        "pupils": 7537,
+        "schools": 150,
+        "pupils": 8187,
         "only_provider_in_municipality": {
-          "schools": 109,
-          "pupils": 5313
+          "schools": 117,
+          "pupils": 5718
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 109,
-          "pupils": 5313
+          "schools": 117,
+          "pupils": 5718
         }
       },
       "public": {
-        "schools": 107,
-        "pupils": 5256,
+        "schools": 116,
+        "pupils": 5699,
         "only_provider_in_municipality": {
-          "schools": 107,
-          "pupils": 5256
+          "schools": 115,
+          "pupils": 5654
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 107,
-          "pupils": 5256
+          "schools": 115,
+          "pupils": 5654
         }
       }
     },
     "CZ071": {
       "all": {
-        "schools": 107,
-        "pupils": 4869,
+        "schools": 106,
+        "pupils": 5103,
         "only_provider_in_municipality": {
-          "schools": 89,
-          "pupils": 3957
+          "schools": 91,
+          "pupils": 4280
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 91,
-          "pupils": 4005
+          "schools": 93,
+          "pupils": 4332
         }
       },
       "public": {
         "schools": 96,
-        "pupils": 4290,
+        "pupils": 4525,
         "only_provider_in_municipality": {
-          "schools": 89,
-          "pupils": 3957
+          "schools": 91,
+          "pupils": 4280
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 90,
-          "pupils": 3982
+          "schools": 92,
+          "pupils": 4305
         }
       }
     },
     "CZ072": {
       "all": {
-        "schools": 87,
-        "pupils": 4814,
+        "schools": 81,
+        "pupils": 4378,
         "only_provider_in_municipality": {
-          "schools": 74,
-          "pupils": 3571
+          "schools": 70,
+          "pupils": 3406
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 74,
-          "pupils": 3571
+          "schools": 70,
+          "pupils": 3406
         }
       },
       "public": {
-        "schools": 75,
-        "pupils": 3657,
+        "schools": 70,
+        "pupils": 3406,
         "only_provider_in_municipality": {
-          "schools": 74,
-          "pupils": 3571
+          "schools": 70,
+          "pupils": 3406
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 74,
-          "pupils": 3571
+          "schools": 70,
+          "pupils": 3406
         }
       }
     },
     "CZ080": {
       "all": {
-        "schools": 98,
-        "pupils": 5726,
+        "schools": 100,
+        "pupils": 6053,
         "only_provider_in_municipality": {
-          "schools": 58,
-          "pupils": 3235
+          "schools": 61,
+          "pupils": 3472
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 62,
-          "pupils": 3392
+          "schools": 65,
+          "pupils": 3625
         }
       },
       "public": {
-        "schools": 81,
-        "pupils": 4568,
+        "schools": 83,
+        "pupils": 4889,
         "only_provider_in_municipality": {
-          "schools": 58,
-          "pupils": 3235
+          "schools": 61,
+          "pupils": 3472
         },
         "no_remaining_provider_in_municipality_after_scenario": {
-          "schools": 62,
-          "pupils": 3392
+          "schools": 65,
+          "pupils": 3625
         }
       }
     }

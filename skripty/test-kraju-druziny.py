@@ -1,5 +1,6 @@
 """Kontrola rozdílných zdrojů financování a modelové podpory družiny."""
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,7 +10,12 @@ from kraje import build
 class Druziny(unittest.TestCase):
     def test_finance_and_participants(self):
         with tempfile.TemporaryDirectory() as tmp:
-            d = Path(tmp)
+            d = Path(tmp) / 'csv'
+            d.mkdir()
+            (d.parent / 'skoly_rows.json').write_text(json.dumps([
+                dict(year=2026, zero=True, meta=['', '', 'CZ064'], pupils=11,
+                     po3=3, ph=0, now=1.25)
+            ]))
 
             def write(name, rows):
                 keys = list(dict.fromkeys(k for r in rows for k in r))
@@ -44,7 +50,7 @@ class Druziny(unittest.TestCase):
             self.assertEqual(band['clubNov'], 1)
             self.assertEqual(band['nov'], 1)
             # Samostatná statistika nulové školní složky se družinou nezamění.
-            self.assertEqual(data['under15']['zeroWithApNow'], 1)
+            self.assertEqual(data['under15_2026']['zeroWithApNow'], 1)
             write('_v0225', [participant, participant])
             with self.assertRaisesRegex(AssertionError, 'Duplicitní'):
                 build(d)

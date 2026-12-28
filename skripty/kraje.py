@@ -93,7 +93,7 @@ def build(directory):
     def blank(name):
         return {'name': name, 'bands': [dict(label=label, n=0, under15=0, now=0, nov=0,
                                            schoolNow=0, schoolNov=0, clubNow=0, clubNov=0) for label in LABELS],
-                'under15': dict(schools=0, publicSchools=0, pupils=0, s3=0, s45=0, apNow=0, apNov=0, zeroSchools=0, zeroWithApNow=0)}
+                'under15_2026': dict(schools=0, pupils=0, s3=0, apNow=0, apNov=0, zeroWithApNow=0)}
     result = {'CZ': blank('Celá ČR'), **{k: blank(name) for k, name in KRAJE.items()}}
     for red, s in schools.items():
         hours, avg, zero = model['phamax'](s)
@@ -109,31 +109,35 @@ def build(directory):
             b['clubNov'] += club_pupils[red] * 8 / 32
             b['now'] += s['ap_now'] + club_now[red]
             b['nov'] += hours / 32 + club_pupils[red] * 8 / 32
-            if zero:
-                u = result[key]['under15']
-                u['schools'] += 1
-                u['publicSchools'] += int(meta[red][1] in ('1', '2', '7'))
-                u['pupils'] += pupils
-                u['s3'] += s['po'][3]
-                u['s45'] += s['po'][4] + s['po'][5]
-                u['apNow'] += s['ap_now']
-                u['apNov'] += hours / 32
-                u['zeroSchools'] += int(hours == 0)
-                u['zeroWithApNow'] += int(hours == 0 and s['ap_now'] > 0)
+    # Samostatná část pouze za školy. Základ je stejný jako v kalkulačce.
+    rows = json.loads((directory.parent / 'skoly_rows.json').read_text())
+    if not rows or any(row['year'] != 2026 for row in rows):
+        raise ValueError('Chybí profily pro rok 2026')
+    for row in rows:
+        if not row['zero']:
+            continue
+        for key in ['CZ', row['meta'][2]]:
+            u = result[key]['under15_2026']
+            u['schools'] += 1
+            u['pupils'] += row['pupils']
+            u['s3'] += row['po3']
+            u['apNow'] += row['now']
+            u['apNov'] += row['ph']
+            u['zeroWithApNow'] += int(row['ph'] == 0 and row['now'] > 0)
     # Zachováme přesnost agregací; nezaokrouhlujeme každou školu zvlášť.
     for region in result.values():
         for b in region['bands']:
             for key in ['now', 'nov', 'schoolNow', 'schoolNov', 'clubNow', 'clubNov']:
                 b[key] = round(b[key], 8)
         for key in ['apNow', 'apNov']:
-            region['under15'][key] = round(region['under15'][key], 8)
+            region['under15_2026'][key] = round(region['under15_2026'][key], 8)
     return result
 
 
 if __name__ == '__main__':
     data = build(Path(sys.argv[1]))
     Path(sys.argv[2]).write_text('/* Generováno skripty/kraje.py z M 3 (30. 9.) + Z 2 (31. 10.) + R 43, rok 2025.\n'
-                               '   Graf včetně družin; souhrn under15 pouze školní složka. Bez HN a češtiny.\n'
+                               '   Graf včetně družin. Karty pod 15 pouze za školy z M 3 a R 13 k 30. 9. 2026. Bez HN a češtiny.\n'
                                '   Žádné údaje za jednotlivé školy. Ručně neupravovat. */\n'
                                'const SIZE_REGIONS = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n')
     print('Vytvořeno:', len(data)-1, 'krajů,', sum(b['n'] for b in data['CZ']['bands']), 'škol.')

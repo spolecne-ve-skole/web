@@ -8,6 +8,9 @@ for(const s of sites) {
   assert(s.capacity===null||Number.isInteger(s.capacity));
   assert.equal(s.reserve,s.capacity===null?null:Math.max(0,s.capacity-s.enrolled));
 }
+assert.equal(data.pupilsDate,'2026-09-30');
+assert.equal(Object.keys(scenarios).length,36);
+assert.equal(scenarios['under15-all-10-100'].stats.pupils,62688);
 let flowCount=0;
 for(const [key,model] of Object.entries(scenarios)) {
   const [scenario,scope,radius,fraction]=key.split('-');
@@ -52,9 +55,9 @@ for(const [key,model] of Object.entries(scenarios)) {
   if(Number(radius)>5)assert(total>=scenarios[`${scenario}-${scope}-${Number(radius)===10?5:10}-${fraction}`].stats.assigned);
   if(fraction==='100')assert(total>=scenarios[`${scenario}-${scope}-${radius}-50`].stats.assigned);
 }
-assert.equal(scenarios['under15Upper-public-10-100'].stats.pupils,8573);
-assert.equal(scenarios['under15Upper-all-10-100'].stats.pupils,13592);
+assert.equal(scenarios['under15Upper-public-10-100'].stats.pupils,8579);
+assert.equal(scenarios['under15Upper-all-10-100'].stats.pupils,13683);
 assert(sites.filter(s=>s.under15&&s.upperPupils===0).every(s=>!s.under15Upper));
-assert.equal(scenarios['under15-public-10-100'].stats.pupils,47319);
-assert.equal(scenarios['under15-public-10-100'].stats.schools,953);
+assert.equal(scenarios['under15-public-10-100'].stats.pupils,47573);
+assert.equal(scenarios['under15-public-10-100'].stats.schools,945);
 console.log(`Ověřeno ${Object.keys(scenarios).length} scénářů a ${flowCount} přesunů po ročnících. Kapacity, bilance, ročníky a vzdálenosti v pořádku.`);

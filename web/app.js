@@ -207,7 +207,7 @@
     }
     const ids = CALC_FIELDS;
     const inp = Object.fromEntries(ids.map((id) => [id, $("#" + id)]));
-    // nowMode: type (medián typu), data (R43), reference (jiná typická škola), unknown, user
+    // nowMode: type (medián typu), data (R13 2026 nebo R43 2025), reference (jiná typická škola), unknown, user
     const state = { dataYear: 2026, clubSource: "none", c1big: null, source: null, schoolKey: null, estimate: "", typeNow: null, schoolNow: null, nowMode: "type", nowUnit: "hours", typeAdjusted: false, assumedCounts: new Set(), touched: new Set(), clubHidden: false, nowIncludesClub: false, hasClub: false };
     const fteInput=$("#now-fte");
     const syncFte=()=>{fteInput.value=inp.now.value===""?"":(Number(inp.now.value)/36).toLocaleString("cs-CZ",{useGrouping:false,maximumFractionDigits:8});};
@@ -757,16 +757,21 @@
     }
     function render() {
       hideTip();
-      const region = SIZE_REGIONS[regionKey()], bands = region.bands, u = region.under15;
+      const region = SIZE_REGIONS[regionKey()], bands = region.bands, u = region.under15_2026;
+      $("#under15-region").textContent = region.name;
+      const mapLink = $("#under15-map");
+      const mapUrl = new URL(mapLink.href);
+      mapUrl.searchParams.set("region", regionKey());
+      mapLink.href = mapUrl.href;
       const total = bands.reduce((sum, b) => ({ n: sum.n + b.n, now: sum.now + b.now, nov: sum.nov + b.nov }), { n: 0, now: 0, nov: 0 });
-      $("#size-region-summary").textContent = `Škola a družina: ${fmt(total.now, 0)} → ${fmt(total.nov, 0)} úvazků (${changeText(total)}) · ${fmt(total.n, 0)} ředitelství`;
+      $("#size-region-summary").textContent = `Škola a družina 2025: ${fmt(total.now, 0)} → ${fmt(total.nov, 0)} úvazků (${changeText(total)}) · ${fmt(total.n, 0)} ředitelství`;
 
       const stats = $("#stats-under15");
       const tiles = [
         [fmt(u.schools, 0), "škol má průměr pod 15 žáků na třídu"],
         [fmt(u.s3, 0), "dětí se 3. stupněm do nich chodí. Model za ně nepřičítá žádné hodiny."],
-        [`${fmt(u.apNow, 0)} → ${fmt(u.apNov, 0)}`, "úvazků v těchto školách: požadované financování 2025 → návrh"],
-        [fmt(u.zeroWithApNow, 0), "škol žádalo o financování AP a v modelu má nulový příspěvek pro školu"],
+        [`${fmt(u.apNow, 0)} → ${fmt(u.apNov, 0)}`, "úvazků ve školách v září 2026 a podle návrhu"],
+        [fmt(u.zeroWithApNow, 0), "škol mělo asistenta a v modelu by na školní část nedostalo žádné hodiny"],
       ];
       stats.replaceChildren();
       for (const [n, t] of tiles) stats.append(el("p", { class: "stat" }, el("strong", { text: n }), el("span", { text: t })));

@@ -1,5 +1,4 @@
 """Ochrana malých počtů dětí se 4./5. stupněm: různé skutečné počty pod prahem 3 mají stejný veřejný záznam nové hodnoty. Dnešní hodiny AP jsou bez prahu."""
-import csv
 import importlib.util
 import json
 from pathlib import Path
@@ -16,13 +15,14 @@ with tempfile.TemporaryDirectory() as directory:
     ]}))
     records=[]
     for count in range(3):
-        with (root/'v0325a_2.csv').open('w') as f:
-            w=csv.writer(f);w.writerow(['RED_IZO','R04042','R04052']);w.writerows([['private',count,0],['known',5,0]])
-        with (root/'v0325_43.csv').open('w') as f:
-            w=csv.writer(f);w.writerow(['RED_IZO','NAZEV_PO','KOD_NFN','FN','TT','pocet']);w.writerows([['private','asistent úvazek 40','000000A','1','B',count],['known','asistent úvazek 40','000000A','1','B',5]])
-        result=impact.build(root,root/'map.json')
+        rows = [
+            dict(red='private', pupils=20, year=2026, zero=True, po45=count, now=1.23),
+            dict(red='known', pupils=80, year=2026, zero=True, po45=5, now=5),
+        ]
+        (root/'rows.json').write_text(json.dumps(rows))
+        result=impact.build(root/'rows.json',root/'map.json')
         records.append(result['schools']['private'])
         assert result['schools']['known']=={'nowHours':180.0,'proposedHours':120}
     assert all(r['proposedHours'] is None for r in records)
-assert [r['nowHours'] for r in records]==[0.0,36.0,72.0]
+assert records == [{'nowHours':44.28,'proposedHours':None}]*3
 print('Práh 3: počet dětí se 4./5. stupněm 0–2 se neprozradí; dnešní hodiny AP se ukazují bez prahu.')

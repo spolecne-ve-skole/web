@@ -1,21 +1,21 @@
 # Mapa škol a model přesunů
 
-První verze 17. 12. 2026. Navazuje na `presun-malych-skol.md`. Společná stránka `web/fakta/male-skoly.html` (generovaná ze `skripty/sablony/male-skoly.html`); `web/mapa-skol.html` přesměrovává staré odkazy včetně parametrů. Mapová data `web/mapa-skol-data.json`, statický přehled `web/images/mapa/presuny-skol.png`. Není to návrh konkrétního rušení škol.
+Přepočet 28. 12. 2026. Navazuje na `presun-malych-skol.md`. Společná stránka `web/fakta/male-skoly.html` (generovaná ze `skripty/sablony/male-skoly.html`); `web/mapa-skol.html` přesměrovává staré odkazy včetně parametrů. Mapová data `web/mapa-skol-data.json`, statický přehled `web/images/mapa/presuny-skol.png`. Není to návrh konkrétního rušení škol.
 
 ## Vstupy
 
-- MŠMT M 3, 30. 9. 2025, oddíl X (`v0325t`). Počet žáků po pracovištích, ročnících a třídách, IZO, RED_IZO, typ školy, zřizovatel, obec a přesný kód adresního místa. Bez údajů o dětech s podporou; ty na mapě nezveřejňujeme.
-- Rejstřík škol, 17. 12. 2026, celostátní JSON-LD. Názvy a kapacity ZŠ (B00, měrná jednotka 01). Nové školy bez žáků ve výkazu 2025 nejsou zahrnuty.
+- MŠMT M 3, 30. 9. 2026, oddíl X (`v0326t`). Počet žáků po pracovištích, ročnících a třídách, IZO, RED_IZO, typ školy, zřizovatel, obec a přesný kód adresního místa. Bez údajů o dětech s podporou; ty na mapě nezveřejňujeme.
+- Rejstřík škol, 18. 12. 2026, celostátní JSON-LD. Názvy a kapacity ZŠ (B00, měrná jednotka 01). Nové školy bez žáků ve výkazu 2026 nejsou zahrnuty.
 - ČÚZK / RÚIAN, REST služba `https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/MapServer`: vrstva 1 pro polohy adresních míst (`kod`), vrstva 17 pro kraje. Výstup WGS84. Geokódování používá přesnou shodu identifikátoru, nikoli odhad podle názvu obce. Hranice jsou zjednodušeny o 0,003 stupně pouze pro vykreslení.
 
-Mapa má 4 913 pracovišť s vykázanými žáky, z toho 4 893 s přiřazenou polohou. Speciální školy jsou zobrazeny, ale nepoužívají se jako obecná alternativa běžné ZŠ. Nejvyšší povolený počet ZŠ se nedělí mezi pracoviště, protože tuto informaci vstupy nemají.
+Mapa má 4 938 pracovišť s vykázanými žáky, z toho 4 915 s přiřazenou polohou. Speciální školy jsou zobrazeny, ale nepoužívají se jako obecná alternativa běžné ZŠ. Nejvyšší povolený počet ZŠ se nedělí mezi pracoviště, protože tuto informaci vstupy nemají.
 
 ## Dvě definice uzavření
 
-1. **Pod průměrem 15**: běžné třídy celého RED_IZO, stejně jako v existující kalkulačce. Veřejný scénář odpovídá dřívějším 953 školám / 47 319 žákům. Uzavírají se běžné třídy všech pracovišť daného poskytovatele.
+1. **Pod průměrem 15**: běžné třídy celého RED_IZO, stejně jako v existující kalkulačce. Veřejný scénář zahrnuje 945 škol a 47 573 žáků. Uzavírají se běžné třídy všech pracovišť daného poskytovatele.
 2. **Pod početním minimem vyhlášky**: běžné třídy jednotlivé ZŠ IZO. Organizace školy z `ORG_SKOLY`: jen první stupeň (2) má minima 10 / 12 / 14 / 15 podle počtu tříd; úplná škola (1) má 15 při nejvýše dvou třídách v každém ročníku, jinak 17. Spojené ročníky jsou jedna třída přiřazená ročníku s nejvíce žáky, při shodě nižšímu (jako ve výkazu). Polské menšinové školy (`JAZYK_S=500`, jediný jiný vykázaný jazyk než 100) mají minima 8 / 10 nebo 10 podle § 4 odst. 3–4. Školy jen s druhým stupněm (3) nebo nejednoznačnou organizací neklasifikujeme.
 
-Druhý scénář je **model početního kritéria, ne právní posouzení jednotlivé školy**. Výjimky zřizovatele podle § 23 odst. 4 školského zákona neznáme. Červená barva neznamená nezákonný provoz. Výsledek: 773 veřejných IZO / 43 128 žáků, nebo 985 IZO / 58 878 žáků všech zřizovatelů. Počty nejsou přímo porovnatelné s první definicí, protože jde o odlišnou jednotku a jiná minima.
+Druhý scénář je **model početního kritéria, ne právní posouzení jednotlivé školy**. Výjimky zřizovatele podle § 23 odst. 4 školského zákona neznáme. Červená barva neznamená nezákonný provoz. Výsledek: 761 veřejných IZO / 43 011 žáků, nebo 982 IZO / 58 818 žáků všech zřizovatelů. Počty nejsou přímo porovnatelné s první definicí, protože jde o odlišnou jednotku a jiná minima.
 
 Právní zdroje: https://www.zakonyprolidi.cz/cs/2005-48#p4 a https://www.zakonyprolidi.cz/cs/2004-561#p23-4.
 
@@ -31,7 +31,7 @@ Rezerva příjemce je kladný rozdíl nejvyššího povoleného počtu žáků I
 
 Detail příjemce ukazuje povolenou kapacitu, výchozí počet všech žáků IZO, celostátní přírůstek ve vybraném scénáři, výslednou obsazenost a zbývající místa. Při více pracovištích je navíc uveden přírůstek samotného zvoleného pracoviště. Výběr kraje tuto bilanci neomezuje na žáky z vybraného kraje. Při využití 50 % rezervy se odlišuje zbývající fyzický rejstříkový prostor od počtu míst ještě použitelných v modelu.
 
-Kontrolní příklad Jemnice (IZO 047443774): povolená kapacita 750, výchozí počet 491, přírůstek ve scénáři pod 15 / všichni zřizovatelé / 10 km / 100 % je 259, výsledný počet 750 a zbylá místa 0. Varianta 50 % dovoluje přírůstek 129, výsledný počet 620, volnou rejstříkovou rezervu 130 a zbývající místo v modelu 0.
+Jemnice (IZO 047443774) má kapacitu 750 a výchozí počet 498 žáků. V modelu pod 15 pro všechny zřizovatele do 10 km by přibylo 252 žáků při plné rezervě nebo 126 při poloviční.
 
 Lineární transportní optimalizace (`scipy.optimize.linprog`, HiGHS) nejprve maximalizuje počet umístěných dětí. Cena neumístění jednoho žáka přesahuje horní mez součtu všech přípustných vzdáleností. Dále minimalizuje součet žákokilometrů. Každý žák je přiřazen právě jednou nebo zůstane bez umístění. Struktura transportního problému dovoluje celočíselné řešení; celočíselnost a omezení se ještě explicitně kontrolují. Model může dělit ročníky i kolektivy mezi příjemce. Rozdělení jednotlivých žáků při stejně dobrých optimech není unikátní.
 
@@ -41,11 +41,11 @@ Výběr kraje filtruje výsledky podle dnešního pracoviště žáků. Optimali
 
 | Okruh vzdušně | Bez místa při 100 % rezervy | Bez místa při 50 % rezervy |
 |---|---:|---:|
-| 5 km | 17 857 | 21 054 |
-| 10 km | 974 | 2 653 |
-| 20 km | 77 | 77 |
+| 5 km | 18 982 | 22 362 |
+| 10 km | 944 | 2 433 |
+| 20 km | 50 | 50 |
 
-Ve všech číslech je **76 žáků bez přiřazené polohy** pracoviště. Jejich vzdálenosti neodhadujeme. Při okruhu 10 km a plné rezervě je umístěno 46 345 žáků, medián meziškolní vzdálenosti umístěných je 4,18 km a průměr 4,50 km. Jde o jeden optimální model při zadaných předpokladech; nikoli jedinou možnou organizaci přesunů.
+Ve všech číslech je **49 žáků bez přiřazené polohy** pracoviště. Jejich vzdálenosti neodhadujeme. Při okruhu 10 km a plné rezervě je umístěno 46 629 žáků, medián meziškolní vzdálenosti umístěných je 4,47 km a průměr 4,60 km. Jde o jeden optimální model při zadaných předpokladech; nikoli jedinou možnou organizaci přesunů.
 
 ## Omezení pro veřejné použití
 
@@ -69,11 +69,11 @@ Při celkovém grafickém průchodu bylo záhlaví zkráceno, hledání a čtyř
 
 Po výběru školy původu se zobrazí také ostatní přesuny do stejných cílových ZŠ, včetně jejich dalších pracovišť. Jde o jeden krok přes společný cíl; další, nesouvisející cíle ostatních škol se nepřidávají. Započítávají se přesuny z celostátního scénáře, i když původ ostatních dětí leží mimo vybraný kraj. Rozpis skupin je po cílovém IZO a zdrojovém pracovišti, vždy se součtem příslušných ročníků. Nejde o tvrzení, že děti budou ve stejné třídě, ani o údaj o bydlištích jednotlivých žáků.
 
-Kontrolní příklad při scénáři pod 15 / všichni zřizovatelé / 10 km / 100 %: Práče (36 žáků) a Oleksovice (22) míří do Prosiměřic. Obě skupiny a součet 58 jsou viditelné již po výběru Práčí. Výběr samotných Prosiměřic ukazuje stejné příchozí a kapacitní bilanci 328 + 58 = 386 z 429 míst. Sestavení okolí implementuje `web/mapa-sit.js`; příklad, více pracovišť a omezení na přímé společné cíle ověřuje `node skripty/test-mapove-site.mjs`.
+V modelu pod 15 pro všechny zřizovatele do 10 km míří do Netvořic 28 žáků z Lešan a 2 z Kamenného Přívozu. Po výběru Lešan se zobrazí celá skupina 30 žáků.
 
-Detail používá stručný strom. Kořen je přijímající škola se zkráceným názvem, kapacitou, žáky 2025, přírůstkem a výslednou obsazeností. Větve zobrazují příchozí počty ze zdrojových pracovišť; názvy jsou klikatelné a právě vybraná škola je zvýrazněná. Úplná jména a vzdálenosti zůstávají v nápovědě větví a v rozbalovacích údajích školy. Vysvětlení kapacity, vztahu k prostorám a limitu 30 žáků, rozdílných dat a optimistické povahy rezervy je v zavřené nápovědě pod stromem.
+Detail používá stručný strom. Kořen je přijímající škola se zkráceným názvem, kapacitou, žáky 2026, přírůstkem a výslednou obsazeností. Větve zobrazují příchozí počty ze zdrojových pracovišť; názvy jsou klikatelné a právě vybraná škola je zvýrazněná. Úplná jména a vzdálenosti zůstávají v nápovědě větví a v rozbalovacích údajích školy. Vysvětlení kapacity, vztahu k prostorám a limitu 30 žáků, rozdílných dat a optimistické povahy rezervy je v zavřené nápovědě pod stromem.
 
-Kontrolní příklad Vranov / Šumná při scénáři pod 15 / všichni zřizovatelé / 20 km / 100 %: kořen ZŠ a MŠ Šumná má kapacitu 306, výchozí počet 168, přírůstek 125, výslednou obsazenost 293 / 306 (95,8 %) a zbývajících 13 míst. Větve jsou Vranov nad Dyjí 103 a Štítary 22. Při variantě 50 % je přírůstek 69, obsazenost 237 / 306 a 69 fyzicky zbývajících rejstříkových míst, ale žádné další místo použitelné v této variantě modelu.
+Při přesunu do 20 km ve scénáři pod 15 pro všechny zřizovatele přijme Šumná 101 žáků z Vranova nad Dyjí a 20 ze Štítar. Výchozích 173 žáků tak doplní dalších 121 na 294 z povolených 306. Při využití poloviny rezervy přijme 66 žáků.
 
 Směr ukazují zakřivené šipky, čísla příslušných přesunů a jemně se pohybující směrové značky. Vybraná škola má červené přesuny, ostatní příchozí oranžové, přijímající pracoviště jsou zelená. Pohyb je omezen na vybranou síť, lze jej vypnout a při `prefers-reduced-motion` se nepoužívá. Exporty ponechávají statické šipky a počty bez animace; záhlaví exportu označuje vybranou školu a příchozí skupiny. Silniční podklad ani šipky nemění vzdálenostní model a neslibují školní autobus.
 
@@ -87,13 +87,13 @@ Rozhraní zkontrolováno na 1280 a 390 px, včetně výběru školy, kraje, pře
 
 Skript `skripty/male-skoly-tridy.py` čte stejný výkaz M 3 a shodně vybírá běžné třídy běžných nezrušených škol s nenulovým počtem žáků. Třídu identifikuje trojice IZO, P_IZO, R1, takže spojené ročníky nezvyšují počet tříd. Pod hranicí 15 se hodnotí součet žáků / počet tříd RED_IZO. Výstup `web/male-skoly-tridy.json` obsahuje přesné součty i průměry pro všechny a pro veřejné zřizovatele.
 
-Všichni zřizovatelé: 972 517 žáků v 48 463 třídách. Po odstranění 5 366 tříd škol pod průměrem 15 zůstává 43 097 tříd s původními 909 821 žáky, tedy 21,111 žáka na třídu. Při přesunu všech 62 696 dětí do těchto tříd je výsledkem 972 517 / 43 097 = 22,566 žáka na třídu. Zaokrouhleně 21,1 → 22,6, přírůstek 1,5. Nejde o průměr školních průměrů.
+Všech 976 687 žáků navštěvuje 49 064 běžných tříd. Po odečtení 5 411 tříd ze škol pod hranicí 15 zůstává 43 653 tříd s 913 999 žáky. Po přesunu všech 62 688 dětí by se průměr zvýšil z 20,94 na 22,37 žáka na třídu.
 
 Předpokládáme zánik tříd zavíraných škol a zachování počtu tříd v ostatních školách. Na rozdíl od mapy tento přepočet umístí všechny děti bez kontroly vzdáleností, kapacit a ročníků. Je to souhrnná aritmetika, nikoli odhad každé třídy, skutečného počtu otevřených tříd nebo důkaz proveditelnosti. Zvlášť nelze odvodit, kolik konkrétních tříd překročí 30 žáků.
 
 ### Naplněné přijímající školy v úvodu
 
-Úvod místo dominantního průměru tříd ukazuje pevně označený příklad `under15-all-10-100`, celá ČR. Generátor `skripty/fakta.mjs` sčítá všechny příchozí žáky ze všech ročníků a pracovišť za cílové IZO. Přijímající ZŠ má aspoň jeden příchozí přesun; naplněná má výchozí počet všech žáků IZO + celkový přírůstek přesně rovný povolené kapacitě. Tím nepočítá pobočky jako samostatné školy. Výsledek: 564 z 1 281 přijímajících IZO na limitu. Bez umístění zůstává 1 094 žáků, z toho 196 bez známé polohy zdrojového pracoviště. Jde o výsledek konkrétního přiřazení, nikoli nutnost právě takového zaplnění při každé možné optimalizaci. Horní příklad zůstává pevný a popsaný; filtry mění výsledky mapy níže. Průměr tříd zůstává pouze v rozbalovacím vysvětlení.
+Úvod místo dominantního průměru tříd ukazuje pevně označený příklad `under15-all-10-100`, celá ČR. Generátor `skripty/fakta.mjs` sčítá všechny příchozí žáky ze všech ročníků a pracovišť za cílové IZO. Přijímající ZŠ má aspoň jeden příchozí přesun; naplněná má výchozí počet všech žáků IZO + celkový přírůstek přesně rovný povolené kapacitě. Tím nepočítá pobočky jako samostatné školy. Výsledek: 572 z 1 311 přijímajících IZO na limitu. Bez umístění zůstává 1 044 žáků, z toho 122 bez známé polohy zdrojového pracoviště. Jde o výsledek konkrétního přiřazení, nikoli nutnost právě takového zaplnění při každé možné optimalizaci. Horní příklad zůstává pevný a popsaný; filtry mění výsledky mapy níže. Průměr tříd zůstává pouze v rozbalovacím vysvětlení.
 
 ### Ověření aktuální debaty (18. 12. 2026)
 
@@ -115,23 +115,23 @@ Příjemci nesmějí sami přesouvat svůj druhý stupeň a musejí daný ročn�
 
 | Zřizovatelé | Škol s přesunem | Žáků | Bez místa do 5 km | Do 10 km | Do 20 km | Medián při 10 km |
 |---|---:|---:|---:|---:|---:|---:|
-| Všichni | 352 | 13 592 | 5 429 | 187 | 0 | 3,93 km |
-| Veřejní | 184 | 8 573 | 5 292 | 187 | 0 | 5,38 km |
+| Všichni | 369 | 13 683 | 5 542 | 183 | 3 | 3,93 km |
+| Veřejní | 186 | 8 579 | 5 407 | 180 | 0 | 5,51 km |
 
-Vzdálenosti jsou vzdušné, medián jen umístěných žáků. Všichni zřizovatelé / 10 km: přijímá 367 IZO, na limitu jich je 69. Veřejní / 10 km: 187 přijímajících IZO, 36 na limitu. Nulový počet neumístěných v okruhu 20 km neověřuje praktickou proveditelnost ani skutečné časy dojíždění.
+Vzdálenosti jsou vzdušné, medián jen umístěných žáků. Všichni zřizovatelé / 10 km: přijímá 399 IZO, na limitu jich je 89. Veřejní / 10 km: 202 přijímajících IZO, 44 na limitu. Nulový počet neumístěných v okruhu 20 km neověřuje praktickou proveditelnost ani skutečné časy dojíždění.
 
-Kontrolní příklad Vranov nad Dyjí / všichni / 10 km: z běžných 103 žáků se přesouvá 39 (6.–9. ročník) do Šumné; 64 žáků 1.–5. ročníku zůstává. Šumná má po tomto přiřazení 168 + 39 = 207 / 306 (67,6 %) a 99 míst do limitu. Při přesunu celých škol tentýž model přidává Šumné 125 žáků z Vranova a Štítar; 293 / 306.
+Při přesunu druhého stupně do 10 km v modelu pro všechny zřizovatele by z Vranova nad Dyjí do Šumné přešlo 37 ze 101 žáků. Ve Vranově by zůstalo 64 žáků prvního stupně. Šumná by měla 210 žáků z povolených 306.
 
-Nová varianta byla spočítána ze stejných archivovaných pracovišť, ročníků, GPS a kapacit jako původní model. Původních 24 scénářů a jejich vstupní hodnoty zůstaly při rozšíření identické. Kontrola přímo proti CSV M 3 ověřila počty 6.–9. ročníku; test 36 variant kontroluje, že první stupně nejsou v nových přesunech, bilance i společné kapacity platí a vzdálenosti odpovídají souřadnicím.
+Všech 36 scénářů vychází ze stejných dat za rok 2026. Test ověřuje, že při přesunu druhých stupňů zůstávají žáci prvního stupně v původní škole.
 
-## Pohled na podporu asistentů (18. 12. 2026)
+## Pohled na podporu asistentů (28. 12. 2026)
 
-`scenario=assistants` není scénář rušení nebo přesunu dětí. Zobrazuje všech 1 174 poskytovatelů pod celoškolním průměrem 15, včetně malotřídek a škol pouze s prvním stupněm, celkem 1 219 běžných pracovišť s žáky. Statistika se deduplikuje za RED_IZO, stejně jako data kalkulačky.
+`scenario=assistants` není scénář rušení nebo přesunu dětí. Zobrazuje všech 1 173 poskytovatelů pod celoškolním průměrem 15, včetně malotřídek a škol pouze s prvním stupněm, celkem 1 215 běžných pracovišť s žáky. Statistika se deduplikuje za RED_IZO, stejně jako data kalkulačky.
 
-Vstupní výkazy M 3 oddíl IV (`v0325a_2`) a R 43 (`v0325_43`), září 2025, zpracovává `skripty/mapa-asistenti.py`. V R 43 se použije AP ve škole (7. znak NFN A/a), `TT=B`, `FN=1`. Původní přímé hodiny jsou počet opatření × zlomek pracovního úvazku × 36; návrh pod hranicí 15 má školní složku 24 hodin × počet žáků ve 4./5. stupni. Součet skupiny: 65 633,3 → 8 880 přímých hodin týdně (přibližně −86,5 %). Přepočet úvazků je odlišný: původní hodiny / 36, nové / 32. Samostatnou družinu tento pohled nepočítá. Jde o předpokládanou alokaci podpory podle návrhu, nikoli odpracované hodiny nebo počet zaměstnanců.
+Skript `skripty/mapa-asistenti.py` čte stejné neveřejné mezivýsledky jako kalkulačka. Vychází z M 3 a R 13 ze září 2026. U řádku 1401d odečteme sloupec 6 od sloupce 4 a úvazky násobíme 36 přímými hodinami. Návrh pod hranicí 15 počítá 24 hodin na žáka ve 4. nebo 5. stupni. Součet skupiny se v modelu mění ze 76 719,6 na 10 680 přímých hodin týdně (−86,1 %). Přepočet na úvazky používá 36 hodin před změnou a 32 po ní. Samostatnou družinu tento pohled nezahrnuje.
 
-Ochrana jednotlivých škol je totožná s kalkulačkou od 18. 12. 2026: původní hodiny AP se zveřejňují bez prahu; nová hodnota při aspoň 3 žácích ve 4./5. stupni (`MIN = 3` v `mapa-asistenti.py`). Pod prahem je null i při nule, rozmezí je 0–48 hodin. Z 1 174 poskytovatelů lze přímo zveřejnit oba údaje u 20. U dalších 1 154 je známý původní stav a lze ukázat rozmezí změny (0–48 hodin nové podpory); ostatní nemají v MŠMT žádné hodiny asistentů a doplnění údaje ze školy upřesní rozdíl. Tuto nejistotu nesmíme maskovat předvyplněním skutečné ani předpokládané nuly.
+Výchozí hodiny zveřejňujeme bez prahu. Novou hodnotu lze přímo ukázat u 32 ředitelství s nejméně třemi žáky ve 4. a 5. stupni dohromady. U zbývajících 1 141 ředitelství obsahuje export `null`, včetně skutečných nul.
 
-Interval pro chráněnou novou hodnotu je u všech záznamů stejný: 0–4 možní žáci × 24 = 0–96 hodin. Nepoužívá skutečný skrytý počet. Lokální ruční doplnění je výslovně označené, neodesílá se, netvoří URL ani uložený obsah. Smazaný nebo neplatný vstup není nula. Procento změny počítáme jen proti kladnému známému výchozímu stavu. Změna může být i kladná; z červené barvy pod hranicí nelze vyvozovat přesnou individuální ztrátu.
+Interval pro chráněnou novou hodnotu je u všech záznamů stejný: 0–2 možní žáci × 24 = 0–48 hodin. Nepoužívá skutečný skrytý počet. Lokální ruční doplnění je výslovně označené, neodesílá se, netvoří URL ani uložený obsah. Smazaný nebo neplatný vstup není nula. Procento změny počítáme jen proti kladnému známému výchozímu stavu. Změna může být i kladná; z červené barvy pod hranicí nelze vyvozovat přesnou individuální ztrátu.
 
 Zdroje návrhu: RIA k [tisku 354](https://www.psp.cz/sqw/historie.sqw?o=10&t=354), existující výpočet kalkulačky a [FAQ MŠMT](https://profesnirozvoj.msmt.gov.cz/aktuality/faq-k-navrhu-zmeny-systemu-podpory-asistentu-pedagoga) potvrzující omezení pod hranicí 15 s výjimkou vyšších stupňů podpory.

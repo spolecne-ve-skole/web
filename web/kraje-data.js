@@ -1,5 +1,5 @@
 /* Generováno skripty/kraje.py z M 3 (30. 9.) + Z 2 (31. 10.) + R 43, rok 2025.
-   Graf včetně družin; souhrn under15 pouze školní složka. Bez HN a češtiny.
+   Graf včetně družin. Karty pod 15 pouze za školy z M 3 a R 13 k 30. 9. 2026. Bez HN a češtiny.
    Žádné údaje za jednotlivé školy. Ručně neupravovat. */
 const SIZE_REGIONS = {
   "CZ": {
@@ -72,16 +72,13 @@ const SIZE_REGIONS = {
         "clubNov": 60.5
       }
     ],
-    "under15": {
-      "schools": 1174,
-      "publicSchools": 953,
-      "pupils": 62696,
-      "s3": 3798,
-      "s45": 370,
-      "apNow": 1823.1462,
-      "apNov": 277.5,
-      "zeroSchools": 907,
-      "zeroWithApNow": 686
+    "under15_2026": {
+      "schools": 1173,
+      "pupils": 62688,
+      "s3": 4281,
+      "apNow": 2131.1,
+      "apNov": 333.75,
+      "zeroWithApNow": 693
     }
   },
   "CZ010": {
@@ -154,16 +151,13 @@ const SIZE_REGIONS = {
         "clubNov": 12.75
       }
     ],
-    "under15": {
+    "under15_2026": {
       "schools": 34,
-      "publicSchools": 2,
-      "pupils": 2829,
-      "s3": 145,
-      "s45": 19,
-      "apNow": 66.8613,
-      "apNov": 14.25,
-      "zeroSchools": 23,
-      "zeroWithApNow": 14
+      "pupils": 2262,
+      "s3": 123,
+      "apNow": 84.28,
+      "apNov": 12.75,
+      "zeroWithApNow": 19
     }
   },
   "CZ020": {
@@ -236,16 +230,13 @@ const SIZE_REGIONS = {
         "clubNov": 7.0
       }
     ],
-    "under15": {
-      "schools": 144,
-      "publicSchools": 105,
-      "pupils": 8680,
-      "s3": 520,
-      "s45": 39,
-      "apNow": 237.6955,
-      "apNov": 29.25,
-      "zeroSchools": 110,
-      "zeroWithApNow": 84
+    "under15_2026": {
+      "schools": 143,
+      "pupils": 8940,
+      "s3": 594,
+      "apNow": 303.81,
+      "apNov": 39.75,
+      "zeroWithApNow": 88
     }
   },
   "CZ031": {
@@ -318,16 +309,13 @@ const SIZE_REGIONS = {
         "clubNov": 1.75
       }
     ],
-    "under15": {
+    "under15_2026": {
       "schools": 70,
-      "publicSchools": 58,
-      "pupils": 3931,
-      "s3": 238,
-      "s45": 19,
-      "apNow": 120.5838,
+      "pupils": 3805,
+      "s3": 287,
+      "apNow": 143.99,
       "apNov": 14.25,
-      "zeroSchools": 57,
-      "zeroWithApNow": 45
+      "zeroWithApNow": 46
     }
   },
   "CZ032": {
@@ -400,16 +388,13 @@ const SIZE_REGIONS = {
         "clubNov": 3.0
       }
     ],
-    "under15": {
-      "schools": 58,
-      "publicSchools": 46,
-      "pupils": 2730,
-      "s3": 195,
-      "s45": 26,
-      "apNow": 108.3892,
-      "apNov": 19.5,
-      "zeroSchools": 39,
-      "zeroWithApNow": 30
+    "under15_2026": {
+      "schools": 63,
+      "pupils": 2967,
+      "s3": 253,
+      "apNow": 131.78,
+      "apNov": 30.0,
+      "zeroWithApNow": 34
     }
   },
   "CZ041": {
@@ -482,16 +467,13 @@ const SIZE_REGIONS = {
         "clubNov": 0.5
       }
     ],
-    "under15": {
-      "schools": 29,
-      "publicSchools": 21,
-      "pupils": 1710,
-      "s3": 156,
-      "s45": 23,
-      "apNow": 54.3335,
-      "apNov": 17.25,
-      "zeroSchools": 17,
-      "zeroWithApNow": 9
+    "under15_2026": {
+      "schools": 33,
+      "pupils": 1794,
+      "s3": 176,
+      "apNow": 61.77,
+      "apNov": 21.0,
+      "zeroWithApNow": 8
     }
   },
   "CZ042": {
@@ -564,16 +546,13 @@ const SIZE_REGIONS = {
         "clubNov": 4.0
       }
     ],
-    "under15": {
-      "schools": 58,
-      "publicSchools": 43,
-      "pupils": 3275,
-      "s3": 284,
-      "s45": 24,
-      "apNow": 143.3614,
-      "apNov": 18.0,
-      "zeroSchools": 39,
-      "zeroWithApNow": 34
+    "under15_2026": {
+      "schools": 59,
+      "pupils": 3279,
+      "s3": 312,
+      "apNow": 152.03,
+      "apNov": 21.0,
+      "zeroWithApNow": 32
     }
   },
   "CZ051": {
@@ -646,16 +625,13 @@ const SIZE_REGIONS = {
         "clubNov": 2.25
       }
     ],
-    "under15": {
-      "schools": 55,
-      "publicSchools": 54,
-      "pupils": 2746,
-      "s3": 153,
-      "s45": 18,
-      "apNow": 79.3338,
-      "apNov": 13.5,
-      "zeroSchools": 43,
-      "zeroWithApNow": 34
+    "under15_2026": {
+      "schools": 52,
+      "pupils": 2097,
+      "s3": 144,
+      "apNow": 68.25,
+      "apNov": 9.0,
+      "zeroWithApNow": 32
     }
   },
   "CZ052": {
@@ -728,15 +704,12 @@ const SIZE_REGIONS = {
         "clubNov": 3.0
       }
     ],
-    "under15": {
-      "schools": 86,
-      "publicSchools": 76,
-      "pupils": 4003,
-      "s3": 334,
-      "s45": 45,
-      "apNow": 136.3059,
-      "apNov": 33.75,
-      "zeroSchools": 59,
+    "under15_2026": {
+      "schools": 85,
+      "pupils": 4134,
+      "s3": 353,
+      "apNow": 149.58,
+      "apNov": 41.25,
       "zeroWithApNow": 50
     }
   },
@@ -810,16 +783,13 @@ const SIZE_REGIONS = {
         "clubNov": 4.5
       }
     ],
-    "under15": {
-      "schools": 95,
-      "publicSchools": 85,
-      "pupils": 4540,
-      "s3": 237,
-      "s45": 35,
-      "apNow": 124.1116,
-      "apNov": 26.25,
-      "zeroSchools": 69,
-      "zeroWithApNow": 52
+    "under15_2026": {
+      "schools": 83,
+      "pupils": 4228,
+      "s3": 239,
+      "apNow": 134.07,
+      "apNov": 23.25,
+      "zeroWithApNow": 45
     }
   },
   "CZ063": {
@@ -892,16 +862,13 @@ const SIZE_REGIONS = {
         "clubNov": 1.0
       }
     ],
-    "under15": {
-      "schools": 116,
-      "publicSchools": 104,
-      "pupils": 5306,
-      "s3": 220,
-      "s45": 16,
-      "apNow": 119.0004,
-      "apNov": 12.0,
-      "zeroSchools": 104,
-      "zeroWithApNow": 73
+    "under15_2026": {
+      "schools": 114,
+      "pupils": 5461,
+      "s3": 257,
+      "apNow": 138.52,
+      "apNov": 11.25,
+      "zeroWithApNow": 78
     }
   },
   "CZ064": {
@@ -974,16 +941,13 @@ const SIZE_REGIONS = {
         "clubNov": 12.0
       }
     ],
-    "under15": {
-      "schools": 137,
-      "publicSchools": 107,
-      "pupils": 7537,
-      "s3": 438,
-      "s45": 40,
-      "apNow": 207.7513,
-      "apNov": 30.0,
-      "zeroSchools": 106,
-      "zeroWithApNow": 82
+    "under15_2026": {
+      "schools": 150,
+      "pupils": 8187,
+      "s3": 535,
+      "apNow": 268.32,
+      "apNov": 42.0,
+      "zeroWithApNow": 91
     }
   },
   "CZ071": {
@@ -1056,16 +1020,13 @@ const SIZE_REGIONS = {
         "clubNov": 1.0
       }
     ],
-    "under15": {
-      "schools": 107,
-      "publicSchools": 96,
-      "pupils": 4869,
-      "s3": 447,
-      "s45": 22,
-      "apNow": 199.8343,
-      "apNov": 16.5,
-      "zeroSchools": 89,
-      "zeroWithApNow": 77
+    "under15_2026": {
+      "schools": 106,
+      "pupils": 5103,
+      "s3": 508,
+      "apNow": 226.93,
+      "apNov": 27.0,
+      "zeroWithApNow": 68
     }
   },
   "CZ072": {
@@ -1138,16 +1099,13 @@ const SIZE_REGIONS = {
         "clubNov": 1.0
       }
     ],
-    "under15": {
-      "schools": 87,
-      "publicSchools": 75,
-      "pupils": 4814,
-      "s3": 195,
-      "s45": 10,
-      "apNow": 103.2504,
-      "apNov": 7.5,
-      "zeroSchools": 79,
-      "zeroWithApNow": 59
+    "under15_2026": {
+      "schools": 81,
+      "pupils": 4378,
+      "s3": 224,
+      "apNow": 126.2,
+      "apNov": 9.75,
+      "zeroWithApNow": 53
     }
   },
   "CZ080": {
@@ -1220,16 +1178,13 @@ const SIZE_REGIONS = {
         "clubNov": 6.75
       }
     ],
-    "under15": {
-      "schools": 98,
-      "publicSchools": 81,
-      "pupils": 5726,
-      "s3": 236,
-      "s45": 34,
-      "apNow": 122.3338,
-      "apNov": 25.5,
-      "zeroSchools": 73,
-      "zeroWithApNow": 43
+    "under15_2026": {
+      "schools": 100,
+      "pupils": 6053,
+      "s3": 276,
+      "apNow": 141.57,
+      "apNov": 31.5,
+      "zeroWithApNow": 49
     }
   }
 };

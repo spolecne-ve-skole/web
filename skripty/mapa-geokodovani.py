@@ -1,5 +1,5 @@
 """Přesné souřadnice adresních míst škol z ČÚZK / RÚIAN. Pouze veřejné adresy škol.
-python3 skripty/mapa-geokodovani.py v0325t.csv gps-cache.json kraje.geojson
+python3 skripty/mapa-geokodovani.py v0326t.csv gps-cache.json kraje.geojson
 Výstupy se cachují; chybějící či zaniklý kód nedoplňujeme odhadem.
 """
 import csv
@@ -31,7 +31,7 @@ def query(layer,params):
 if __name__=='__main__':
     csv_path,cache_path,borders_path=map(Path,sys.argv[1:4])
     with csv_path.open() as f:
-        codes=sorted({int(r['KOD_RUIAN']) for r in csv.DictReader(f)
+        codes=sorted({int(r['KOD_RUIAN'] or -1) for r in csv.DictReader(f)
                       if r['ZRUS']!='A' and int(r['KOD_RUIAN'] or -1)>0})
     cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}
     missing=[c for c in codes if str(c) not in cache]

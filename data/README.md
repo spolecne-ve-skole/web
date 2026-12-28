@@ -31,10 +31,9 @@ python3 skripty/xlsx2csv.py data/raw/Z02_2025.xlsx data/csv _v0225 v0225_43
 python3 skripty/skoly.py data/csv 2026                 # vytvoří data/skoly_rows.json a data/skoly_typy.json
 python3 skripty/skoly_js.py data/csv web/skoly.js data/skoly_typy.json data/raw/RSSZ-cela-CR.jsonld   # rejstřík: názvy škol
 
-# graf úvodní stránky: ČR a 14 krajů, včetně družin na obou stranách
+# Graf škol a družin 2025, samostatné statistiky pod 15 z profilů 2026.
 python3 skripty/kraje.py data/csv web/kraje-data.js
 python3 skripty/test-kraju-druziny.py
-node skripty/test-kraju.mjs
 
 # stránka My, děti: součty za ČR a kraje
 python3 skripty/deti.py data/csv data/raw/RSSZ-cela-CR.jsonld > web/deti-data.js
@@ -52,7 +51,7 @@ Co který list výkazu obsahuje a jak se počítá, popisuje [`metodika/reserse-
 ## 3. Scénář přesunu málo naplněných škol
 
 ```sh
-python3 skripty/male-skoly.py data/csv/v0325t.csv data/raw/RSSZ-cela-CR.jsonld web/male-skoly-souhrn.json
+python3 skripty/male-skoly.py data/csv/v0326t.csv data/raw/RSSZ-cela-CR.jsonld web/male-skoly-souhrn.json
 ```
 
 Výstup obsahuje jen celostátní a krajské součty, zdroje, data obou vstupů a popis metodiky. Text článku je ve `web/fakta-data.js`; po novém výpočtu je potřeba jeho čísla aktualizovat a spustit `node skripty/fakta.mjs`. Změňte také verzi dat v `web/fakta.html`.
@@ -66,8 +65,8 @@ Model používá Python s `numpy`, `scipy` a pro statický obrázek také `matpl
 ```sh
 python3 -m venv .venv-mapa
 .venv-mapa/bin/pip install numpy scipy matplotlib
-python3 skripty/mapa-geokodovani.py data/csv/v0325t.csv data/raw/ruian-gps.json data/raw/kraje.geojson
-.venv-mapa/bin/python skripty/mapa-skol.py data/csv/v0325t.csv data/raw/RSSZ-cela-CR.jsonld data/raw/ruian-gps.json data/raw/kraje.geojson web/mapa-skol-data.json
+python3 skripty/mapa-geokodovani.py data/csv/v0326t.csv data/raw/ruian-gps.json data/raw/kraje.geojson
+.venv-mapa/bin/python skripty/mapa-skol.py data/csv/v0326t.csv data/raw/RSSZ-cela-CR.jsonld data/raw/ruian-gps.json data/raw/kraje.geojson web/mapa-skol-data.json
 .venv-mapa/bin/python skripty/mapa-obrazek.py web/mapa-skol-data.json web/images/mapa/presuny-skol.png
 node skripty/test-mapy.mjs
 node skripty/test-mapove-site.mjs
@@ -83,7 +82,7 @@ Podrobnosti: [`metodika/mapa-skol.md`](../metodika/mapa-skol.md). Při změně m
 ### Průměrná velikost zbývajících tříd
 
 ```sh
-python3 skripty/male-skoly-tridy.py data/csv/v0325t.csv web/male-skoly-tridy.json
+python3 skripty/male-skoly-tridy.py data/csv/v0326t.csv web/male-skoly-tridy.json
 node skripty/fakta.mjs
 ```
 
@@ -103,11 +102,14 @@ Nový soubor je před případnou výměnou výstupu třeba zkontrolovat; uveden
 ### Mapa dopadů na asistenty
 
 ```sh
-python3 skripty/mapa-asistenti.py data/csv web/mapa-skol-data.json web/mapa-asistenti-data.json
+python3 skripty/mapa-asistenti.py data/skoly_rows.json web/mapa-skol-data.json web/mapa-asistenti-data.json
 python3 skripty/test-mapa-asistenti.py
 node skripty/test-mapy-asistenti.mjs
+node skripty/test-kraju.mjs
 node skripty/fakta.mjs
 ```
+
+Nejdřív spusťte `skoly.py` pro rok 2026. Mapa a krajské statistiky pod 15 používají stejné pracovní profily jako kalkulačka. Vstup `skoly_rows.json` obsahuje malé počty a zůstává mimo web. Test krajů porovnává úvazky a přímé hodiny proti mapě po obnově obou souborů.
 
 Pohled `scenario=assistants` je nezávislý na přesunech a zahrnuje všechna běžná pracoviště škol pod průměrem 15. Výběr navazuje na přesnou skupinu RED_IZO z mapových dat. Souhrny a jednotlivé záznamy mají samostatné rozlišení: dnešní hodiny AP jsou bez prahu, nová hodnota (děti se 4./5. stupněm) prochází prahem 3, oblastní souhrny se vypočítají z úplných vstupů. Žádné skutečné počty pod prahem se do veřejného JSON nezapisují. Neobnovujte je z interních CSV v HTML nebo klientském kódu. Syntetický test ověřuje, že všechny skutečné počty 0–2 vedou ke stejnému záznamu nové hodnoty.
 

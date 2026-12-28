@@ -61,11 +61,17 @@ function chartSection() {
 }
 
 function smallSchoolsPage() {
-  const model = JSON.parse(readFileSync(join(WEB, "male-skoly-tridy.json"), "utf8")).all;
+  const classes = JSON.parse(readFileSync(join(WEB, "male-skoly-tridy.json"), "utf8"));
+  const model = classes.all;
   // Úvod je pevně označený příklad pro celou ČR / všichni / 10 km / 100 %.
   // Sčítáme přesuny všech pracovišť a ročníků za IZO: společný kapacitní limit.
   const map = JSON.parse(readFileSync(join(WEB, "mapa-skol-data.json"), "utf8"));
   const scenario = map.scenarios["under15-all-10-100"];
+  if (classes.pupils_date !== "2026-09-30" || classes.pupils_date !== map.pupilsDate ||
+      map.registryDate !== "2026-12-18" || model.closed_schools !== scenario.stats.schools ||
+      model.transferred_pupils !== scenario.stats.pupils) {
+    throw new Error("Nesouhlasí datum nebo počty v mapě a článku. Zkontrolujte také popisky a exporty.");
+  }
   const incoming = new Map();
   for (const [, target, , pupils] of scenario.flows) {
     const school = map.sites[target];

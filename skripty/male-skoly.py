@@ -1,6 +1,6 @@
 """Rozsah hypotetického přesunu škol pod průměrem 15; pouze agregované údaje.
 
-python3 skripty/male-skoly.py <v0325t.csv> <RSSZ-cela-CR.jsonld> <výstup.json>
+python3 skripty/male-skoly.py <v0326t.csv> <RSSZ-cela-CR.jsonld> <výstup.json>
 Kapacity jsou za IZO, počty škol a výběr pod 15 za RED_IZO jako v kalkulačce.
 """
 import csv
@@ -20,6 +20,8 @@ def build(csv_path, registry_path):
     municipality_schools = defaultdict(set)
     with open(csv_path) as f:
         for r in csv.DictReader(f):
+            if r['ROK'] != '26':
+                raise ValueError('Očekáván výkaz M 3 za rok 2026')
             n = int(r['R3'] or 0)
             if r['ZRUS'] == 'A' or not n:
                 continue
@@ -81,9 +83,9 @@ def build(csv_path, registry_path):
         }
 
     return {
-        'pupils_date': '2025-09-30', 'registry_date': registry['datumVystupu'],
+        'pupils_date': '2026-09-30', 'registry_date': registry['datumVystupu'],
         'sources': {
-            'M03': 'https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx',
+            'M03': 'https://dsia.msmt.cz/vystupy/region/data/M03_2026.xlsx',
             'RSSZ': 'https://lkod-ftp.msmt.gov.cz/00022985/88a7c12b-6084-4e47-8b50-46097c6e683f/RSSZ-cela-CR.jsonld',
         },
         'method': [
@@ -92,7 +94,7 @@ def build(csv_path, registry_path):
             'Školou se v počtech rozumí poskytovatel RED_IZO. Průměr a počet přesouvaných žáků se vztahují na jeho běžné třídy. Veřejní zřizovatelé: ZRIZ 1, 2, 7.',
             'Obec ZUJ je obec pracoviště, nikoli bydliště dětí. U více pracovišť se podmínka nepřítomnosti jiného poskytovatele ověřuje ve všech jejich obcích. Mezi alternativy patří i neveřejné běžné školy.',
             'Přijímající školy jsou běžné ZŠ se školou RED_IZO s průměrem nejméně 15. Kapacita B00, jednotka 01, je párována přes IZO a odečítají se všichni vykázaní žáci IZO, včetně speciálních tříd.',
-            'Kapacitní rozdíly se sčítají jen kladné. Chybějící kapacita se nedoplňuje nulou. Nezapočítávají se školy bez běžných žáků ve výkazu, nové školy po září 2025 ani speciální školy.',
+            'Kapacitní rozdíly se sčítají jen kladné. Chybějící kapacita se nedoplňuje nulou. Nezapočítávají se školy bez běžných žáků ve výkazu, nové školy po září 2026 ani speciální školy.',
             'Rejstřík a žáci mají různá data. Jde o orientační administrativní rezervu, nikoli skutečně volná místa. Neověřuje se ročník, učitel, družina, dostupnost ani přijímání dětí.',
             'Počty žáků v obcích bez jiné školy nejsou počty nově dojíždějících dětí. Bydliště, současné dojíždění, trasy a jízdní řády nejsou součástí výpočtu.',
         ],
