@@ -1,0 +1,37 @@
+<svg viewBox="0 0 260 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="#1f2d7a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+  <defs>
+    <pattern id="srafy" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0v4" stroke-width="1"/></pattern>
+    <pattern id="linky" width="6" height="3.7" patternUnits="userSpaceOnUse" patternTransform="rotate(5)"><path d="M0 1h6" stroke-width=".65"/></pattern>
+  </defs>
+  <g stroke-width="1" opacity=".7">
+    <path d="M12 171l136 19 96-20M30 178l105 15m30-5 67-14m-48 12 35-7M68 187l51 8M18 167l104 13"/>
+  </g>
+  <!-- Dvě čítanky -->
+  <path fill="#fff" d="M29 142l94-18 111 15-1 4-5 1q-5 10 2 17l5 1v4l-89 21-117-16c-13-2-14-26 0-29Z"/>
+  <path fill="url(#srafy)" d="M145 162q-9 10 0 25L29 171c-13-2-14-26 0-29l117 16Z"/>
+  <path fill="url(#linky)" d="M148 162l80-18q-5 10 2 17l-81 21q-7-8-1-20Z"/>
+  <path d="M29 142l117 16 88-19m-85 44 85-21M43 149l65 9m-71 7 87 12M29 147q-9 10-1 19" stroke-width="1.1"/>
+  <path fill="#fff" d="M39 121l81-14 102 14 1 4-6 1q-4 9 2 14l5 1-1 4-81 17-103-14q-15-13 0-27Z"/>
+  <path fill="url(#linky)" d="M40 126l95 13q-4 8 1 17l-96-13q-7-8 0-17Z"/>
+  <path fill="url(#srafy)" d="M141 136l81-15q-11 13 1 24l-81 17q-10-12-1-26Z"/>
+  <path d="M39 121l102 15m-4 21-98-13m111 11 66-13m-66-2 63-12"/>
+  <path fill="#b8102b" stroke="#b8102b" stroke-width="1" d="M66 138l13 2q-7 11-2 24l-8-7-7 4q-3-15 4-23Z"/>
+  <!-- Psací potřeby -->
+  <g fill="#fff">
+    <g transform="rotate(-20 99 97)">
+      <path d="M94 98V26l5-16 5 16v72Z"/><path d="M94 27l3-2 3 2 4-2m-7 1v68m4-67v68M97 17h4l-2-7Z"/>
+      <path fill="url(#srafy)" d="M94 27h3v68h-3Z"/>
+    </g>
+    <g transform="rotate(10 117 96)">
+      <rect x="110" y="13" width="15" height="87" rx="1"/><path d="M110 19h8m-8 5h4m-4 5h4m-4 5h8m-8 5h4m-4 5h4m-4 5h8m-8 5h4m-4 5h4m-4 5h8m-8 5h4" stroke-width="1"/>
+    </g>
+    <g transform="rotate(26 131 93)">
+      <path d="M126 93V28q5-6 10 0v65Z"/><path d="M126 34h10m-10 4h10m-6 1v48m3-48v42" stroke-width="1.1"/>
+    </g>
+    <path d="M105 88l-2-54q5-4 9 0l1 51Z"/><path d="M106 36l1 37m-3-34h7"/>
+    <path d="M74 66q36-8 76 1l-9 55q-29 12-58-1Z"/>
+    <path fill="url(#srafy)" d="M74 66q8 6 22 6l4 53-17-4Z"/>
+    <path d="M74 66q30 10 76 1m-74 5q33 10 72 1m-66 44q27 10 59 1m-4-36-5 31m9-35-6 32" stroke-width="1.3"/>
+  </g>
+  <path d="M46 69l-11-3m18-7-12-11m25 6-5-13m105 31 16-6m-20 15 11 2" stroke-width="1.5"/>
+</svg>
