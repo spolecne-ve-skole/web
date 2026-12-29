@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="styles.css?v=20261220hero">
   <link rel="stylesheet" href="podpora.css?v=1">
   <link rel="stylesheet" href="kalkulacka-export.css?v=20261227edit2">
+  <link rel="stylesheet" href="skolni-balicek.css?v=20261229pilot1">
 </head>
 <body>
   <a class="skip" href="#obsah">Přejít na obsah</a>
@@ -273,6 +274,12 @@
               <button type="button" class="help-btn" id="calc-print-button">Vytisknout / uložit PDF</button>
               <input id="calc-file" type="file" accept=".json,application/json" aria-label="Soubor uloženého výpočtu" hidden>
             </div>
+            <details class="school-kit">
+              <summary>Materiály pro naši školu</summary>
+              <p>Po doplnění údajů si můžete vytvořit plakát s QR kódem pro rodiče, obrázek a text pro Facebook. Veřejné materiály chrání malé počty dětí rozmezím. Nic se automaticky neodesílá ani nezveřejňuje.</p>
+              <div class="school-kit__actions"><button type="button" class="help-btn" id="calc-school-kit-button">Vytvořit plakát a podklady ke sdílení</button><a href="skoly-podpora.html">Připojit školu k výzvě</a></div>
+              <p id="calc-school-kit-status" class="calc__fine" role="status"></p>
+            </details>
             <p class="calc__fine">Soubor zachová ruční údaje i neznámé hodnoty. Uložení a načtení probíhá ve vašem prohlížeči. Tisk obsahuje zadání, výsledky a předpoklady.</p>
             <p class="calc__fine" id="calc-file-status" role="status"></p>
             <p class="calc__fine" id="school-link-wrap" hidden><a id="school-calc-link">Otevřít předvyplněnou kalkulačku této školy</a><br>Odkaz předvyplní historická data. Ručně doplněné údaje do něj neukládáme.</p>
@@ -482,7 +489,8 @@
   <script src="data.js?v=20261222pisa"></script>
   <script src="skoly.js?v=20261228zs"></script>
   <script src="kraje-data.js?v=20261228zs"></script>
-  <script src="app.js?v=20261228zs"></script>
+  <script src="skolni-balicek.js?v=20261229pilot1"></script>
+<script src="app.js?v=20261229pilot1"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ccf4f5d51e64c489ed46b9188bf3817"}'></script>
 <!-- End Cloudflare Web Analytics -->

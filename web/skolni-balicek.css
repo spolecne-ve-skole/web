@@ -1,0 +1,53 @@
+.school-kit {margin:1.5rem 0 0;padding-top:1rem;border-top:1px solid var(--rule)}
+.school-kit summary {font-weight:700;color:var(--ink);cursor:pointer}
+.school-kit__actions,.school-kit-toolbar {display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.school-kit-dialog {width:min(920px,calc(100% - 1.5rem));max-height:92vh;padding:1.25rem;border:1px solid var(--rule);background:var(--paper);color:var(--text);overflow:auto}
+.school-kit-dialog::backdrop {background:rgb(22 26 44 / .6)}
+.school-kit-toolbar {position:sticky;top:-1.25rem;padding:1rem 0;background:var(--paper);z-index:2}
+.school-kit-toolbar button {font:inherit;cursor:pointer}
+.school-kit-note {font-size:.92rem;max-width:70ch}
+.school-kit-preview {max-width:794px;margin:1.25rem auto;background:white}
+.school-kit-dialog textarea {display:block;width:100%;min-height:18rem;padding:1rem;font:inherit;line-height:1.5}
+.school-poster {box-sizing:border-box;background:#fff;color:#161a2c;border-left:4px solid #b8102b;padding:25px 32px;font:15px/1.4 Arial,sans-serif}
+.school-poster__brand {font:700 19px/1.2 Georgia,serif;color:#1f2d7a;margin:0 0 12px}
+.school-poster h1 {font:700 32px/1.1 Georgia,serif;color:#1f2d7a;margin:0 0 18px;letter-spacing:normal}
+.school-poster h2 {font:700 21px/1.2 Georgia,serif;color:#1f2d7a;margin:0 0 6px}
+.school-poster h3 {font:700 15px/1.25 Arial,sans-serif;margin:0 0 8px}
+.school-poster__meta {font-size:13px;margin:6px 0 16px;color:#535a72}
+.school-poster__numbers {display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:15px 0;border-top:1px solid #d8dde8;border-bottom:1px solid #d8dde8}
+.school-poster__numbers h3 {min-height:38px}
+.school-poster__numbers strong {display:block;font:700 35px/1.2 Georgia,serif;color:#1f2d7a}
+.school-poster__numbers span {font-size:12px;display:block;margin-top:3px}
+.school-poster__scope,.school-poster__privacy {font-size:12px;margin:9px 0}
+.school-poster__gaps {margin:14px 0;padding:13px 0;border-top:1px solid #d8dde8;font-size:12px}
+.school-poster__gaps ul {padding-left:18px;margin:6px 0 10px}
+.school-poster__gaps li {margin:3px 0}
+.school-poster__gaps p {margin-bottom:0}
+.school-poster__call {display:grid;grid-template-columns:1fr 125px;gap:20px;align-items:center;border-top:2px solid #1f2d7a;padding-top:16px;margin-top:12px}
+.school-poster__call h2 {font-size:21px}
+.school-poster__call p {font-size:12px;margin:8px 0}
+.school-poster__call a {font-size:14px;font-weight:700;color:#1f2d7a;overflow-wrap:anywhere}
+.school-poster__call img {width:125px;height:125px;max-width:100%}
+.school-poster footer {font:10px/1.4 Arial,sans-serif;border-top:1px solid #d8dde8;padding-top:10px;margin-top:14px;color:#535a72}
+#school-poster-print {display:none}
+@media(max-width:500px){.school-poster{padding:18px;font-size:13px}.school-poster h1{font-size:25px}.school-poster__numbers{gap:12px}.school-poster__numbers strong{font-size:26px}.school-poster__call{grid-template-columns:1fr 86px;gap:12px}.school-poster__call h2{font-size:18px}.school-poster__call img{width:86px;height:86px}}
+@media print {
+  @page schoolposter {size:A4;margin:0}
+  body.school-poster-printing > * {display:none!important}
+  body.school-poster-printing #school-poster-print {display:block!important}
+  #school-poster-print .school-poster {page:schoolposter;width:210mm;height:297mm;overflow:hidden;padding:13mm 14mm 11mm 17mm;border-left:2mm solid #b8102b;font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #school-poster-print .school-poster__brand{font-size:13pt;margin-bottom:4mm}
+  #school-poster-print h1{font-size:25pt;margin-bottom:6mm}
+  #school-poster-print h2{font-size:16pt}
+  #school-poster-print .school-poster__meta{font-size:10pt}
+  #school-poster-print .school-poster__numbers{padding:4mm 0}
+  #school-poster-print .school-poster__numbers strong{font-size:29pt}
+  #school-poster-print .school-poster__numbers h3{font-size:11pt;min-height:12mm}
+  #school-poster-print .school-poster__numbers span{font-size:10pt}
+  #school-poster-print .school-poster__scope,#school-poster-print .school-poster__privacy,#school-poster-print .school-poster__gaps{font-size:9pt}
+  #school-poster-print .school-poster__gaps{margin:4mm 0;padding:3mm 0}
+  #school-poster-print .school-poster__call{grid-template-columns:1fr 35mm;gap:5mm;padding-top:5mm;margin-top:3mm}
+  #school-poster-print .school-poster__call h2{font-size:16pt}
+  #school-poster-print .school-poster__call img{width:35mm;height:35mm}
+  #school-poster-print footer{font-size:7.5pt;margin-top:5mm;padding-top:3mm}
+}

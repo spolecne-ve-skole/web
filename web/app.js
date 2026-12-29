@@ -704,6 +704,7 @@
       e.target.value="";
     });
     const preparePrint=()=>{
+      if(document.body.classList.contains("school-poster-printing"))return;
       $("#calc-print")?.remove();
       const report=el("article",{id:"calc-print"});
       report.append(el("h1",{text:"Společně ve škole — vlastní výpočet podpory"}),el("p",{text:`${state.source?.name||"Vlastní zadání"} · ${new Date().toLocaleString("cs-CZ")} · data ZŠ ${state.dataYear} · model ${CALC_MODEL}`}),el("p",{text:"Orientační výpočet podle RIA k tisku 354. Konečné parametry mohou být změněny. https://spolecneveskole.cz/"}),el("p",{text:$("#model-source").textContent}),el("h2",{text:"Srovnání hodin a úvazků"}),el("p",{text:$("#out-comparison-scope").textContent}),$("#out-comparison").closest("table").cloneNode(true),el("p",{text:$("#out-comparison-change").textContent}),el("p",{text:"Výchozí úvazek: 36 přímých hodin; nový: 32. Nejde o počet zaměstnanců."}));
@@ -726,6 +727,15 @@
     window.addEventListener("beforeprint",preparePrint);
     window.addEventListener("afterprint",()=>document.body.classList.remove("calc-printing"));
     $("#calc-print-button").addEventListener("click",()=>window.print());
+
+    $("#calc-school-kit-button").addEventListener("click",()=>{
+      const status=$("#calc-school-kit-status");
+      try {
+        if(state.nowUnit==="fte"&&Number.isNaN(fteToHours(fteInput.value)))throw Error("Opravte výchozí počet úvazků.");
+        const view=window.SkolniBalicek.prepare({inputs:read(),state,calculate:phamax,nowKnown:inp.now.value!==""});
+        window.SkolniBalicek.open(view);status.textContent="";
+      } catch(error) {status.textContent=error.message;}
+    });
 
     let requestedSchool = null;
     try { requestedSchool = new URLSearchParams(location.search).get("skola"); } catch (_) {}

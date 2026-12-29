@@ -84,3 +84,10 @@ Skryté počty se nyní předvyplňují nulou s poznámkou pro ředitele u vstup
 ## Měření návštěvnosti
 
 Cloudflare Web Analytics používá ručně vložený měřicí skript ve všech HTML stránkách a v generátorech `skripty/pribehy.mjs` a `skripty/fakta.mjs`. Nové stránky musí obsahovat stejný snippet před `</body>`. Token je veřejný identifikátor webu, nikoli přístupový klíč. V Cloudflare ponechte „Enable with JS Snippet installation“; doména používá DNS only a automatické vkládání proto nefunguje. Měření neposílá vstupy kalkulačky ani formulářů.
+
+
+### Materiály školy z kalkulačky
+
+`skolni-balicek.js` dostává aktuální `read()`, stav kalkulačky a stejnou funkci `phamax`. Vyrábí A4 plakát (tisk / uložení do PDF), PNG 1200×1200 a text pro Facebook. Nezapisuje na server. Výpočet je za ZŠ bez družiny; chybějící údaje zůstávají pojmenované. Veřejný export nahrazuje malé PO4/5 včetně ručně zadané nuly intervalem pro 0–2 děti; malé ručně doplněné HN/jazykové skupiny také chrání. Odkaz na školu obsahuje jen její veřejný klíč, nikoli doplněné hodnoty. QR `images/qr-vyzva.svg` vede na výzvu rodičům `/petice.html`. Ověření: `node skripty/test-skolni-balicek.mjs` a `node skripty/test-kalkulacky.mjs`.
+
+`skoly-podpora.html` a `skoly-podpora.js` pouze připravují úplný text žádosti o institucionální připojení ke čtyřem požadavkům. Odeslání provádí až uživatel ze své pošty. Žádné automatické přidání, zveřejnění, serverový zápis nebo navýšení počtu podpisů. Před zveřejněním se samostatně ověřuje oprávnění jednat za školu a výslovný souhlas s přesným rozsahem uvedení. Verze požadavků je součástí žádosti.
