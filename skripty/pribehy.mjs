@@ -126,6 +126,7 @@ ${p.hrozi ? `        <p class="story__risk"><strong>Co hrozí: </strong>${esc(p.
         </div>
         <nav class="foot__nav" aria-label="Informace o webu">
           <a href="../o-nas.html">Kdo jsme</a>
+          <a href="../data-a-metodika.html">Data a metodika</a>
           <a href="../zasady.html">Ochrana osobních údajů</a>
           <a href="https://www.facebook.com/spolecneveskole">Facebook</a>
         </nav>

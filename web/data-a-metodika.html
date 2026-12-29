@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data a metodika – Společně ve škole</title>
+  <meta name="description" content="Z jakých výkazů vychází kalkulačka, jak počítáme hodiny asistence a jak si ověřit výsledky za Česko i jednotlivé kraje.">
+  <link rel="canonical" href="https://spolecneveskole.cz/data-a-metodika.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Společně ve škole">
+  <meta property="og:title" content="Data a metodika">
+  <meta property="og:description" content="Z jakých výkazů vychází kalkulačka, jak počítáme hodiny asistence a jak si ověřit výsledky za Česko i jednotlivé kraje.">
+  <meta property="og:url" content="https://spolecneveskole.cz/data-a-metodika.html">
+  <link rel="stylesheet" href="styles.css?v=20261220hero">
+  <link rel="stylesheet" href="data-a-metodika.css?v=20261229">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přejít na obsah</a>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="index.html">Společně ve škole</a>
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav">
+          <li><a href="proc-novela.html">Novela</a></li>
+          <li><a href="fakta.html">Fakta</a></li>
+          <li><a href="deti.html">Děti</a></li>
+          <li><a href="pribehy.html">Příběhy</a></li>
+          <li><a class="nav__cta" href="petice.html">Petice</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+  <div class="wrap method-intro">
+    <div>
+      <h1>Data a metodika</h1>
+      <p class="lead">Z výkazů ministerstva školství odhadujeme, kolik hodin týdně mohou asistenti pracovat přímo s dětmi. Tento odhad porovnáváme s počtem hodin, který by škole vyšel podle vládního návrhu.</p>
+      <p class="meta">Údaje o školách jsou ze září 2026. Odhad pro družinu uvádíme zvlášť, protože vychází z října 2025.</p>
+    </div>
+      <nav id="odkazy" class="menu" aria-label="Na této stránce">
+        <a href="#vysvetleni">Jak číst výsledek kalkulačky</a>
+        <a href="#cisla">Jak jsme spočítali dopad na malé školy</a>
+        <a href="#zdroje">Zdroje a data ke stažení</a>
+        <a href="#zmeny">Co jsme naposledy aktualizovali</a>
+      </nav>
+  </div>
+  <section class="band" id="vysvetleni">
+    <div class="wrap grid">
+      <div><h2>Jak číst výsledek kalkulačky</h2>
+      <p>Škola vykazuje úvazky. My je přepočítáváme na hodiny, které mohou asistenti strávit s dětmi.</p>
+      <a href="index.html#kalkulacka">Najít svou školu v kalkulačce</a></div>
+      <div class="faq">
+        <details id="hodiny-a-uvazky" open><summary>Jak se z úvazku stanou hodiny?</summary>
+          <p>U školy s 1,5 úvazku odhadujeme 1,5 × 36 = <strong>54 hodin přímé práce týdně</strong>. Počet úvazků najdeme ve <a href="#r13">výkazu ředitelství</a>. Skutečný rozvrh školy neznáme.</p>
+          <p>Návrh počítá se 32 hodinami přímé práce na plný úvazek. Při stejných 1,5 úvazku by to bylo 48 hodin. Pro děti je to rozdíl šesti hodin týdně, i když počet úvazků zůstane stejný.</p>
+        </details>
+        <details id="rozmezi"><summary>Proč u své školy vidím 0–48 hodin?</summary>
+          <p>U jednotlivých škol chráníme malé počty dětí se čtvrtým a pátým stupněm podpory. Pokud je těchto dětí méně než tři, zobrazíme stejné rozmezí pro nulu, jedno i dvě děti. Každé by podle návrhu přidalo škole 24 hodin týdně.</p>
+          <p>Rozmezí ukazuje nejistotu v této části výpočtu. Víte-li přesný počet, můžete ho pro vlastní výpočet doplnit přes „Upravit hodnoty“.</p>
+        </details>
+        <details id="druziny"><summary>Proč jsou u družiny starší údaje?</summary>
+          <p>Školní část vychází ze září 2026. Poslední dostupný výkaz družin máme k 31. říjnu 2025. Proto družinu uvádíme zvlášť a do rozdílu hodin za školu ji nezahrnujeme.</p>
+          <p>U 3&nbsp;919 z 3&nbsp;972 ředitelství jsme našli odpovídající výkaz družiny. U zbývajících 53 lze počet doplnit ručně. Chybějící výkaz sám o sobě neříká, jestli škola družinu má.</p>
+          <p><a href="index.html#data">Graf podle velikosti školy</a> porovnává školu a družinu společně. Pro obě proto používá rok 2025 a tehdy požadované financování z příloh R&nbsp;43.</p>
+        </details>
+        <details id="hranice"><summary>Proč záleží na průměru celé školy?</summary>
+          <p>Počet žáků v běžných třídách vydělíme počtem těchto tříd za celé ředitelství. Spojené ročníky v jedné třídě počítáme jednou. O hranici rozhoduje přesný poměr před zaokrouhlením.</p>
+          <p>Pod průměrem 15 žáků se podle <a href="https://www.psp.cz/sqw/text/orig2.sqw?idd=281918#page=10">vládního modelu</a> ve výuce započítají pouze děti se čtvrtým a pátým stupněm podpory.</p>
+        </details>
+        <details id="red"><summary>Počítáte školy, ředitelství, nebo budovy?</summary>
+          <p>Ve výkazu ze září 2026 je 3&nbsp;975 běžných základních škol s obsazenou běžnou třídou. Každá škola má vlastní identifikátor IZO. Tři ředitelství spravují po dvou takových školách. Proto v kalkulačce pracujeme s <strong>3&nbsp;972 ředitelstvími</strong> podle identifikátoru RED_IZO.</p>
+          <p>Na mapě může mít jedno ředitelství více pracovišť. U přesunů dětí sledujeme polohu jednotlivých pracovišť a společnou kapacitu školy. V součtu podpory počítáme ředitelství jen jednou.</p>
+        </details>
+        <details id="doporuceni"><summary>Je jedno doporučení totéž co jedno dítě?</summary>
+          <p>V běžných třídách školní výkazy uvádějí 34&nbsp;931 doporučení asistenta. Z těchto záznamů nemůžeme zjistit počet unikátních dětí. Jiný údaj je 194&nbsp;464 žáků, kteří využívají některý stupeň podpory. Těm může pomoci třeba i změna způsobu výuky.</p>
+          <p><a href="deti.html">Prohlédnout údaje na stránce My, děti</a></p>
+        </details>
+        <details id="meze"><summary>Co může skutečný výsledek změnit?</summary>
+          <p>Ve veřejných údajích za jednotlivé školy chybějí některé podklady o hmotné nouzi a jazykové podpoře. Ovlivnit mohou přidané hodiny i krácení dalších složek. Bez doplnění je kalkulačka nezapočítá.</p>
+          <p>Výpočet popisuje návrh. Neurčí, kolik lidí bude ve škole pracovat, jak se hodiny rozdělí mezi třídy ani zda obec další pomoc dofinancuje.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="cisla" class="wrap grid">
+    <div><h2>Jak jsme spočítali dopad na malé školy</h2>
+    <p>Za malou tu považujeme školu s průměrem pod 15 žáků na běžnou třídu. I škola se stovkami žáků může mít takový průměr.</p>
+    <div id="volba" hidden>
+      <label for="kraj">Vyberte oblast</label><br>
+      <select id="kraj"></select>
+    </div>
+    </div>
+    <div>
+      <p class="minor">Vlastní výpočet k 30. září 2026 za všechny zřizovatele, bez družin</p>
+      <dl class="numbers" id="souhrn" aria-live="polite" aria-label="Výsledky pro zvolenou oblast"></dl>
+      <noscript><p>Pro zobrazení součtů za ČR a kraje a stažení CSV zapněte JavaScript.</p></noscript>
+      <p>Nula platí pro školní část navrhovaného výpočtu. Kolik asistentů by ve škole skutečně zůstalo, z ní určit nelze.</p>
+      <div class="faq">
+      <details id="overeni"><summary>Jak si tato čísla ověřit z výkazů</summary>
+        <ol>
+          <li>V <a href="#m3">M 3</a> sečtěte za každé ředitelství žáky a obsazené běžné třídy běžných základních škol. V oddílu III jde o řádek 0301, sloupce 2 a 3.</li>
+          <li>Vyberte ředitelství, kde je žáků méně než patnáctinásobek počtu tříd. V oddílu IV sečtěte žáky se třetím stupněm podpory v běžných třídách (řádek 0403, sloupec 2).</li>
+          <li>Pro poslední údaj z výběru ponechte ředitelství bez žáků se čtvrtým nebo pátým stupněm v běžných třídách (řádky 0404 a 0405, sloupec 2). Přes RED_IZO je propojte s <a href="#r13">R 13</a> a započítejte jen ta, která vykazují kladný úvazek.</li>
+        </ol>
+        <p>Vycházíme z úplných výkazů. Z veřejného rozmezí 0–48 hodin u konkrétní školy se tento součet dopočítat nedá.</p>
+        <p>Pro srovnání používáme stejný model pro všechny zřizovatele. U soukromých a církevních škol se financování řídí jiným mechanismem. Výsledek proto nelze číst jako jejich budoucí dotaci.</p>
+      </details>
+      </div>
+      <p style="margin-top:1rem"><a id="mapa" href="fakta/male-skoly.html?scenario=assistants&amp;scope=all&amp;region=CZ">Zobrazit oblast na mapě</a></p>
+    </div>
+  </section>
+  <section class="band" id="zdroje">
+    <div class="wrap grid">
+      <div><h2>Zdroje a data ke stažení</h2>
+      <p>Výkazy škol zveřejňuje ministerstvo školství. Pravidla modelu jsme převzali z vládního hodnocení dopadů. Výsledky jsme spočítali sami.</p>
+      <a id="csv" hidden download="male-skoly-kraje-2026.csv">Stáhnout naše součty za ČR a kraje (CSV)</a></div>
+      <dl class="files">
+        <div id="m3"><dt>Žáci, třídy a podpůrná opatření</dt><dd>MŠMT, 30. 9. 2026. Oddíly III, IV a X a příloha R 43.</dd><dd class="file"><a href="https://dsia.msmt.cz/vystupy/region/data/M03_2026.xlsx">M 3 (XLSX)</a><br>42 MB</dd></div>
+        <div id="r13"><dt>Úvazky asistentů ve škole</dt><dd>MŠMT, 30. 9. 2026. V oddílu XIV na řádku 1401d odečítáme sloupec 6 od sloupce 4. První ročník už je zahrnutý.</dd><dd class="file"><a href="https://dsia.msmt.cz/vystupy/region/data/R13_2026.xlsx">R 13 (XLSX)</a><br>15 MB</dd></div>
+        <div><dt>Školní družiny</dt><dd>MŠMT, 31. 10. 2025. Používáme jen pro doplňkový odhad a společný graf škol a družin.</dd><dd class="file"><a href="https://dsia.msmt.cz/vystupy/region/data/Z02_2025.xlsx">Z 2-01 (XLSX)</a></dd></div>
+        <div><dt>Školy ve společném grafu s družinami</dt><dd>MŠMT, 30. 9. 2025. V grafu držíme školy i družiny ve stejném roce.</dd><dd class="file"><a href="https://dsia.msmt.cz/vystupy/region/data/M03_2025.xlsx">M 3 (XLSX)</a></dd></div>
+        <div><dt>Pravidla navrhovaného financování</dt><dd>Vládní hodnocení dopadů, sněmovní tisk 354. Strany 10–13 popisují vzorec a výjimky.</dd><dd class="file"><a href="https://www.psp.cz/sqw/text/orig2.sqw?idd=281918#page=10">RIA (PDF)</a></dd></div>
+        <div><dt>Kapacity a vzdálenosti mezi školami</dt><dd>Rejstřík škol k 18. 12. 2026 a adresní místa ČÚZK. Mapa počítá vzdušnou vzdálenost mezi školami. Volné místo v rejstříku nezaručuje přijetí dítěte.</dd><dd class="file"><a href="fakta/male-skoly.html#metodika">Metodika mapy</a></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="wrap grid" id="zmeny">
+    <div><h2>Poslední změny</h2><p>Našli jste v datech nesrovnalost? Pomůže nám odkaz na stránku a popis rozdílu. Jména dětí ani zprávy z poradny nepotřebujeme.</p><a href="mailto:info@spolecneveskole.cz?subject=Dotaz%20k%20dat%C5%AFm">Napsat nám k údajům</a></div>
+    <div>
+      <p><b>28. prosince 2026</b><br>Podle zářijových výkazů jsme přepočítali mapu, statistiky malých škol a údaje v článcích. Mapa asistentů a kalkulačka teď vycházejí ze stejných úvazků.</p>
+      <p><b>27. prosince 2026</b><br>Kalkulačku a stránku My, děti jsme převedli na školní data ze září 2026. Dříve jsme vycházeli z požadovaného financování. Teď používáme vykázané úvazky. Rozdíl mezi výsledky proto nelze celý přičíst změně roku.</p>
+      <a href="https://github.com/spolecne-ve-skole/web/tree/9eb9e81f4a80ae57f5fb7755b5c7492d2b810972/skripty">Prohlédnout výpočetní skripty na GitHubu</a>
+    </div>
+  </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__main">
+        <div class="foot__identity">
+          <a class="foot__brand" href="index.html">Společně ve škole</a>
+          <p class="foot__about">Rodičovská iniciativa za potřebnou pomoc dětem a kvalitní výuku celé třídy.</p>
+          <p class="foot__contact">Napište nám: <a href="mailto:info@spolecneveskole.cz">info@spolecneveskole.cz</a></p>
+        </div>
+        <nav class="foot__nav" aria-label="Informace o webu">
+          <a href="o-nas.html">Kdo jsme</a>
+          <a href="data-a-metodika.html" aria-current="page">Data a metodika</a>
+          <a href="zasady.html">Ochrana osobních údajů</a>
+          <a href="https://www.facebook.com/spolecneveskole">Facebook</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="kraje-data.js?v=20261228zs"></script>
+  <script src="data-a-metodika.js?v=20261229"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ccf4f5d51e64c489ed46b9188bf3817"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
