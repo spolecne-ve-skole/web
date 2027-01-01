@@ -28,5 +28,5 @@ assert.equal(prepare(small).low,0);assert.equal(prepare(small).high,48);
 const html=ctx.window.SkolniBalicek.posterHTML(prepare(base));assert.ok(html.includes('75,5–123,5'));assert.ok(html.includes('Jaká data nemáme k dispozici'));assert.ok(!html.includes('Počet dětí se 4.'));
 const malicious=prepare(base,{...state,schoolKey:'<img src=x onerror=alert(1)>|obec|ulice'});
 assert.ok(!ctx.window.SkolniBalicek.posterHTML(malicious).includes('<img src=x'));
-assert.equal(prepare(base).callUrl,'https://spolecneveskole.cz/petice.html');
+assert.equal(prepare(base).callUrl,'https://portal.gov.cz/e-petice/2318-asistenti-pedagoga-tam-kde-je-deti-potrebuji');
 console.log('OK: veřejná ochrana PO4/5 a malých HN/jazykových skupin, ruční změny, neznámé vstupy, rozsah ZŠ, validace a bezpečné HTML.');
