@@ -51,7 +51,7 @@ jpg = BytesIO(); art.save(jpg, 'JPEG', quality=90); jpg.seek(0)
 W, H = A4
 M = 42
 c = canvas.Canvas(str(OUT), pagesize=A4)
-c.setTitle('Kdo ve třídě pomůže, když učitelka nestačí na všechny?')
+c.setTitle('Kdo ve třídě pomůže, když učitelka nemůže být u všech najednou?')
 c.setAuthor('Společně ve škole')
 c.setSubject('Plakát pro rodiče')
 c.setFillColor(HexColor('#ffffff')); c.rect(0, 0, W, H, stroke=0, fill=1)
@@ -62,7 +62,7 @@ def text(x, y, s, font, size, color, lead=None, width=None):
         c.drawString(x, y, line); y -= lead or size * 1.2
     return y
 
-y = text(M, H - M - 30, 'Kdo ve třídě pomůže,\nkdyž učitelka nestačí\nna všechny?', 'GB', 41, INK, 47)
+y = text(M, H - M - 30, 'Kdo ve třídě pomůže,\nkdyž učitelka nemůže\nbýt u všech najednou?', 'GB', 41, INK, 47)
 aw = W - 2 * M; ah = aw * art.height / art.width
 top = y + 32
 c.drawImage(ImageReader(jpg), M, top - ah, aw, ah)
@@ -83,6 +83,6 @@ c.setStrokeColor(RED); c.setLineWidth(2); c.line(M, qy, M, qy + q)
 y = text(M + 16, qy + q - 24, 'Zjistěte, co se chystá,\na podpořte petici.', 'GB', 25, INK, 31)
 text(M + 16, qy + 14, 'spolecneveskole.cz', 'AB', 20, TEXT)
 text(M, 42, 'Vydala rodičovská iniciativa Společně ve škole, ne škola ani ministerstvo.', 'A', 9.5, MUTED)
-text(M, 29, 'Podpis petice je dobrovolný a nesouvisí se zápisem ani s výukou vašeho dítěte.', 'A', 9.5, MUTED)
+text(M, 29, 'Podpis je dobrovolný a na přijetí ani výuku vašeho dítěte nemá vliv.', 'A', 9.5, MUTED)
 c.save()
 print(OUT, 'QR', URL)
