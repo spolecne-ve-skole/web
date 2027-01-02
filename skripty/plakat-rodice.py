@@ -51,7 +51,7 @@ jpg = BytesIO(); art.save(jpg, 'JPEG', quality=90); jpg.seek(0)
 W, H = A4
 M = 42
 c = canvas.Canvas(str(OUT), pagesize=A4)
-c.setTitle('Víte, kolik dospělých bude od září ve třídě vašeho dítěte?')
+c.setTitle('Kdo ve třídě pomůže, když učitelka nestačí na všechny?')
 c.setAuthor('Společně ve škole')
 c.setSubject('Plakát pro rodiče')
 c.setFillColor(HexColor('#ffffff')); c.rect(0, 0, W, H, stroke=0, fill=1)
@@ -62,15 +62,15 @@ def text(x, y, s, font, size, color, lead=None, width=None):
         c.drawString(x, y, line); y -= lead or size * 1.2
     return y
 
-y = text(M, H - M - 34, 'Víte, kolik dospělých\nbude od září ve třídě\nvašeho dítěte?', 'GB', 43, INK, 50)
+y = text(M, H - M - 30, 'Kdo ve třídě pomůže,\nkdyž učitelka nestačí\nna všechny?', 'GB', 41, INK, 47)
 aw = W - 2 * M; ah = aw * art.height / art.width
 top = y + 32
 c.drawImage(ImageReader(jpg), M, top - ah, aw, ah)
-y = top - ah - 30
-y = text(M, y, 'Nikdo to zatím neví.', 'GB', 26, TEXT, 30)
-text(M, y, 'Sněmovna projednává novelu, podle které by od září 2027 peníze školám na asistenty pedagoga určoval vzorec.', 'A', 17, TEXT, 23, aw)
+y = top - ah - 24
+y = text(M, y, 'Sněmovna projednává novelu, podle které by od září 2027 peníze školám na asistenty pedagoga určoval vzorec. Některým školám by mohly ubýt desítky hodin pomoci týdně.', 'A', 15.5, TEXT, 20.5, aw)
+text(M, y - 8, 'Chceme, aby změnu odložila a neschválila ji\nbez pojistek pro děti a školy.', 'AB', 15.5, TEXT, 20.5)
 
-q = 122
+q = 112
 qy = 66
 qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0)
 qr.add_data(URL); qr.make(fit=True)
