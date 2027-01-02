@@ -1,0 +1,13 @@
+/* Jak nás můžete podpořit: čtyři možnosti pod sebou jako zápis v sešitě. */
+.ways { padding-top: 2.5rem; padding-bottom: 4rem; }
+.ways section { max-width: 44rem; padding: 1.75rem 0; border-top: 1px solid var(--rule); }
+.ways section:first-child { border-top: 0; padding-top: 0; }
+.ways h2 { font-size: var(--step-2); }
+.ways p:last-child { margin-bottom: 0; }
+.ways__more { color: var(--muted); }
+.ways__text { background: var(--surface); border-left: 2px solid var(--red); padding: 1.1rem 1.25rem; margin: 0 0 1rem; overflow-wrap: anywhere; }
+.ways button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+#kopirovat-stav { margin-left: .6rem; color: var(--green); }
+.ways__poster { display: grid; grid-template-columns: 1fr 11rem; gap: 2rem; align-items: start; }
+.ways__poster img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+@media (max-width: 34rem) { .ways__poster { grid-template-columns: 1fr; gap: 1.25rem; } .ways__poster img { max-width: 14rem; } }
